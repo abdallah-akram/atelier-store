@@ -1,0 +1,16 @@
+{
+  "name": "store-products",
+  "version": "1.0.0",
+  "description": "Store products management website with MongoDB Add Update Delete operations",
+  "main": "backend.js",
+  "scripts": {
+    "start": "node backend.js",
+    "dev": "nodemon backend.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  }
+}

@@ -1,0 +1,3322 @@
+[
+  {
+    "name": "Brown Oxford Shirt",
+    "category": "Shirts",
+    "price": 1400,
+    "stock": 4,
+    "description": "Men's oxford shirt in a brown tone, everyday fit and finish.",
+    "image": "images/shirts/brown-oxford-shirt-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 78
+  },
+  {
+    "name": "Green Linen Shirt",
+    "category": "Shirts",
+    "price": 1500,
+    "stock": 33,
+    "description": "Men's linen shirt in a green tone, everyday fit and finish.",
+    "image": "images/shirts/green-linen-shirt-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 25
+  },
+  {
+    "name": "Cream Flannel Check Shirt",
+    "category": "Shirts",
+    "price": 950,
+    "stock": 3,
+    "description": "Men's flannel check shirt in a cream tone, everyday fit and finish.",
+    "image": "images/shirts/cream-flannel-check-shirt-u.jpg",
+    "rating": 3.8,
+    "reviewsCount": 82
+  },
+  {
+    "name": "Mustard Denim Shirt",
+    "category": "Shirts",
+    "price": 2200,
+    "stock": 22,
+    "description": "Men's denim shirt in a mustard tone, everyday fit and finish.",
+    "image": "images/shirts/mustard-denim-shirt-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 139
+  },
+  {
+    "name": "Navy Striped Shirt",
+    "category": "Shirts",
+    "price": 1050,
+    "stock": 12,
+    "description": "Men's striped shirt in a navy tone, everyday fit and finish.",
+    "image": "images/shirts/navy-striped-shirt-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 53
+  },
+  {
+    "name": "Grey Floral Shirt",
+    "category": "Shirts",
+    "price": 1800,
+    "stock": 2,
+    "description": "Men's floral shirt in a grey tone, everyday fit and finish.",
+    "image": "images/shirts/grey-floral-shirt-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 7
+  },
+  {
+    "name": "Blue Oxford Shirt",
+    "category": "Shirts",
+    "price": 2350,
+    "stock": 22,
+    "description": "Men's oxford shirt in a blue tone, everyday fit and finish.",
+    "image": "images/shirts/blue-oxford-shirt-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 120
+  },
+  {
+    "name": "Charcoal Linen Shirt",
+    "category": "Shirts",
+    "price": 1200,
+    "stock": 2,
+    "description": "Men's linen shirt in a charcoal tone, everyday fit and finish.",
+    "image": "images/shirts/charcoal-linen-shirt-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 31
+  },
+  {
+    "name": "Red Flannel Check Shirt",
+    "category": "Shirts",
+    "price": 1000,
+    "stock": 15,
+    "description": "Men's flannel check shirt in a red tone, everyday fit and finish.",
+    "image": "images/shirts/red-flannel-check-shirt-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 131
+  },
+  {
+    "name": "White Denim Shirt",
+    "category": "Shirts",
+    "price": 1550,
+    "stock": 3,
+    "description": "Men's denim shirt in a white tone, everyday fit and finish.",
+    "image": "images/shirts/white-denim-shirt-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 135
+  },
+  {
+    "name": "Beige Striped Shirt",
+    "category": "Shirts",
+    "price": 1250,
+    "stock": 3,
+    "description": "Men's striped shirt in a beige tone, everyday fit and finish.",
+    "image": "images/shirts/beige-striped-shirt-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 114
+  },
+  {
+    "name": "Burgundy Floral Shirt",
+    "category": "Shirts",
+    "price": 1750,
+    "stock": 15,
+    "description": "Men's floral shirt in a burgundy tone, everyday fit and finish.",
+    "image": "images/shirts/burgundy-floral-shirt-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 18
+  },
+  {
+    "name": "Sand Oxford Shirt",
+    "category": "Shirts",
+    "price": 950,
+    "stock": 55,
+    "description": "Men's oxford shirt in a sand tone, everyday fit and finish.",
+    "image": "images/shirts/sand-oxford-shirt-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 13
+  },
+  {
+    "name": "Tan Linen Shirt",
+    "category": "Shirts",
+    "price": 1800,
+    "stock": 3,
+    "description": "Men's linen shirt in a tan tone, everyday fit and finish.",
+    "image": "images/shirts/tan-linen-shirt-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 172
+  },
+  {
+    "name": "Black Flannel Check Shirt",
+    "category": "Shirts",
+    "price": 1250,
+    "stock": 33,
+    "description": "Men's flannel check shirt in a black tone, everyday fit and finish.",
+    "image": "images/shirts/black-flannel-check-shirt-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 59
+  },
+  {
+    "name": "Olive Denim Shirt",
+    "category": "Shirts",
+    "price": 1900,
+    "stock": 27,
+    "description": "Men's denim shirt in a olive tone, everyday fit and finish.",
+    "image": "images/shirts/olive-denim-shirt-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 96
+  },
+  {
+    "name": "Brown Striped Shirt",
+    "category": "Shirts",
+    "price": 950,
+    "stock": 27,
+    "description": "Men's striped shirt in a brown tone, everyday fit and finish.",
+    "image": "images/shirts/brown-striped-shirt-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 98
+  },
+  {
+    "name": "Green Floral Shirt",
+    "category": "Shirts",
+    "price": 1800,
+    "stock": 15,
+    "description": "Men's floral shirt in a green tone, everyday fit and finish.",
+    "image": "images/shirts/green-floral-shirt-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 76
+  },
+  {
+    "name": "Cream Oxford Shirt",
+    "category": "Shirts",
+    "price": 950,
+    "stock": 5,
+    "description": "Men's oxford shirt in a cream tone, everyday fit and finish.",
+    "image": "images/shirts/cream-oxford-shirt-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 84
+  },
+  {
+    "name": "Mustard Linen Shirt",
+    "category": "Shirts",
+    "price": 950,
+    "stock": 22,
+    "description": "Men's linen shirt in a mustard tone, everyday fit and finish.",
+    "image": "images/shirts/mustard-linen-shirt-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 125
+  },
+  {
+    "name": "Navy Flannel Check Shirt",
+    "category": "Shirts",
+    "price": 2250,
+    "stock": 4,
+    "description": "Men's flannel check shirt in a navy tone, everyday fit and finish.",
+    "image": "images/shirts/navy-flannel-check-shirt-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 127
+  },
+  {
+    "name": "Grey Denim Shirt",
+    "category": "Shirts",
+    "price": 1350,
+    "stock": 15,
+    "description": "Men's denim shirt in a grey tone, everyday fit and finish.",
+    "image": "images/shirts/grey-denim-shirt-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 118
+  },
+  {
+    "name": "Blue Striped Shirt",
+    "category": "Shirts",
+    "price": 1100,
+    "stock": 22,
+    "description": "Men's striped shirt in a blue tone, everyday fit and finish.",
+    "image": "images/shirts/blue-striped-shirt-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 45
+  },
+  {
+    "name": "Charcoal Floral Shirt",
+    "category": "Shirts",
+    "price": 1050,
+    "stock": 27,
+    "description": "Men's floral shirt in a charcoal tone, everyday fit and finish.",
+    "image": "images/shirts/charcoal-floral-shirt-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 49
+  },
+  {
+    "name": "Red Oxford Shirt",
+    "category": "Shirts",
+    "price": 1350,
+    "stock": 22,
+    "description": "Men's oxford shirt in a red tone, everyday fit and finish.",
+    "image": "images/shirts/red-oxford-shirt-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 176
+  },
+  {
+    "name": "White Linen Shirt",
+    "category": "Shirts",
+    "price": 2200,
+    "stock": 33,
+    "description": "Men's linen shirt in a white tone, everyday fit and finish.",
+    "image": "images/shirts/white-linen-shirt-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 54
+  },
+  {
+    "name": "Beige Flannel Check Shirt",
+    "category": "Shirts",
+    "price": 1150,
+    "stock": 3,
+    "description": "Men's flannel check shirt in a beige tone, everyday fit and finish.",
+    "image": "images/shirts/beige-flannel-check-shirt-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 25
+  },
+  {
+    "name": "Burgundy Denim Shirt",
+    "category": "Shirts",
+    "price": 1800,
+    "stock": 27,
+    "description": "Men's denim shirt in a burgundy tone, everyday fit and finish.",
+    "image": "images/shirts/burgundy-denim-shirt-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 13
+  },
+  {
+    "name": "Blue Plain Tee",
+    "category": "T-Shirts",
+    "price": 950,
+    "stock": 5,
+    "description": "Men's plain tee in a blue tone, everyday fit and finish.",
+    "image": "images/t-shirts/blue-plain-tee-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 150
+  },
+  {
+    "name": "Charcoal Graphic Tee",
+    "category": "T-Shirts",
+    "price": 700,
+    "stock": 3,
+    "description": "Men's graphic tee in a charcoal tone, everyday fit and finish.",
+    "image": "images/t-shirts/charcoal-graphic-tee-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 155
+  },
+  {
+    "name": "Red Striped Tee",
+    "category": "T-Shirts",
+    "price": 850,
+    "stock": 40,
+    "description": "Men's striped tee in a red tone, everyday fit and finish.",
+    "image": "images/t-shirts/red-striped-tee-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 98
+  },
+  {
+    "name": "White V-Neck Tee",
+    "category": "T-Shirts",
+    "price": 500,
+    "stock": 27,
+    "description": "Men's v-neck tee in a white tone, everyday fit and finish.",
+    "image": "images/t-shirts/white-v-neck-tee-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 142
+  },
+  {
+    "name": "Beige Long Sleeve Tee",
+    "category": "T-Shirts",
+    "price": 450,
+    "stock": 27,
+    "description": "Men's long sleeve tee in a beige tone, everyday fit and finish.",
+    "image": "images/t-shirts/beige-long-sleeve-tee-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 120
+  },
+  {
+    "name": "Burgundy Henley Tee",
+    "category": "T-Shirts",
+    "price": 600,
+    "stock": 18,
+    "description": "Men's henley tee in a burgundy tone, everyday fit and finish.",
+    "image": "images/t-shirts/burgundy-henley-tee-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 70
+  },
+  {
+    "name": "Sand Plain Tee",
+    "category": "T-Shirts",
+    "price": 950,
+    "stock": 22,
+    "description": "Men's plain tee in a sand tone, everyday fit and finish.",
+    "image": "images/t-shirts/sand-plain-tee-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 162
+  },
+  {
+    "name": "Tan Graphic Tee",
+    "category": "T-Shirts",
+    "price": 750,
+    "stock": 48,
+    "description": "Men's graphic tee in a tan tone, everyday fit and finish.",
+    "image": "images/t-shirts/tan-graphic-tee-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 130
+  },
+  {
+    "name": "Black Striped Tee",
+    "category": "T-Shirts",
+    "price": 700,
+    "stock": 18,
+    "description": "Men's striped tee in a black tone, everyday fit and finish.",
+    "image": "images/t-shirts/black-striped-tee-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 143
+  },
+  {
+    "name": "Olive V-Neck Tee",
+    "category": "T-Shirts",
+    "price": 900,
+    "stock": 18,
+    "description": "Men's v-neck tee in a olive tone, everyday fit and finish.",
+    "image": "images/t-shirts/olive-v-neck-tee-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 155
+  },
+  {
+    "name": "Brown Long Sleeve Tee",
+    "category": "T-Shirts",
+    "price": 700,
+    "stock": 8,
+    "description": "Men's long sleeve tee in a brown tone, everyday fit and finish.",
+    "image": "images/t-shirts/brown-long-sleeve-tee-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 102
+  },
+  {
+    "name": "Green Henley Tee",
+    "category": "T-Shirts",
+    "price": 600,
+    "stock": 48,
+    "description": "Men's henley tee in a green tone, everyday fit and finish.",
+    "image": "images/t-shirts/green-henley-tee-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 12
+  },
+  {
+    "name": "Cream Plain Tee",
+    "category": "T-Shirts",
+    "price": 550,
+    "stock": 40,
+    "description": "Men's plain tee in a cream tone, everyday fit and finish.",
+    "image": "images/t-shirts/cream-plain-tee-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 110
+  },
+  {
+    "name": "Mustard Graphic Tee",
+    "category": "T-Shirts",
+    "price": 1050,
+    "stock": 5,
+    "description": "Men's graphic tee in a mustard tone, everyday fit and finish.",
+    "image": "images/t-shirts/mustard-graphic-tee-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 45
+  },
+  {
+    "name": "Navy Striped Tee",
+    "category": "T-Shirts",
+    "price": 500,
+    "stock": 27,
+    "description": "Men's striped tee in a navy tone, everyday fit and finish.",
+    "image": "images/t-shirts/navy-striped-tee-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 179
+  },
+  {
+    "name": "Grey V-Neck Tee",
+    "category": "T-Shirts",
+    "price": 650,
+    "stock": 22,
+    "description": "Men's v-neck tee in a grey tone, everyday fit and finish.",
+    "image": "images/t-shirts/grey-v-neck-tee-u.jpg",
+    "rating": 3.8,
+    "reviewsCount": 60
+  },
+  {
+    "name": "Blue Long Sleeve Tee",
+    "category": "T-Shirts",
+    "price": 800,
+    "stock": 12,
+    "description": "Men's long sleeve tee in a blue tone, everyday fit and finish.",
+    "image": "images/t-shirts/blue-long-sleeve-tee-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 18
+  },
+  {
+    "name": "Charcoal Henley Tee",
+    "category": "T-Shirts",
+    "price": 1000,
+    "stock": 18,
+    "description": "Men's henley tee in a charcoal tone, everyday fit and finish.",
+    "image": "images/t-shirts/charcoal-henley-tee-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 117
+  },
+  {
+    "name": "Red Plain Tee",
+    "category": "T-Shirts",
+    "price": 650,
+    "stock": 27,
+    "description": "Men's plain tee in a red tone, everyday fit and finish.",
+    "image": "images/t-shirts/red-plain-tee-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 92
+  },
+  {
+    "name": "White Graphic Tee",
+    "category": "T-Shirts",
+    "price": 500,
+    "stock": 3,
+    "description": "Men's graphic tee in a white tone, everyday fit and finish.",
+    "image": "images/t-shirts/white-graphic-tee-u.jpg",
+    "rating": 3.8,
+    "reviewsCount": 100
+  },
+  {
+    "name": "Beige Striped Tee",
+    "category": "T-Shirts",
+    "price": 850,
+    "stock": 15,
+    "description": "Men's striped tee in a beige tone, everyday fit and finish.",
+    "image": "images/t-shirts/beige-striped-tee-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 13
+  },
+  {
+    "name": "Burgundy V-Neck Tee",
+    "category": "T-Shirts",
+    "price": 550,
+    "stock": 48,
+    "description": "Men's v-neck tee in a burgundy tone, everyday fit and finish.",
+    "image": "images/t-shirts/burgundy-v-neck-tee-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 123
+  },
+  {
+    "name": "Sand Long Sleeve Tee",
+    "category": "T-Shirts",
+    "price": 700,
+    "stock": 4,
+    "description": "Men's long sleeve tee in a sand tone, everyday fit and finish.",
+    "image": "images/t-shirts/sand-long-sleeve-tee-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 121
+  },
+  {
+    "name": "Tan Henley Tee",
+    "category": "T-Shirts",
+    "price": 800,
+    "stock": 15,
+    "description": "Men's henley tee in a tan tone, everyday fit and finish.",
+    "image": "images/t-shirts/tan-henley-tee-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 59
+  },
+  {
+    "name": "Black Plain Tee",
+    "category": "T-Shirts",
+    "price": 450,
+    "stock": 33,
+    "description": "Men's plain tee in a black tone, everyday fit and finish.",
+    "image": "images/t-shirts/black-plain-tee-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 146
+  },
+  {
+    "name": "Olive Graphic Tee",
+    "category": "T-Shirts",
+    "price": 500,
+    "stock": 48,
+    "description": "Men's graphic tee in a olive tone, everyday fit and finish.",
+    "image": "images/t-shirts/olive-graphic-tee-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 47
+  },
+  {
+    "name": "Brown Striped Tee",
+    "category": "T-Shirts",
+    "price": 850,
+    "stock": 27,
+    "description": "Men's striped tee in a brown tone, everyday fit and finish.",
+    "image": "images/t-shirts/brown-striped-tee-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 146
+  },
+  {
+    "name": "Green V-Neck Tee",
+    "category": "T-Shirts",
+    "price": 1050,
+    "stock": 55,
+    "description": "Men's v-neck tee in a green tone, everyday fit and finish.",
+    "image": "images/t-shirts/green-v-neck-tee-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 68
+  },
+  {
+    "name": "Cream Long Sleeve Tee",
+    "category": "T-Shirts",
+    "price": 700,
+    "stock": 12,
+    "description": "Men's long sleeve tee in a cream tone, everyday fit and finish.",
+    "image": "images/t-shirts/cream-long-sleeve-tee-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 46
+  },
+  {
+    "name": "Mustard Henley Tee",
+    "category": "T-Shirts",
+    "price": 1000,
+    "stock": 12,
+    "description": "Men's henley tee in a mustard tone, everyday fit and finish.",
+    "image": "images/t-shirts/mustard-henley-tee-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 117
+  },
+  {
+    "name": "Burgundy Pullover Hoodie",
+    "category": "Hoodies",
+    "price": 1900,
+    "stock": 18,
+    "description": "Men's pullover hoodie in a burgundy tone, everyday fit and finish.",
+    "image": "images/hoodies/ig-dzellm-otbj-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 172
+  },
+  {
+    "name": "Sand Zip Hoodie",
+    "category": "Hoodies",
+    "price": 1850,
+    "stock": 48,
+    "description": "Men's zip hoodie in a sand tone, everyday fit and finish.",
+    "image": "images/hoodies/ig-df1mb8-jsdq-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 46
+  },
+  {
+    "name": "Tan Graphic Hoodie",
+    "category": "Hoodies",
+    "price": 1650,
+    "stock": 3,
+    "description": "Men's graphic hoodie in a tan tone, everyday fit and finish.",
+    "image": "images/hoodies/ig-dr82eadkaso-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 180
+  },
+  {
+    "name": "Black Fleece Hoodie",
+    "category": "Hoodies",
+    "price": 1050,
+    "stock": 8,
+    "description": "Men's fleece hoodie in a black tone, everyday fit and finish.",
+    "image": "images/hoodies/ig-dwgmlexgjfr-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 21
+  },
+  {
+    "name": "Olive Oversized Hoodie",
+    "category": "Hoodies",
+    "price": 1700,
+    "stock": 40,
+    "description": "Men's oversized hoodie in a olive tone, everyday fit and finish.",
+    "image": "images/hoodies/ig-dj1c98pse7w-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 167
+  },
+  {
+    "name": "Brown Sweatshirt",
+    "category": "Hoodies",
+    "price": 2000,
+    "stock": 3,
+    "description": "Men's sweatshirt in a brown tone, everyday fit and finish.",
+    "image": "images/hoodies/ig-dujbtcmde6m-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 143
+  },
+  {
+    "name": "Green Pullover Hoodie",
+    "category": "Hoodies",
+    "price": 1000,
+    "stock": 40,
+    "description": "Men's pullover hoodie in a green tone, everyday fit and finish.",
+    "image": "images/hoodies/ig-dungdaed5bd-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 108
+  },
+  {
+    "name": "Cream Zip Hoodie",
+    "category": "Hoodies",
+    "price": 2050,
+    "stock": 8,
+    "description": "Men's zip hoodie in a cream tone, everyday fit and finish.",
+    "image": "images/hoodies/ig-dvjqri8k2yv-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 146
+  },
+  {
+    "name": "Mustard Graphic Hoodie",
+    "category": "Hoodies",
+    "price": 1950,
+    "stock": 27,
+    "description": "Men's graphic hoodie in a mustard tone, everyday fit and finish.",
+    "image": "images/hoodies/ig-df1qzqwb4yq-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 17
+  },
+  {
+    "name": "Navy Fleece Hoodie",
+    "category": "Hoodies",
+    "price": 2000,
+    "stock": 55,
+    "description": "Men's fleece hoodie in a navy tone, everyday fit and finish.",
+    "image": "images/hoodies/ig-di7jekibpmp-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 31
+  },
+  {
+    "name": "Grey Oversized Hoodie",
+    "category": "Hoodies",
+    "price": 1650,
+    "stock": 8,
+    "description": "Men's oversized hoodie in a grey tone, everyday fit and finish.",
+    "image": "images/hoodies/grey-oversized-hoodie-u.jpg",
+    "rating": 3.8,
+    "reviewsCount": 39
+  },
+  {
+    "name": "Blue Sweatshirt",
+    "category": "Hoodies",
+    "price": 2050,
+    "stock": 15,
+    "description": "Men's sweatshirt in a blue tone, everyday fit and finish.",
+    "image": "images/hoodies/blue-sweatshirt-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 147
+  },
+  {
+    "name": "Charcoal Pullover Hoodie",
+    "category": "Hoodies",
+    "price": 2000,
+    "stock": 12,
+    "description": "Men's pullover hoodie in a charcoal tone, everyday fit and finish.",
+    "image": "images/hoodies/charcoal-pullover-hoodie-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 114
+  },
+  {
+    "name": "Red Zip Hoodie",
+    "category": "Hoodies",
+    "price": 950,
+    "stock": 18,
+    "description": "Men's zip hoodie in a red tone, everyday fit and finish.",
+    "image": "images/hoodies/red-zip-hoodie-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 173
+  },
+  {
+    "name": "White Graphic Hoodie",
+    "category": "Hoodies",
+    "price": 1500,
+    "stock": 4,
+    "description": "Men's graphic hoodie in a white tone, everyday fit and finish.",
+    "image": "images/hoodies/white-graphic-hoodie-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 147
+  },
+  {
+    "name": "Beige Fleece Hoodie",
+    "category": "Hoodies",
+    "price": 1900,
+    "stock": 3,
+    "description": "Men's fleece hoodie in a beige tone, everyday fit and finish.",
+    "image": "images/hoodies/beige-fleece-hoodie-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 33
+  },
+  {
+    "name": "Burgundy Oversized Hoodie",
+    "category": "Hoodies",
+    "price": 1700,
+    "stock": 2,
+    "description": "Men's oversized hoodie in a burgundy tone, everyday fit and finish.",
+    "image": "images/hoodies/burgundy-oversized-hoodie-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 147
+  },
+  {
+    "name": "Sand Sweatshirt",
+    "category": "Hoodies",
+    "price": 1250,
+    "stock": 48,
+    "description": "Men's sweatshirt in a sand tone, everyday fit and finish.",
+    "image": "images/hoodies/sand-sweatshirt-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 119
+  },
+  {
+    "name": "Tan Pullover Hoodie",
+    "category": "Hoodies",
+    "price": 1400,
+    "stock": 4,
+    "description": "Men's pullover hoodie in a tan tone, everyday fit and finish.",
+    "image": "images/hoodies/tan-pullover-hoodie-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 73
+  },
+  {
+    "name": "Black Zip Hoodie",
+    "category": "Hoodies",
+    "price": 2100,
+    "stock": 5,
+    "description": "Men's zip hoodie in a black tone, everyday fit and finish.",
+    "image": "images/hoodies/black-zip-hoodie-u.jpg",
+    "rating": 3.8,
+    "reviewsCount": 100
+  },
+  {
+    "name": "Olive Graphic Hoodie",
+    "category": "Hoodies",
+    "price": 1550,
+    "stock": 15,
+    "description": "Men's graphic hoodie in a olive tone, everyday fit and finish.",
+    "image": "images/hoodies/olive-graphic-hoodie-u.jpg",
+    "rating": 3.8,
+    "reviewsCount": 40
+  },
+  {
+    "name": "Brown Fleece Hoodie",
+    "category": "Hoodies",
+    "price": 1700,
+    "stock": 3,
+    "description": "Men's fleece hoodie in a brown tone, everyday fit and finish.",
+    "image": "images/hoodies/brown-fleece-hoodie-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 106
+  },
+  {
+    "name": "Green Oversized Hoodie",
+    "category": "Hoodies",
+    "price": 1200,
+    "stock": 18,
+    "description": "Men's oversized hoodie in a green tone, everyday fit and finish.",
+    "image": "images/hoodies/green-oversized-hoodie-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 178
+  },
+  {
+    "name": "Cream Sweatshirt",
+    "category": "Hoodies",
+    "price": 1550,
+    "stock": 22,
+    "description": "Men's sweatshirt in a cream tone, everyday fit and finish.",
+    "image": "images/hoodies/cream-sweatshirt-u.jpg",
+    "rating": 3.8,
+    "reviewsCount": 171
+  },
+  {
+    "name": "Burgundy Denim Jacket",
+    "category": "Jackets",
+    "price": 3950,
+    "stock": 4,
+    "description": "Men's denim jacket in a burgundy tone, everyday fit and finish.",
+    "image": "images/jackets/burgundy-denim-jacket-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 112
+  },
+  {
+    "name": "Sand Leather Jacket",
+    "category": "Jackets",
+    "price": 4950,
+    "stock": 55,
+    "description": "Men's leather jacket in a sand tone, everyday fit and finish.",
+    "image": "images/jackets/sand-leather-jacket-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 111
+  },
+  {
+    "name": "Tan Bomber Jacket",
+    "category": "Jackets",
+    "price": 5700,
+    "stock": 8,
+    "description": "Men's bomber jacket in a tan tone, everyday fit and finish.",
+    "image": "images/jackets/tan-bomber-jacket-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 126
+  },
+  {
+    "name": "Black Puffer Jacket",
+    "category": "Jackets",
+    "price": 4850,
+    "stock": 12,
+    "description": "Men's puffer jacket in a black tone, everyday fit and finish.",
+    "image": "images/jackets/black-puffer-jacket-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 142
+  },
+  {
+    "name": "Olive Blazer",
+    "category": "Jackets",
+    "price": 4600,
+    "stock": 5,
+    "description": "Men's blazer in a olive tone, everyday fit and finish.",
+    "image": "images/jackets/olive-blazer-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 49
+  },
+  {
+    "name": "Brown Parka Jacket",
+    "category": "Jackets",
+    "price": 3150,
+    "stock": 3,
+    "description": "Men's parka jacket in a brown tone, everyday fit and finish.",
+    "image": "images/jackets/brown-parka-jacket-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 80
+  },
+  {
+    "name": "Green Varsity Jacket",
+    "category": "Jackets",
+    "price": 3300,
+    "stock": 4,
+    "description": "Men's varsity jacket in a green tone, everyday fit and finish.",
+    "image": "images/jackets/green-varsity-jacket-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 26
+  },
+  {
+    "name": "Cream Windbreaker",
+    "category": "Jackets",
+    "price": 3650,
+    "stock": 33,
+    "description": "Men's windbreaker in a cream tone, everyday fit and finish.",
+    "image": "images/jackets/cream-windbreaker-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 19
+  },
+  {
+    "name": "Mustard Denim Jacket",
+    "category": "Jackets",
+    "price": 3650,
+    "stock": 2,
+    "description": "Men's denim jacket in a mustard tone, everyday fit and finish.",
+    "image": "images/jackets/mustard-denim-jacket-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 131
+  },
+  {
+    "name": "Navy Leather Jacket",
+    "category": "Jackets",
+    "price": 5300,
+    "stock": 55,
+    "description": "Men's leather jacket in a navy tone, everyday fit and finish.",
+    "image": "images/jackets/navy-leather-jacket-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 8
+  },
+  {
+    "name": "Grey Bomber Jacket",
+    "category": "Jackets",
+    "price": 5950,
+    "stock": 4,
+    "description": "Men's bomber jacket in a grey tone, everyday fit and finish.",
+    "image": "images/jackets/grey-bomber-jacket-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 158
+  },
+  {
+    "name": "Blue Puffer Jacket",
+    "category": "Jackets",
+    "price": 3850,
+    "stock": 8,
+    "description": "Men's puffer jacket in a blue tone, everyday fit and finish.",
+    "image": "images/jackets/blue-puffer-jacket-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 178
+  },
+  {
+    "name": "Charcoal Blazer",
+    "category": "Jackets",
+    "price": 2200,
+    "stock": 4,
+    "description": "Men's blazer in a charcoal tone, everyday fit and finish.",
+    "image": "images/jackets/charcoal-blazer-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 93
+  },
+  {
+    "name": "Red Parka Jacket",
+    "category": "Jackets",
+    "price": 4850,
+    "stock": 22,
+    "description": "Men's parka jacket in a red tone, everyday fit and finish.",
+    "image": "images/jackets/red-parka-jacket-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 74
+  },
+  {
+    "name": "White Varsity Jacket",
+    "category": "Jackets",
+    "price": 4550,
+    "stock": 27,
+    "description": "Men's varsity jacket in a white tone, everyday fit and finish.",
+    "image": "images/jackets/white-varsity-jacket-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 91
+  },
+  {
+    "name": "Beige Windbreaker",
+    "category": "Jackets",
+    "price": 5800,
+    "stock": 12,
+    "description": "Men's windbreaker in a beige tone, everyday fit and finish.",
+    "image": "images/jackets/beige-windbreaker-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 14
+  },
+  {
+    "name": "Burgundy Denim Jacket 3",
+    "category": "Jackets",
+    "price": 3000,
+    "stock": 40,
+    "description": "Men's denim jacket in a burgundy tone, everyday fit and finish.",
+    "image": "images/jackets/burgundy-denim-jacket-3-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 174
+  },
+  {
+    "name": "Sand Leather Jacket 3",
+    "category": "Jackets",
+    "price": 5450,
+    "stock": 27,
+    "description": "Men's leather jacket in a sand tone, everyday fit and finish.",
+    "image": "images/jackets/sand-leather-jacket-3-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 145
+  },
+  {
+    "name": "Tan Bomber Jacket 3",
+    "category": "Jackets",
+    "price": 6350,
+    "stock": 33,
+    "description": "Men's bomber jacket in a tan tone, everyday fit and finish.",
+    "image": "images/jackets/tan-bomber-jacket-3-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 141
+  },
+  {
+    "name": "Black Puffer Jacket 3",
+    "category": "Jackets",
+    "price": 2500,
+    "stock": 18,
+    "description": "Men's puffer jacket in a black tone, everyday fit and finish.",
+    "image": "images/jackets/black-puffer-jacket-3-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 26
+  },
+  {
+    "name": "Olive Blazer 3",
+    "category": "Jackets",
+    "price": 5750,
+    "stock": 15,
+    "description": "Men's blazer in a olive tone, everyday fit and finish.",
+    "image": "images/jackets/olive-blazer-3-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 71
+  },
+  {
+    "name": "Brown Parka Jacket 3",
+    "category": "Jackets",
+    "price": 4700,
+    "stock": 15,
+    "description": "Men's parka jacket in a brown tone, everyday fit and finish.",
+    "image": "images/jackets/brown-parka-jacket-3-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 41
+  },
+  {
+    "name": "Blue Blue Jeans",
+    "category": "Trousers",
+    "price": 1450,
+    "stock": 3,
+    "description": "Men's blue jeans in a blue tone, everyday fit and finish.",
+    "image": "images/trousers/blue-blue-jeans-zoom-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 32
+  },
+  {
+    "name": "Charcoal Black Jeans",
+    "category": "Trousers",
+    "price": 1600,
+    "stock": 33,
+    "description": "Men's black jeans in a charcoal tone, everyday fit and finish.",
+    "image": "images/trousers/charcoal-black-jeans-zoom-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 34
+  },
+  {
+    "name": "Red Chino Trousers",
+    "category": "Trousers",
+    "price": 1450,
+    "stock": 2,
+    "description": "Men's chino trousers in a red tone, everyday fit and finish.",
+    "image": "images/trousers/red-chino-trousers-zoom-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 117
+  },
+  {
+    "name": "White Cargo Trousers",
+    "category": "Trousers",
+    "price": 1150,
+    "stock": 3,
+    "description": "Men's cargo trousers in a white tone, everyday fit and finish.",
+    "image": "images/trousers/white-cargo-trousers-zoom-u.jpg",
+    "rating": 3.8,
+    "reviewsCount": 13
+  },
+  {
+    "name": "Beige Sweatpants",
+    "category": "Trousers",
+    "price": 1150,
+    "stock": 18,
+    "description": "Men's sweatpants in a beige tone, everyday fit and finish.",
+    "image": "images/trousers/beige-sweatpants-zoom-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 32
+  },
+  {
+    "name": "Burgundy Shorts",
+    "category": "Trousers",
+    "price": 1100,
+    "stock": 3,
+    "description": "Men's shorts in a burgundy tone, everyday fit and finish.",
+    "image": "images/trousers/burgundy-shorts-zoom-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 148
+  },
+  {
+    "name": "Sand Formal Trousers",
+    "category": "Trousers",
+    "price": 1350,
+    "stock": 27,
+    "description": "Men's formal trousers in a sand tone, everyday fit and finish.",
+    "image": "images/trousers/sand-formal-trousers-zoom-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 14
+  },
+  {
+    "name": "Tan Corduroy Trousers",
+    "category": "Trousers",
+    "price": 900,
+    "stock": 3,
+    "description": "Men's corduroy trousers in a tan tone, everyday fit and finish.",
+    "image": "images/trousers/tan-corduroy-trousers-zoom-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 24
+  },
+  {
+    "name": "Black Blue Jeans",
+    "category": "Trousers",
+    "price": 850,
+    "stock": 27,
+    "description": "Men's blue jeans in a black tone, everyday fit and finish.",
+    "image": "images/trousers/black-blue-jeans-zoom-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 96
+  },
+  {
+    "name": "Olive Black Jeans",
+    "category": "Trousers",
+    "price": 1050,
+    "stock": 22,
+    "description": "Men's black jeans in a olive tone, everyday fit and finish.",
+    "image": "images/trousers/olive-black-jeans-zoom-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 163
+  },
+  {
+    "name": "Brown Chino Trousers",
+    "category": "Trousers",
+    "price": 1000,
+    "stock": 12,
+    "description": "Men's chino trousers in a brown tone, everyday fit and finish.",
+    "image": "images/trousers/brown-chino-trousers-zoom-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 27
+  },
+  {
+    "name": "Green Cargo Trousers",
+    "category": "Trousers",
+    "price": 1800,
+    "stock": 2,
+    "description": "Men's cargo trousers in a green tone, everyday fit and finish.",
+    "image": "images/trousers/green-cargo-trousers-zoom-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 134
+  },
+  {
+    "name": "Cream Sweatpants",
+    "category": "Trousers",
+    "price": 950,
+    "stock": 55,
+    "description": "Men's sweatpants in a cream tone, everyday fit and finish.",
+    "image": "images/trousers/cream-sweatpants-zoom-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 177
+  },
+  {
+    "name": "Mustard Shorts",
+    "category": "Trousers",
+    "price": 1150,
+    "stock": 27,
+    "description": "Men's shorts in a mustard tone, everyday fit and finish.",
+    "image": "images/trousers/mustard-shorts-zoom-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 24
+  },
+  {
+    "name": "Navy Formal Trousers",
+    "category": "Trousers",
+    "price": 1450,
+    "stock": 4,
+    "description": "Men's formal trousers in a navy tone, everyday fit and finish.",
+    "image": "images/trousers/navy-formal-trousers-zoom-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 171
+  },
+  {
+    "name": "Grey Corduroy Trousers",
+    "category": "Trousers",
+    "price": 1850,
+    "stock": 8,
+    "description": "Men's corduroy trousers in a grey tone, everyday fit and finish.",
+    "image": "images/trousers/grey-corduroy-trousers-zoom-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 14
+  },
+  {
+    "name": "Blue Blue Jeans 3",
+    "category": "Trousers",
+    "price": 1400,
+    "stock": 27,
+    "description": "Men's blue jeans in a blue tone, everyday fit and finish.",
+    "image": "images/trousers/blue-blue-jeans-3-zoom-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 50
+  },
+  {
+    "name": "Charcoal Black Jeans 3",
+    "category": "Trousers",
+    "price": 1400,
+    "stock": 18,
+    "description": "Men's black jeans in a charcoal tone, everyday fit and finish.",
+    "image": "images/trousers/charcoal-black-jeans-3-zoom-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 38
+  },
+  {
+    "name": "Red Chino Trousers 3",
+    "category": "Trousers",
+    "price": 1000,
+    "stock": 3,
+    "description": "Men's chino trousers in a red tone, everyday fit and finish.",
+    "image": "images/trousers/red-chino-trousers-3-zoom-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 39
+  },
+  {
+    "name": "White Cargo Trousers 3",
+    "category": "Trousers",
+    "price": 1600,
+    "stock": 18,
+    "description": "Men's cargo trousers in a white tone, everyday fit and finish.",
+    "image": "images/trousers/white-cargo-trousers-3-zoom-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 79
+  },
+  {
+    "name": "Beige Sweatpants 3",
+    "category": "Trousers",
+    "price": 1600,
+    "stock": 18,
+    "description": "Men's sweatpants in a beige tone, everyday fit and finish.",
+    "image": "images/trousers/beige-sweatpants-3-zoom-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 79
+  },
+  {
+    "name": "Burgundy Shorts 3",
+    "category": "Trousers",
+    "price": 1300,
+    "stock": 3,
+    "description": "Men's shorts in a burgundy tone, everyday fit and finish.",
+    "image": "images/trousers/burgundy-shorts-3-zoom-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 16
+  },
+  {
+    "name": "Sand Formal Trousers 3",
+    "category": "Trousers",
+    "price": 1050,
+    "stock": 3,
+    "description": "Men's formal trousers in a sand tone, everyday fit and finish.",
+    "image": "images/trousers/sand-formal-trousers-3-zoom-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 158
+  },
+  {
+    "name": "Tan Corduroy Trousers 3",
+    "category": "Trousers",
+    "price": 2000,
+    "stock": 12,
+    "description": "Men's corduroy trousers in a tan tone, everyday fit and finish.",
+    "image": "images/trousers/tan-corduroy-trousers-3-zoom-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 30
+  },
+  {
+    "name": "Black Blue Jeans 4",
+    "category": "Trousers",
+    "price": 2000,
+    "stock": 8,
+    "description": "Men's blue jeans in a black tone, everyday fit and finish.",
+    "image": "images/trousers/black-blue-jeans-4-zoom-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 38
+  },
+  {
+    "name": "Olive Black Jeans 4",
+    "category": "Trousers",
+    "price": 1600,
+    "stock": 55,
+    "description": "Men's black jeans in a olive tone, everyday fit and finish.",
+    "image": "images/trousers/olive-black-jeans-4-zoom-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 44
+  },
+  {
+    "name": "Grey White Sneakers",
+    "category": "Shoes",
+    "price": 2600,
+    "stock": 22,
+    "description": "Men's white sneakers in a grey tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-1-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 56
+  },
+  {
+    "name": "Blue Running Shoes",
+    "category": "Shoes",
+    "price": 1700,
+    "stock": 5,
+    "description": "Men's running shoes in a blue tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-2-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 85
+  },
+  {
+    "name": "Charcoal Boots",
+    "category": "Shoes",
+    "price": 4950,
+    "stock": 12,
+    "description": "Men's boots in a charcoal tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-3-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 60
+  },
+  {
+    "name": "Black Oxford Shoes",
+    "category": "Shoes",
+    "price": 2500,
+    "stock": 40,
+    "description": "Classic formal leather shoes to wear with a suit, polished finish.",
+    "image": "images/shoes/classic-shoe-1-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 115
+  },
+  {
+    "name": "Black Casual Sneakers",
+    "category": "Shoes",
+    "price": 5050,
+    "stock": 2,
+    "description": "Men's casual sneakers in black with a white sole, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-5-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 140
+  },
+  {
+    "name": "Beige High-Top Sneakers",
+    "category": "Shoes",
+    "price": 4950,
+    "stock": 8,
+    "description": "Men's high-top sneakers in a beige tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-6-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 147
+  },
+  {
+    "name": "Burgundy Sandals",
+    "category": "Shoes",
+    "price": 2150,
+    "stock": 40,
+    "description": "Men's sandals in a burgundy tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-7-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 83
+  },
+  {
+    "name": "Sand Canvas Shoes",
+    "category": "Shoes",
+    "price": 3250,
+    "stock": 22,
+    "description": "Men's canvas shoes in a sand tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-8-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 172
+  },
+  {
+    "name": "Tan White Sneakers",
+    "category": "Shoes",
+    "price": 3900,
+    "stock": 4,
+    "description": "Men's white sneakers in a tan tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-9-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 167
+  },
+  {
+    "name": "Black Running Shoes",
+    "category": "Shoes",
+    "price": 3850,
+    "stock": 48,
+    "description": "Men's running shoes in a black tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-10-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 101
+  },
+  {
+    "name": "Olive Boots",
+    "category": "Shoes",
+    "price": 3000,
+    "stock": 22,
+    "description": "Men's boots in a olive tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-11-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 83
+  },
+  {
+    "name": "Brown Oxford Shoes",
+    "category": "Shoes",
+    "price": 5050,
+    "stock": 48,
+    "description": "Classic formal leather shoes to wear with a suit, polished finish.",
+    "image": "images/shoes/classic-shoe-2-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 14
+  },
+  {
+    "name": "Black Derby Shoes",
+    "category": "Shoes",
+    "price": 4800,
+    "stock": 12,
+    "description": "Classic formal leather shoes to wear with a suit, polished finish.",
+    "image": "images/shoes/classic-shoe-3-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 93
+  },
+  {
+    "name": "Cream High-Top Sneakers",
+    "category": "Shoes",
+    "price": 3000,
+    "stock": 27,
+    "description": "Men's high-top sneakers in a cream tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-14-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 170
+  },
+  {
+    "name": "Mustard Sandals",
+    "category": "Shoes",
+    "price": 2800,
+    "stock": 48,
+    "description": "Men's sandals in a mustard tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-15-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 57
+  },
+  {
+    "name": "Navy Canvas Shoes",
+    "category": "Shoes",
+    "price": 3100,
+    "stock": 55,
+    "description": "Men's canvas shoes in a navy tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-16-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 112
+  },
+  {
+    "name": "Grey White Sneakers 3",
+    "category": "Shoes",
+    "price": 4150,
+    "stock": 40,
+    "description": "Men's white sneakers in a grey tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-17-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 84
+  },
+  {
+    "name": "Blue Running Shoes 3",
+    "category": "Shoes",
+    "price": 3050,
+    "stock": 5,
+    "description": "Men's running shoes in a blue tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-18-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 124
+  },
+  {
+    "name": "Charcoal Boots 3",
+    "category": "Shoes",
+    "price": 4900,
+    "stock": 18,
+    "description": "Men's boots in a charcoal tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-19-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 154
+  },
+  {
+    "name": "Brown Loafers Classic",
+    "category": "Shoes",
+    "price": 3850,
+    "stock": 40,
+    "description": "Classic formal leather shoes to wear with a suit, polished finish.",
+    "image": "images/shoes/classic-shoe-4-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 97
+  },
+  {
+    "name": "Black Loafers Classic",
+    "category": "Shoes",
+    "price": 1750,
+    "stock": 2,
+    "description": "Classic formal leather shoes to wear with a suit, polished finish.",
+    "image": "images/shoes/classic-shoe-5-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 84
+  },
+  {
+    "name": "Beige High-Top Sneakers 3",
+    "category": "Shoes",
+    "price": 3350,
+    "stock": 18,
+    "description": "Men's high-top sneakers in a beige tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-22-u.jpg",
+    "rating": 3.8,
+    "reviewsCount": 79
+  },
+  {
+    "name": "Burgundy Sandals 3",
+    "category": "Shoes",
+    "price": 3250,
+    "stock": 5,
+    "description": "Men's sandals in a burgundy tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-23-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 48
+  },
+  {
+    "name": "Sand Canvas Shoes 3",
+    "category": "Shoes",
+    "price": 3800,
+    "stock": 18,
+    "description": "Men's canvas shoes in a sand tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-24-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 98
+  },
+  {
+    "name": "Tan White Sneakers 4",
+    "category": "Shoes",
+    "price": 3800,
+    "stock": 12,
+    "description": "Men's white sneakers in a tan tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-25-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 8
+  },
+  {
+    "name": "Black Running Shoes 4",
+    "category": "Shoes",
+    "price": 2100,
+    "stock": 5,
+    "description": "Men's running shoes in a black tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-26-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 163
+  },
+  {
+    "name": "Olive Boots 4",
+    "category": "Shoes",
+    "price": 2250,
+    "stock": 5,
+    "description": "Men's boots in a olive tone, everyday fit and finish.",
+    "image": "images/shoes/shoe-clear-27-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 159
+  },
+  {
+    "name": "Burgundy Oxford Shoes",
+    "category": "Shoes",
+    "price": 4600,
+    "stock": 5,
+    "description": "Classic formal leather shoes to wear with a suit, polished finish.",
+    "image": "images/shoes/classic-shoe-6-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 116
+  },
+  {
+    "name": "Black Oxford Shoes 2",
+    "category": "Shoes",
+    "price": 3750,
+    "stock": 5,
+    "description": "Classic formal leather shoes to wear with a suit, polished finish.",
+    "image": "images/shoes/classic-shoe-7-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 173
+  },
+  {
+    "name": "Beige Backpack",
+    "category": "Bags",
+    "price": 4150,
+    "stock": 27,
+    "description": "Men's backpack in a beige tone, everyday fit and finish.",
+    "image": "images/bags/beige-backpack-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 20
+  },
+  {
+    "name": "Burgundy Duffel Bag",
+    "category": "Bags",
+    "price": 1100,
+    "stock": 18,
+    "description": "Men's duffel bag in a burgundy tone, everyday fit and finish.",
+    "image": "images/bags/burgundy-duffel-bag-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 4
+  },
+  {
+    "name": "Sand Messenger Bag",
+    "category": "Bags",
+    "price": 3300,
+    "stock": 48,
+    "description": "Men's messenger bag in a sand tone, everyday fit and finish.",
+    "image": "images/bags/sand-messenger-bag-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 101
+  },
+  {
+    "name": "Tan Crossbody Bag",
+    "category": "Bags",
+    "price": 1600,
+    "stock": 55,
+    "description": "Men's crossbody bag in a tan tone, everyday fit and finish.",
+    "image": "images/bags/tan-crossbody-bag-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 12
+  },
+  {
+    "name": "Black Laptop Bag",
+    "category": "Bags",
+    "price": 1850,
+    "stock": 15,
+    "description": "Men's laptop bag in a black tone, everyday fit and finish.",
+    "image": "images/bags/black-laptop-bag-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 93
+  },
+  {
+    "name": "Olive Tote Bag",
+    "category": "Bags",
+    "price": 2350,
+    "stock": 18,
+    "description": "Men's tote bag in a olive tone, everyday fit and finish.",
+    "image": "images/bags/olive-tote-bag-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 175
+  },
+  {
+    "name": "Brown Waist Bag",
+    "category": "Bags",
+    "price": 2200,
+    "stock": 15,
+    "description": "Men's waist bag in a brown tone, everyday fit and finish.",
+    "image": "images/bags/brown-waist-bag-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 175
+  },
+  {
+    "name": "Green Travel Bag",
+    "category": "Bags",
+    "price": 3200,
+    "stock": 3,
+    "description": "Men's travel bag in a green tone, everyday fit and finish.",
+    "image": "images/bags/green-travel-bag-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 47
+  },
+  {
+    "name": "Cream Backpack",
+    "category": "Bags",
+    "price": 3600,
+    "stock": 18,
+    "description": "Men's backpack in a cream tone, everyday fit and finish.",
+    "image": "images/bags/cream-backpack-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 20
+  },
+  {
+    "name": "Mustard Duffel Bag",
+    "category": "Bags",
+    "price": 3650,
+    "stock": 40,
+    "description": "Men's duffel bag in a mustard tone, everyday fit and finish.",
+    "image": "images/bags/mustard-duffel-bag-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 135
+  },
+  {
+    "name": "Navy Messenger Bag",
+    "category": "Bags",
+    "price": 1600,
+    "stock": 40,
+    "description": "Men's messenger bag in a navy tone, everyday fit and finish.",
+    "image": "images/bags/navy-messenger-bag-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 35
+  },
+  {
+    "name": "Grey Crossbody Bag",
+    "category": "Bags",
+    "price": 2100,
+    "stock": 4,
+    "description": "Men's crossbody bag in a grey tone, everyday fit and finish.",
+    "image": "images/bags/grey-crossbody-bag-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 112
+  },
+  {
+    "name": "Blue Laptop Bag",
+    "category": "Bags",
+    "price": 1900,
+    "stock": 2,
+    "description": "Men's laptop bag in a blue tone, everyday fit and finish.",
+    "image": "images/bags/blue-laptop-bag-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 41
+  },
+  {
+    "name": "Charcoal Tote Bag",
+    "category": "Bags",
+    "price": 2050,
+    "stock": 27,
+    "description": "Men's tote bag in a charcoal tone, everyday fit and finish.",
+    "image": "images/bags/charcoal-tote-bag-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 83
+  },
+  {
+    "name": "Red Waist Bag",
+    "category": "Bags",
+    "price": 4050,
+    "stock": 48,
+    "description": "Men's waist bag in a red tone, everyday fit and finish.",
+    "image": "images/bags/red-waist-bag-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 8
+  },
+  {
+    "name": "White Travel Bag",
+    "category": "Bags",
+    "price": 2000,
+    "stock": 27,
+    "description": "Men's travel bag in a white tone, everyday fit and finish.",
+    "image": "images/bags/white-travel-bag-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 159
+  },
+  {
+    "name": "Beige Backpack 3",
+    "category": "Bags",
+    "price": 4100,
+    "stock": 33,
+    "description": "Men's backpack in a beige tone, everyday fit and finish.",
+    "image": "images/bags/beige-backpack-3-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 169
+  },
+  {
+    "name": "Burgundy Duffel Bag 3",
+    "category": "Bags",
+    "price": 3300,
+    "stock": 4,
+    "description": "Men's duffel bag in a burgundy tone, everyday fit and finish.",
+    "image": "images/bags/burgundy-duffel-bag-3-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 92
+  },
+  {
+    "name": "Sand Messenger Bag 3",
+    "category": "Bags",
+    "price": 4600,
+    "stock": 22,
+    "description": "Men's messenger bag in a sand tone, everyday fit and finish.",
+    "image": "images/bags/sand-messenger-bag-3-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 83
+  },
+  {
+    "name": "Tan Crossbody Bag 3",
+    "category": "Bags",
+    "price": 1900,
+    "stock": 2,
+    "description": "Men's crossbody bag in a tan tone, everyday fit and finish.",
+    "image": "images/bags/tan-crossbody-bag-3-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 76
+  },
+  {
+    "name": "Black Laptop Bag 3",
+    "category": "Bags",
+    "price": 1150,
+    "stock": 48,
+    "description": "Men's laptop bag in a black tone, everyday fit and finish.",
+    "image": "images/bags/black-laptop-bag-3-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 143
+  },
+  {
+    "name": "Burgundy Steel Watch",
+    "category": "Watches",
+    "price": 3100,
+    "stock": 22,
+    "description": "Men's steel watch in a burgundy tone, everyday fit and finish.",
+    "image": "images/watches/burgundy-steel-watch-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 142
+  },
+  {
+    "name": "Sand Leather Strap Watch",
+    "category": "Watches",
+    "price": 3550,
+    "stock": 15,
+    "description": "Men's leather strap watch in a sand tone, everyday fit and finish.",
+    "image": "images/watches/sand-leather-strap-watch-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 9
+  },
+  {
+    "name": "Tan Sport Watch",
+    "category": "Watches",
+    "price": 4250,
+    "stock": 55,
+    "description": "Men's sport watch in a tan tone, everyday fit and finish.",
+    "image": "images/watches/tan-sport-watch-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 175
+  },
+  {
+    "name": "Black Chronograph Watch",
+    "category": "Watches",
+    "price": 4500,
+    "stock": 2,
+    "description": "Men's chronograph watch in a black tone, everyday fit and finish.",
+    "image": "images/watches/black-chronograph-watch-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 147
+  },
+  {
+    "name": "Olive Gold Watch",
+    "category": "Watches",
+    "price": 5000,
+    "stock": 5,
+    "description": "Men's gold watch in a olive tone, everyday fit and finish.",
+    "image": "images/watches/olive-gold-watch-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 180
+  },
+  {
+    "name": "Brown Black Watch",
+    "category": "Watches",
+    "price": 5500,
+    "stock": 22,
+    "description": "Men's black watch in a brown tone, everyday fit and finish.",
+    "image": "images/watches/brown-black-watch-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 39
+  },
+  {
+    "name": "Green Minimalist Watch",
+    "category": "Watches",
+    "price": 4850,
+    "stock": 48,
+    "description": "Men's minimalist watch in a green tone, everyday fit and finish.",
+    "image": "images/watches/green-minimalist-watch-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 32
+  },
+  {
+    "name": "Cream Smartwatch",
+    "category": "Watches",
+    "price": 9300,
+    "stock": 12,
+    "description": "Men's smartwatch in a cream tone, everyday fit and finish.",
+    "image": "images/watches/cream-smartwatch-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 83
+  },
+  {
+    "name": "Mustard Steel Watch",
+    "category": "Watches",
+    "price": 5100,
+    "stock": 22,
+    "description": "Men's steel watch in a mustard tone, everyday fit and finish.",
+    "image": "images/watches/mustard-steel-watch-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 32
+  },
+  {
+    "name": "Navy Leather Strap Watch",
+    "category": "Watches",
+    "price": 7150,
+    "stock": 55,
+    "description": "Men's leather strap watch in a navy tone, everyday fit and finish.",
+    "image": "images/watches/navy-leather-strap-watch-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 153
+  },
+  {
+    "name": "Grey Sport Watch",
+    "category": "Watches",
+    "price": 3450,
+    "stock": 2,
+    "description": "Men's sport watch in a grey tone, everyday fit and finish.",
+    "image": "images/watches/grey-sport-watch-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 24
+  },
+  {
+    "name": "Blue Chronograph Watch",
+    "category": "Watches",
+    "price": 6300,
+    "stock": 18,
+    "description": "Men's chronograph watch in a blue tone, everyday fit and finish.",
+    "image": "images/watches/blue-chronograph-watch-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 12
+  },
+  {
+    "name": "Charcoal Gold Watch",
+    "category": "Watches",
+    "price": 9250,
+    "stock": 55,
+    "description": "Men's gold watch in a charcoal tone, everyday fit and finish.",
+    "image": "images/watches/charcoal-gold-watch-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 165
+  },
+  {
+    "name": "Red Black Watch",
+    "category": "Watches",
+    "price": 8400,
+    "stock": 15,
+    "description": "Men's black watch in a red tone, everyday fit and finish.",
+    "image": "images/watches/red-black-watch-u.jpg",
+    "rating": 3.8,
+    "reviewsCount": 71
+  },
+  {
+    "name": "White Minimalist Watch",
+    "category": "Watches",
+    "price": 8200,
+    "stock": 4,
+    "description": "Men's minimalist watch in a white tone, everyday fit and finish.",
+    "image": "images/watches/white-minimalist-watch-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 150
+  },
+  {
+    "name": "Beige Smartwatch",
+    "category": "Watches",
+    "price": 8600,
+    "stock": 4,
+    "description": "Men's smartwatch in a beige tone, everyday fit and finish.",
+    "image": "images/watches/beige-smartwatch-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 166
+  },
+  {
+    "name": "Burgundy Steel Watch 3",
+    "category": "Watches",
+    "price": 8500,
+    "stock": 22,
+    "description": "Men's steel watch in a burgundy tone, everyday fit and finish.",
+    "image": "images/watches/burgundy-steel-watch-3-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 54
+  },
+  {
+    "name": "Sand Leather Strap Watch 3",
+    "category": "Watches",
+    "price": 2000,
+    "stock": 55,
+    "description": "Men's leather strap watch in a sand tone, everyday fit and finish.",
+    "image": "images/watches/sand-leather-strap-watch-3-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 172
+  },
+  {
+    "name": "Tan Sport Watch 3",
+    "category": "Watches",
+    "price": 7400,
+    "stock": 48,
+    "description": "Men's sport watch in a tan tone, everyday fit and finish.",
+    "image": "images/watches/tan-sport-watch-3-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 22
+  },
+  {
+    "name": "Black Chronograph Watch 3",
+    "category": "Watches",
+    "price": 4100,
+    "stock": 27,
+    "description": "Men's chronograph watch in a black tone, everyday fit and finish.",
+    "image": "images/watches/black-chronograph-watch-3-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 37
+  },
+  {
+    "name": "Olive Gold Watch 3",
+    "category": "Watches",
+    "price": 1850,
+    "stock": 48,
+    "description": "Men's gold watch in a olive tone, everyday fit and finish.",
+    "image": "images/watches/olive-gold-watch-3-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 59
+  },
+  {
+    "name": "Brown Black Watch 3",
+    "category": "Watches",
+    "price": 3700,
+    "stock": 4,
+    "description": "Men's black watch in a brown tone, everyday fit and finish.",
+    "image": "images/watches/brown-black-watch-3-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 173
+  },
+  {
+    "name": "Green Minimalist Watch 3",
+    "category": "Watches",
+    "price": 3600,
+    "stock": 18,
+    "description": "Men's minimalist watch in a green tone, everyday fit and finish.",
+    "image": "images/watches/green-minimalist-watch-3-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 70
+  },
+  {
+    "name": "Cream Smartwatch 3",
+    "category": "Watches",
+    "price": 3300,
+    "stock": 22,
+    "description": "Men's smartwatch in a cream tone, everyday fit and finish.",
+    "image": "images/watches/cream-smartwatch-3-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 4
+  },
+  {
+    "name": "Mustard Steel Watch 4",
+    "category": "Watches",
+    "price": 2550,
+    "stock": 12,
+    "description": "Men's steel watch in a mustard tone, everyday fit and finish.",
+    "image": "images/watches/mustard-steel-watch-4-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 102
+  },
+  {
+    "name": "Black Suit",
+    "category": "Suits",
+    "price": 6950,
+    "stock": 38,
+    "description": "Men's suit in a black tone, everyday fit and finish.",
+    "image": "images/suits/black-suit-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 123
+  },
+  {
+    "name": "Charcoal Suit",
+    "category": "Suits",
+    "price": 6950,
+    "stock": 35,
+    "description": "Men's suit in a charcoal tone, everyday fit and finish.",
+    "image": "images/suits/charcoal-suit-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 52
+  },
+  {
+    "name": "Brown Suit",
+    "category": "Suits",
+    "price": 6500,
+    "stock": 35,
+    "description": "Men's suit in a brown tone, everyday fit and finish.",
+    "image": "images/suits/brown-suit-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 161
+  },
+  {
+    "name": "Olive Suit",
+    "category": "Suits",
+    "price": 6500,
+    "stock": 9,
+    "description": "Men's suit in a olive tone, everyday fit and finish.",
+    "image": "images/suits/olive-suit-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 40
+  },
+  {
+    "name": "Blue Suit",
+    "category": "Suits",
+    "price": 6350,
+    "stock": 37,
+    "description": "Men's suit in a blue tone, everyday fit and finish.",
+    "image": "images/suits/blue-suit-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 166
+  },
+  {
+    "name": "Tan Suit",
+    "category": "Suits",
+    "price": 6300,
+    "stock": 28,
+    "description": "Men's suit in a tan tone, everyday fit and finish.",
+    "image": "images/suits/tan-suit-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 171
+  },
+  {
+    "name": "Black Suit",
+    "category": "Suits",
+    "price": 7200,
+    "stock": 13,
+    "description": "Men's suit in a black tone, everyday fit and finish.",
+    "image": "images/suits/black-suit-7-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 139
+  },
+  {
+    "name": "Charcoal Suit",
+    "category": "Suits",
+    "price": 6350,
+    "stock": 6,
+    "description": "Men's suit in a charcoal tone, everyday fit and finish.",
+    "image": "images/suits/charcoal-suit-8-u.jpg",
+    "rating": 3.8,
+    "reviewsCount": 65
+  },
+  {
+    "name": "Brown Suit",
+    "category": "Suits",
+    "price": 7200,
+    "stock": 4,
+    "description": "Men's suit in a brown tone, everyday fit and finish.",
+    "image": "images/suits/brown-suit-9-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 87
+  },
+  {
+    "name": "Olive Suit",
+    "category": "Suits",
+    "price": 6950,
+    "stock": 40,
+    "description": "Men's suit in a olive tone, everyday fit and finish.",
+    "image": "images/suits/olive-suit-10-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 136
+  },
+  {
+    "name": "Blue Suit",
+    "category": "Suits",
+    "price": 6600,
+    "stock": 21,
+    "description": "Men's suit in a blue tone, everyday fit and finish.",
+    "image": "images/suits/blue-suit-11-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 173
+  },
+  {
+    "name": "Tan Suit",
+    "category": "Suits",
+    "price": 6350,
+    "stock": 32,
+    "description": "Men's suit in a tan tone, everyday fit and finish.",
+    "image": "images/suits/tan-suit-12-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 108
+  },
+  {
+    "name": "Navy Tie",
+    "category": "Ties",
+    "price": 1050,
+    "stock": 8,
+    "description": "Men's necktie, close-up colour and weave.",
+    "image": "images/ties/tie-color-1-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 84
+  },
+  {
+    "name": "Burgundy Tie",
+    "category": "Ties",
+    "price": 550,
+    "stock": 35,
+    "description": "Men's necktie, close-up colour and weave.",
+    "image": "images/ties/tie-color-2-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 21
+  },
+  {
+    "name": "Black Tie",
+    "category": "Ties",
+    "price": 1100,
+    "stock": 9,
+    "description": "Men's necktie, close-up colour and weave.",
+    "image": "images/ties/tie-color-3-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 78
+  },
+  {
+    "name": "Grey Tie",
+    "category": "Ties",
+    "price": 800,
+    "stock": 7,
+    "description": "Men's necktie, close-up colour and weave.",
+    "image": "images/ties/tie-color-4-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 179
+  },
+  {
+    "name": "Blue Tie",
+    "category": "Ties",
+    "price": 200,
+    "stock": 16,
+    "description": "Men's necktie, close-up colour and weave.",
+    "image": "images/ties/tie-color-5-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 17
+  },
+  {
+    "name": "Brown Tie",
+    "category": "Ties",
+    "price": 950,
+    "stock": 27,
+    "description": "Men's necktie, close-up colour and weave.",
+    "image": "images/ties/tie-color-6-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 105
+  },
+  {
+    "name": "Olive Tie",
+    "category": "Ties",
+    "price": 850,
+    "stock": 7,
+    "description": "Men's necktie, close-up colour and weave.",
+    "image": "images/ties/tie-color-7-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 54
+  },
+  {
+    "name": "Red Tie",
+    "category": "Ties",
+    "price": 600,
+    "stock": 24,
+    "description": "Men's necktie, close-up colour and weave.",
+    "image": "images/ties/tie-color-8-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 89
+  },
+  {
+    "name": "Blue Sunglasses",
+    "category": "Accessories",
+    "price": 650,
+    "stock": 29,
+    "description": "Men's sunglasses in a blue tone, everyday fit and finish.",
+    "image": "images/accessories/blue-sunglasses-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 34
+  },
+  {
+    "name": "Tan Sunglasses",
+    "category": "Accessories",
+    "price": 850,
+    "stock": 18,
+    "description": "Men's sunglasses in a tan tone, everyday fit and finish.",
+    "image": "images/accessories/tan-sunglasses-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 6
+  },
+  {
+    "name": "Black Sunglasses",
+    "category": "Accessories",
+    "price": 700,
+    "stock": 32,
+    "description": "Men's sunglasses in a black tone, everyday fit and finish.",
+    "image": "images/accessories/black-sunglasses-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 49
+  },
+  {
+    "name": "Charcoal Sunglasses",
+    "category": "Accessories",
+    "price": 1500,
+    "stock": 15,
+    "description": "Men's sunglasses in a charcoal tone, everyday fit and finish.",
+    "image": "images/accessories/charcoal-sunglasses-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 52
+  },
+  {
+    "name": "Brown Sunglasses",
+    "category": "Accessories",
+    "price": 850,
+    "stock": 29,
+    "description": "Men's sunglasses in a brown tone, everyday fit and finish.",
+    "image": "images/accessories/brown-sunglasses-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 33
+  },
+  {
+    "name": "Olive Sunglasses",
+    "category": "Accessories",
+    "price": 1250,
+    "stock": 29,
+    "description": "Men's sunglasses in a olive tone, everyday fit and finish.",
+    "image": "images/accessories/olive-sunglasses-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 4
+  },
+  {
+    "name": "Blue Sunglasses",
+    "category": "Accessories",
+    "price": 1050,
+    "stock": 40,
+    "description": "Men's sunglasses in a blue tone, everyday fit and finish.",
+    "image": "images/accessories/blue-sunglasses-7-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 9
+  },
+  {
+    "name": "Tan Sunglasses",
+    "category": "Accessories",
+    "price": 950,
+    "stock": 14,
+    "description": "Men's sunglasses in a tan tone, everyday fit and finish.",
+    "image": "images/accessories/tan-sunglasses-8-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 158
+  },
+  {
+    "name": "Brown Belt",
+    "category": "Accessories",
+    "price": 1200,
+    "stock": 9,
+    "description": "Men's belt in a brown tone, everyday fit and finish.",
+    "image": "images/accessories/brown-belt-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 41
+  },
+  {
+    "name": "Olive Belt",
+    "category": "Accessories",
+    "price": 600,
+    "stock": 31,
+    "description": "Men's belt in a olive tone, everyday fit and finish.",
+    "image": "images/accessories/olive-belt-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 160
+  },
+  {
+    "name": "Blue Belt",
+    "category": "Accessories",
+    "price": 800,
+    "stock": 21,
+    "description": "Men's belt in a blue tone, everyday fit and finish.",
+    "image": "images/accessories/blue-belt-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 23
+  },
+  {
+    "name": "Tan Belt",
+    "category": "Accessories",
+    "price": 400,
+    "stock": 16,
+    "description": "Men's belt in a tan tone, everyday fit and finish.",
+    "image": "images/accessories/tan-belt-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 66
+  },
+  {
+    "name": "Black Belt",
+    "category": "Accessories",
+    "price": 300,
+    "stock": 26,
+    "description": "Men's belt in a black tone, everyday fit and finish.",
+    "image": "images/accessories/black-belt-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 120
+  },
+  {
+    "name": "Charcoal Belt",
+    "category": "Accessories",
+    "price": 500,
+    "stock": 40,
+    "description": "Men's belt in a charcoal tone, everyday fit and finish.",
+    "image": "images/accessories/charcoal-belt-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 151
+  },
+  {
+    "name": "Brown Belt",
+    "category": "Accessories",
+    "price": 500,
+    "stock": 27,
+    "description": "Men's belt in a brown tone, everyday fit and finish.",
+    "image": "images/accessories/brown-belt-7-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 43
+  },
+  {
+    "name": "Olive Belt",
+    "category": "Accessories",
+    "price": 750,
+    "stock": 17,
+    "description": "Men's belt in a olive tone, everyday fit and finish.",
+    "image": "images/accessories/olive-belt-8-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 67
+  },
+  {
+    "name": "Black Cap",
+    "category": "Accessories",
+    "price": 450,
+    "stock": 13,
+    "description": "Men's cap in a black tone, everyday fit and finish.",
+    "image": "images/accessories/black-cap-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 145
+  },
+  {
+    "name": "Charcoal Cap",
+    "category": "Accessories",
+    "price": 450,
+    "stock": 27,
+    "description": "Men's cap in a charcoal tone, everyday fit and finish.",
+    "image": "images/accessories/charcoal-cap-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 158
+  },
+  {
+    "name": "Brown Cap",
+    "category": "Accessories",
+    "price": 250,
+    "stock": 29,
+    "description": "Men's cap in a brown tone, everyday fit and finish.",
+    "image": "images/accessories/brown-cap-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 31
+  },
+  {
+    "name": "Olive Cap",
+    "category": "Accessories",
+    "price": 200,
+    "stock": 35,
+    "description": "Men's cap in a olive tone, everyday fit and finish.",
+    "image": "images/accessories/olive-cap-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 65
+  },
+  {
+    "name": "Blue Cap",
+    "category": "Accessories",
+    "price": 750,
+    "stock": 19,
+    "description": "Men's cap in a blue tone, everyday fit and finish.",
+    "image": "images/accessories/blue-cap-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 156
+  },
+  {
+    "name": "Tan Cap",
+    "category": "Accessories",
+    "price": 900,
+    "stock": 21,
+    "description": "Men's cap in a tan tone, everyday fit and finish.",
+    "image": "images/accessories/tan-cap-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 21
+  },
+  {
+    "name": "Black Cap",
+    "category": "Accessories",
+    "price": 350,
+    "stock": 17,
+    "description": "Men's cap in a black tone, everyday fit and finish.",
+    "image": "images/accessories/black-cap-7-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 171
+  },
+  {
+    "name": "Charcoal Cap",
+    "category": "Accessories",
+    "price": 1100,
+    "stock": 7,
+    "description": "Men's cap in a charcoal tone, everyday fit and finish.",
+    "image": "images/accessories/charcoal-cap-8-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 56
+  },
+  {
+    "name": "Black Track Jacket",
+    "category": "Sports",
+    "price": 1600,
+    "stock": 35,
+    "description": "Men's track jacket for training and everyday sport.",
+    "image": "images/sports/black-track-jacket-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 104
+  },
+  {
+    "name": "Grey Track Jacket",
+    "category": "Sports",
+    "price": 1800,
+    "stock": 7,
+    "description": "Men's track jacket for training and everyday sport.",
+    "image": "images/sports/grey-track-jacket-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 32
+  },
+  {
+    "name": "Red Track Jacket",
+    "category": "Sports",
+    "price": 1950,
+    "stock": 13,
+    "description": "Men's track jacket for training and everyday sport.",
+    "image": "images/sports/red-track-jacket-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 12
+  },
+  {
+    "name": "Olive Track Jacket",
+    "category": "Sports",
+    "price": 1650,
+    "stock": 13,
+    "description": "Men's track jacket for training and everyday sport.",
+    "image": "images/sports/olive-track-jacket-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 118
+  },
+  {
+    "name": "Black Track Jacket",
+    "category": "Sports",
+    "price": 2250,
+    "stock": 18,
+    "description": "Men's track jacket for training and everyday sport.",
+    "image": "images/sports/black-track-jacket-5-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 27
+  },
+  {
+    "name": "Grey Track Jacket",
+    "category": "Sports",
+    "price": 1750,
+    "stock": 6,
+    "description": "Men's track jacket for training and everyday sport.",
+    "image": "images/sports/grey-track-jacket-6-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 107
+  },
+  {
+    "name": "Olive Gym Tee",
+    "category": "Sports",
+    "price": 1000,
+    "stock": 17,
+    "description": "Men's gym tee for training and everyday sport.",
+    "image": "images/sports/olive-gym-tee-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 104
+  },
+  {
+    "name": "Black Gym Tee",
+    "category": "Sports",
+    "price": 1050,
+    "stock": 43,
+    "description": "Men's gym tee for training and everyday sport.",
+    "image": "images/sports/black-gym-tee-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 57
+  },
+  {
+    "name": "Grey Gym Tee",
+    "category": "Sports",
+    "price": 800,
+    "stock": 31,
+    "description": "Men's gym tee for training and everyday sport.",
+    "image": "images/sports/grey-gym-tee-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 144
+  },
+  {
+    "name": "Red Gym Tee",
+    "category": "Sports",
+    "price": 550,
+    "stock": 8,
+    "description": "Men's gym tee for training and everyday sport.",
+    "image": "images/sports/red-gym-tee-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 95
+  },
+  {
+    "name": "Olive Gym Tee",
+    "category": "Sports",
+    "price": 700,
+    "stock": 18,
+    "description": "Men's gym tee for training and everyday sport.",
+    "image": "images/sports/olive-gym-tee-5-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 100
+  },
+  {
+    "name": "Black Gym Tee",
+    "category": "Sports",
+    "price": 500,
+    "stock": 10,
+    "description": "Men's gym tee for training and everyday sport.",
+    "image": "images/sports/black-gym-tee-6-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 116
+  },
+  {
+    "name": "Red Training Shorts",
+    "category": "Sports",
+    "price": 750,
+    "stock": 18,
+    "description": "Men's training shorts for training and everyday sport.",
+    "image": "images/sports/red-training-shorts-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 98
+  },
+  {
+    "name": "Olive Training Shorts",
+    "category": "Sports",
+    "price": 750,
+    "stock": 26,
+    "description": "Men's training shorts for training and everyday sport.",
+    "image": "images/sports/olive-training-shorts-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 60
+  },
+  {
+    "name": "Olive Running Shoes",
+    "category": "Sports",
+    "price": 2950,
+    "stock": 7,
+    "description": "Men's running shoes for training and everyday sport.",
+    "image": "images/sports/olive-running-shoes-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 79
+  },
+  {
+    "name": "Black Running Shoes",
+    "category": "Sports",
+    "price": 2700,
+    "stock": 41,
+    "description": "Men's running shoes for training and everyday sport.",
+    "image": "images/sports/black-running-shoes-2-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 169
+  },
+  {
+    "name": "Grey Running Shoes",
+    "category": "Sports",
+    "price": 2700,
+    "stock": 18,
+    "description": "Men's running shoes for training and everyday sport.",
+    "image": "images/sports/grey-running-shoes-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 28
+  },
+  {
+    "name": "Black Formal Belt",
+    "category": "Accessories",
+    "price": 800,
+    "stock": 26,
+    "description": "Men's formal belt, everyday fit and finish.",
+    "image": "images/accessories/black-formal-belt-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 46
+  },
+  {
+    "name": "Navy Formal Belt",
+    "category": "Accessories",
+    "price": 800,
+    "stock": 41,
+    "description": "Men's formal belt, everyday fit and finish.",
+    "image": "images/accessories/navy-formal-belt-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 76
+  },
+  {
+    "name": "Tan Formal Belt",
+    "category": "Accessories",
+    "price": 900,
+    "stock": 22,
+    "description": "Men's formal belt, everyday fit and finish.",
+    "image": "images/accessories/tan-formal-belt-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 151
+  },
+  {
+    "name": "Black Formal Belt",
+    "category": "Accessories",
+    "price": 500,
+    "stock": 20,
+    "description": "Men's formal belt, everyday fit and finish.",
+    "image": "images/accessories/black-formal-belt-4-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 8
+  },
+  {
+    "name": "Navy Formal Belt",
+    "category": "Accessories",
+    "price": 850,
+    "stock": 14,
+    "description": "Men's formal belt, everyday fit and finish.",
+    "image": "images/accessories/navy-formal-belt-5-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 85
+  },
+  {
+    "name": "Tan Formal Belt",
+    "category": "Accessories",
+    "price": 600,
+    "stock": 21,
+    "description": "Men's formal belt, everyday fit and finish.",
+    "image": "images/accessories/tan-formal-belt-6-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 162
+  },
+  {
+    "name": "Black Gym Bag",
+    "category": "Sports",
+    "price": 1700,
+    "stock": 8,
+    "description": "Men's gym bag, everyday fit and finish.",
+    "image": "images/sports/black-gym-bag-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 154
+  },
+  {
+    "name": "Navy Gym Bag",
+    "category": "Sports",
+    "price": 1250,
+    "stock": 32,
+    "description": "Men's gym bag, everyday fit and finish.",
+    "image": "images/sports/navy-gym-bag-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 59
+  },
+  {
+    "name": "Tan Gym Bag",
+    "category": "Sports",
+    "price": 1300,
+    "stock": 28,
+    "description": "Men's gym bag, everyday fit and finish.",
+    "image": "images/sports/tan-gym-bag-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 36
+  },
+  {
+    "name": "Black Gym Bag",
+    "category": "Sports",
+    "price": 1650,
+    "stock": 6,
+    "description": "Men's gym bag, everyday fit and finish.",
+    "image": "images/sports/black-gym-bag-4-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 40
+  },
+  {
+    "name": "Navy Gym Bag",
+    "category": "Sports",
+    "price": 1800,
+    "stock": 16,
+    "description": "Men's gym bag, everyday fit and finish.",
+    "image": "images/sports/navy-gym-bag-5-u.jpg",
+    "rating": 3.9,
+    "reviewsCount": 85
+  },
+  {
+    "name": "Tan Gym Bag",
+    "category": "Sports",
+    "price": 1400,
+    "stock": 44,
+    "description": "Men's gym bag, everyday fit and finish.",
+    "image": "images/sports/tan-gym-bag-6-u.jpg",
+    "rating": 3.8,
+    "reviewsCount": 151
+  },
+  {
+    "name": "Black Shaker",
+    "category": "Sports",
+    "price": 300,
+    "stock": 32,
+    "description": "Men's shaker, everyday fit and finish.",
+    "image": "images/sports/black-shaker-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 18
+  },
+  {
+    "name": "Navy Shaker",
+    "category": "Sports",
+    "price": 400,
+    "stock": 30,
+    "description": "Men's shaker, everyday fit and finish.",
+    "image": "images/sports/navy-shaker-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 174
+  },
+  {
+    "name": "Tan Shaker",
+    "category": "Sports",
+    "price": 250,
+    "stock": 31,
+    "description": "Men's shaker, everyday fit and finish.",
+    "image": "images/sports/tan-shaker-u.jpg",
+    "rating": 3.8,
+    "reviewsCount": 172
+  },
+  {
+    "name": "Black Shaker",
+    "category": "Sports",
+    "price": 550,
+    "stock": 30,
+    "description": "Men's shaker, everyday fit and finish.",
+    "image": "images/sports/black-shaker-4-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 25
+  },
+  {
+    "name": "Navy Shaker",
+    "category": "Sports",
+    "price": 300,
+    "stock": 9,
+    "description": "Men's shaker, everyday fit and finish.",
+    "image": "images/sports/navy-shaker-5-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 106
+  },
+  {
+    "name": "Tan Shaker",
+    "category": "Sports",
+    "price": 500,
+    "stock": 39,
+    "description": "Men's shaker, everyday fit and finish.",
+    "image": "images/sports/tan-shaker-6-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 142
+  },
+  {
+    "name": "Black Lifting Straps",
+    "category": "Sports",
+    "price": 150,
+    "stock": 5,
+    "description": "Men's lifting straps, everyday fit and finish.",
+    "image": "images/sports/black-lifting-straps-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 86
+  },
+  {
+    "name": "Navy Lifting Straps",
+    "category": "Sports",
+    "price": 250,
+    "stock": 13,
+    "description": "Men's lifting straps, everyday fit and finish.",
+    "image": "images/sports/navy-lifting-straps-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 14
+  },
+  {
+    "name": "Tan Lifting Straps",
+    "category": "Sports",
+    "price": 700,
+    "stock": 11,
+    "description": "Men's lifting straps, everyday fit and finish.",
+    "image": "images/sports/tan-lifting-straps-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 36
+  },
+  {
+    "name": "Black Lifting Straps",
+    "category": "Sports",
+    "price": 450,
+    "stock": 10,
+    "description": "Men's lifting straps, everyday fit and finish.",
+    "image": "images/sports/black-lifting-straps-4-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 111
+  },
+  {
+    "name": "Tan Gym Gloves",
+    "category": "Sports",
+    "price": 700,
+    "stock": 11,
+    "description": "Men's gym gloves, everyday fit and finish.",
+    "image": "images/sports/tan-gym-gloves-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 65
+  },
+  {
+    "name": "Black Gym Gloves",
+    "category": "Sports",
+    "price": 400,
+    "stock": 32,
+    "description": "Men's gym gloves, everyday fit and finish.",
+    "image": "images/sports/black-gym-gloves-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 121
+  },
+  {
+    "name": "Navy Gym Gloves",
+    "category": "Sports",
+    "price": 750,
+    "stock": 31,
+    "description": "Men's gym gloves, everyday fit and finish.",
+    "image": "images/sports/navy-gym-gloves-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 25
+  },
+  {
+    "name": "Tan Gym Gloves",
+    "category": "Sports",
+    "price": 750,
+    "stock": 22,
+    "description": "Men's gym gloves, everyday fit and finish.",
+    "image": "images/sports/tan-gym-gloves-4-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 179
+  },
+  {
+    "name": "Instagram Suit Look 1",
+    "category": "Suits",
+    "price": 5350,
+    "stock": 15,
+    "description": "Men's suit look, tailored fit.",
+    "image": "images/suits/full-suit-1-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 111
+  },
+  {
+    "name": "Instagram Suit Look 2",
+    "category": "Suits",
+    "price": 5500,
+    "stock": 25,
+    "description": "Men's suit look, tailored fit.",
+    "image": "images/suits/full-suit-2-u.jpg",
+    "rating": 4.0,
+    "reviewsCount": 147
+  },
+  {
+    "name": "Instagram Suit Look 3",
+    "category": "Suits",
+    "price": 5650,
+    "stock": 8,
+    "description": "Men's suit look, tailored fit.",
+    "image": "images/suits/full-suit-3-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 24
+  },
+  {
+    "name": "Instagram Suit Look 4",
+    "category": "Suits",
+    "price": 5800,
+    "stock": 21,
+    "description": "Men's suit look, tailored fit.",
+    "image": "images/suits/full-suit-4-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 32
+  },
+  {
+    "name": "Instagram Suit Look 5",
+    "category": "Suits",
+    "price": 5950,
+    "stock": 18,
+    "description": "Men's suit look, tailored fit.",
+    "image": "images/suits/full-suit-5-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 71
+  },
+  {
+    "name": "Instagram Suit Look 6",
+    "category": "Suits",
+    "price": 6100,
+    "stock": 7,
+    "description": "Men's suit look, tailored fit.",
+    "image": "images/suits/full-suit-6-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 25
+  },
+  {
+    "name": "Instagram Suit Look 7",
+    "category": "Suits",
+    "price": 6250,
+    "stock": 23,
+    "description": "Men's suit look, tailored fit.",
+    "image": "images/suits/full-suit-7-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 67
+  },
+  {
+    "name": "Instagram Suit Look 8",
+    "category": "Suits",
+    "price": 6400,
+    "stock": 25,
+    "description": "Men's suit look, tailored fit.",
+    "image": "images/suits/full-suit-8-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 25
+  },
+  {
+    "name": "Formal Instagram Look 9",
+    "category": "Suits",
+    "price": 6480,
+    "stock": 19,
+    "description": "Men's formal suit look, tailored fit.",
+    "image": "images/suits/full-suit-9-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 78
+  },
+  {
+    "name": "Formal Instagram Look 10",
+    "category": "Suits",
+    "price": 6600,
+    "stock": 9,
+    "description": "Men's formal suit look, tailored fit.",
+    "image": "images/suits/full-suit-10-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 183
+  },
+  {
+    "name": "Formal Instagram Look 11",
+    "category": "Suits",
+    "price": 6720,
+    "stock": 5,
+    "description": "Men's formal suit look, tailored fit.",
+    "image": "images/suits/full-suit-11-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 128
+  },
+  {
+    "name": "Formal Instagram Look 12",
+    "category": "Suits",
+    "price": 6840,
+    "stock": 24,
+    "description": "Men's formal suit look, tailored fit.",
+    "image": "images/suits/full-suit-12-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 151
+  },
+  {
+    "name": "Formal Instagram Look 13",
+    "category": "Suits",
+    "price": 6960,
+    "stock": 24,
+    "description": "Men's formal suit look, tailored fit.",
+    "image": "images/suits/full-suit-13-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 196
+  },
+  {
+    "name": "Formal Instagram Look 14",
+    "category": "Suits",
+    "price": 7080,
+    "stock": 17,
+    "description": "Men's formal suit look, tailored fit.",
+    "image": "images/suits/full-suit-14-u.jpg",
+    "rating": 4.2,
+    "reviewsCount": 125
+  },
+  {
+    "name": "Formal Instagram Look 15",
+    "category": "Suits",
+    "price": 7200,
+    "stock": 28,
+    "description": "Men's formal suit look, tailored fit.",
+    "image": "images/suits/full-suit-15-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 53
+  },
+  {
+    "name": "Formal Instagram Look 16",
+    "category": "Suits",
+    "price": 7320,
+    "stock": 12,
+    "description": "Men's formal suit look, tailored fit.",
+    "image": "images/suits/full-suit-16-u.jpg",
+    "rating": 4.1,
+    "reviewsCount": 43
+  },
+  {
+    "name": "Premium Blazer Look",
+    "category": "Jackets",
+    "price": 7050,
+    "stock": 18,
+    "description": "Premium branded look, refined tailoring and fabric.",
+    "image": "images/jackets/premium-look-1-u.jpg",
+    "rating": 4.9,
+    "reviewsCount": 239
+  },
+  {
+    "name": "Premium Leather Jacket Look",
+    "category": "Jackets",
+    "price": 7300,
+    "stock": 18,
+    "description": "Premium branded look, refined tailoring and fabric.",
+    "image": "images/jackets/premium-look-2-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 238
+  },
+  {
+    "name": "Premium Tuxedo Look",
+    "category": "Suits",
+    "price": 7550,
+    "stock": 10,
+    "description": "Premium branded look, refined tailoring and fabric.",
+    "image": "images/suits/full-suit-17-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 151
+  },
+  {
+    "name": "Premium Evening Suit Look",
+    "category": "Suits",
+    "price": 7800,
+    "stock": 19,
+    "description": "Premium branded look, refined tailoring and fabric.",
+    "image": "images/suits/full-suit-18-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 223
+  },
+  {
+    "name": "Premium Polo Shirt Look",
+    "category": "Shirts",
+    "price": 8050,
+    "stock": 9,
+    "description": "Premium branded look, refined tailoring and fabric.",
+    "image": "images/shirts/premium-look-5-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 97
+  },
+  {
+    "name": "Premium Tweed Blazer Look",
+    "category": "Jackets",
+    "price": 8300,
+    "stock": 8,
+    "description": "Premium branded look, refined tailoring and fabric.",
+    "image": "images/jackets/premium-look-6-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 227
+  },
+  {
+    "name": "Premium Layered Look",
+    "category": "Jackets",
+    "price": 8550,
+    "stock": 5,
+    "description": "Premium branded look, refined tailoring and fabric.",
+    "image": "images/jackets/premium-look-7-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 121
+  },
+  {
+    "name": "Premium Classic Suit Look",
+    "category": "Suits",
+    "price": 8800,
+    "stock": 18,
+    "description": "Premium branded look, refined tailoring and fabric.",
+    "image": "images/suits/full-suit-19-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 177
+  },
+  {
+    "name": "Technical Bomber Jacket",
+    "category": "Jackets",
+    "price": 2590,
+    "stock": 28,
+    "description": "Technical Bomber Jacket from the Zara Man collection, premium menswear finish.",
+    "image": "images/jackets/zara-1-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 30
+  },
+  {
+    "name": "Wool Leather Collar Jacket",
+    "category": "Jackets",
+    "price": 8990,
+    "stock": 11,
+    "description": "Wool Leather Collar Jacket from the Zara Man collection, premium menswear finish.",
+    "image": "images/jackets/zara-2-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 39
+  },
+  {
+    "name": "Basic Loose Jogger Trousers",
+    "category": "Trousers",
+    "price": 2290,
+    "stock": 14,
+    "description": "Basic Loose Jogger Trousers from the Zara Man collection, premium menswear finish.",
+    "image": "images/trousers/zara-3-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 8
+  },
+  {
+    "name": "Basic Slim Fit Jeans",
+    "category": "Trousers",
+    "price": 2290,
+    "stock": 40,
+    "description": "Basic Slim Fit Jeans from the Zara Man collection, premium menswear finish.",
+    "image": "images/trousers/zara-4-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 10
+  },
+  {
+    "name": "Double Breasted Suit Blazer",
+    "category": "Suits",
+    "price": 8290,
+    "stock": 35,
+    "description": "Double Breasted Suit Blazer from the Zara Man collection, premium menswear finish.",
+    "image": "images/suits/zara-5-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 20
+  },
+  {
+    "name": "Pinstripe Suit Blazer",
+    "category": "Suits",
+    "price": 8290,
+    "stock": 13,
+    "description": "Pinstripe Suit Blazer from the Zara Man collection, premium menswear finish.",
+    "image": "images/suits/zara-6-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 8
+  },
+  {
+    "name": "Wool Belted Coat",
+    "category": "Jackets",
+    "price": 7490,
+    "stock": 15,
+    "description": "Wool Belted Coat from the Zara Man collection, premium menswear finish.",
+    "image": "images/jackets/zara-7-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 45
+  },
+  {
+    "name": "Technical Parka Hoodie",
+    "category": "Jackets",
+    "price": 6690,
+    "stock": 11,
+    "description": "Technical Parka Hoodie from the Zara Man collection, premium menswear finish.",
+    "image": "images/jackets/zara-8-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 30
+  },
+  {
+    "name": "Technical Training T-Shirt",
+    "category": "T-Shirts",
+    "price": 1290,
+    "stock": 11,
+    "description": "Technical Training T-Shirt from the Zara Man collection, premium menswear finish.",
+    "image": "images/t-shirts/zara-9-u.jpg",
+    "rating": 5.0,
+    "reviewsCount": 7
+  },
+  {
+    "name": "Basic Medium Weight T-Shirt",
+    "category": "T-Shirts",
+    "price": 1290,
+    "stock": 16,
+    "description": "Basic Medium Weight T-Shirt from the Zara Man collection, premium menswear finish.",
+    "image": "images/t-shirts/zara-10-u.jpg",
+    "rating": 4.4,
+    "reviewsCount": 14
+  },
+  {
+    "name": "Dynamic Slim Suit Blazer",
+    "category": "Suits",
+    "price": 5690,
+    "stock": 15,
+    "description": "Dynamic Slim Suit Blazer from the Zara Man collection, premium menswear finish.",
+    "image": "images/suits/zara-11-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 40
+  },
+  {
+    "name": "Faux Fur Bomber Jacket",
+    "category": "Jackets",
+    "price": 5690,
+    "stock": 19,
+    "description": "Faux Fur Bomber Jacket from the Zara Man collection, premium menswear finish.",
+    "image": "images/jackets/zara-12-u.jpg",
+    "rating": 4.3,
+    "reviewsCount": 41
+  },
+  {
+    "name": "Satin Padded Jacket",
+    "category": "Jackets",
+    "price": 5690,
+    "stock": 20,
+    "description": "Satin Padded Jacket from the Zara Man collection, premium menswear finish.",
+    "image": "images/jackets/zara-13-u.jpg",
+    "rating": 4.5,
+    "reviewsCount": 40
+  },
+  {
+    "name": "Leather Effect Jacket",
+    "category": "Jackets",
+    "price": 4990,
+    "stock": 12,
+    "description": "Leather Effect Jacket from the Zara Man collection, premium menswear finish.",
+    "image": "images/jackets/zara-14-u.jpg",
+    "rating": 4.7,
+    "reviewsCount": 44
+  },
+  {
+    "name": "Cropped Denim Jacket",
+    "category": "Jackets",
+    "price": 4990,
+    "stock": 21,
+    "description": "Cropped Denim Jacket from the Zara Man collection, premium menswear finish.",
+    "image": "images/jackets/zara-15-u.jpg",
+    "rating": 4.6,
+    "reviewsCount": 39
+  },
+  {
+    "name": "Wool Regular Jumper",
+    "category": "Hoodies",
+    "price": 4990,
+    "stock": 35,
+    "description": "Wool Regular Jumper from the Zara Man collection, premium menswear finish.",
+    "image": "images/hoodies/zara-16-u.jpg",
+    "rating": 4.8,
+    "reviewsCount": 34
+  }
+]

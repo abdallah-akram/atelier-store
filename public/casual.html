@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=2" />
+    <title>Casual — Atelier Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="Casual">
+    <nav class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#"
+          ><svg
+            class="logo"
+            viewBox="3 1 42 44"
+            role="img"
+            aria-label="Atelier Store logo"
+          >
+            <path
+              d="M11 42V25a13 13 0 0 1 26 0v17"
+              fill="none"
+              stroke="#b4552d"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <path
+              d="M18 42V28a6 6 0 0 1 12 0v14"
+              fill="none"
+              stroke="#4a382a"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <circle cx="24" cy="17" r="3.4" fill="#b08d57" />
+            <path
+              d="M6 42h36"
+              stroke="#26221d"
+              stroke-width="3"
+              stroke-linecap="round"
+            /></svg
+          ><span>Atelier<em>Store</em></span></a
+        >
+        <div class="nav-search" id="navSearch" title="Search">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input id="search" placeholder="Search the collection" />
+        </div>
+        <div class="nav-actions">
+          <button class="cart-btn" id="cartBtn">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M6 8h15l-1.5 9h-12z" />
+              <path d="M6 8 5 3H2" />
+              <circle cx="9" cy="20" r="1.4" />
+              <circle cx="18" cy="20" r="1.4" /></svg
+            >Cart<span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+        <div class="page-menu">
+          <a href="index.html">Home</a><a href="formal.html">Formal</a
+          ><a href="semi-formal.html">Semi Formal</a
+          ><a href="casual.html">Casual</a><a href="sports.html">Sports</a
+          ><a href="bags.html">Bags</a
+          ><a href="accessories.html">Accessories</a>
+        </div>
+      </div>
+    </nav>
+    <header class="hero page-hero">
+      <div class="hero-photo"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Atelier Store</p>
+          <h1>Casual</h1>
+          <p class="hero-sub">Tees, hoodies, jeans and everyday sneakers.</p>
+          <div class="hero-meta">
+            <span><strong id="heroCount">0</strong> products</span>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="productsSection">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Shop floor</p>
+            <h3>Casual collection</h3>
+          </div>
+          <select id="sort" class="sort" aria-label="Sort products">
+            <option value="newest">Newest first</option>
+            <option value="price-low">Price, low to high</option>
+            <option value="price-high">Price, high to low</option>
+            <option value="rating">Top rated</option>
+            <option value="stock">Most stock</option>
+          </select>
+        </div>
+        <div class="chips" id="chips" style="display: none"></div>
+        <div id="productsGrid"></div>
+        <div class="empty" id="emptyState" style="display: none">
+          <h3>Nothing on this shelf</h3>
+          <p>Try another search.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Atelier<em>Store</em></p>
+          <p>
+            Men's clothing, shoes, bags and watches, sold online with delivery
+            across Egypt.
+          </p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <a href="formal.html">Formal</a
+          ><a href="semi-formal.html">Semi Formal</a
+          ><a href="casual.html">Casual</a><a href="trousers.html">Trousers</a
+          ><a href="bags.html">Bags</a
+          ><a href="accessories.html">Accessories</a>
+        </div>
+        <div>
+          <h4>About us</h4>
+          <a href="#">Our story</a><a href="#">Quality &amp; fabrics</a
+          ><a href="#">Size guide</a><a href="#">Careers</a>
+        </div>
+        <div>
+          <h4>Contact us</h4>
+          <a href="mailto:support@atelierstore.example"
+            >support@atelierstore.example</a
+          ><a href="tel:+201000000000">+20 100 000 0000</a
+          ><span>Online only · Delivery 2-5 days</span
+          ><span>Returns within 14 days</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Atelier Store. All rights reserved.</span
+        ><span>Privacy · Terms · Shipping &amp; returns</span>
+      </div>
+    </footer>
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+      <div class="drawer-head">
+        <div>
+          <p class="kicker">Checkout</p>
+          <h2>Your cart</h2>
+        </div>
+        <button class="icon-btn" id="closeCart" aria-label="Close cart">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="M5 5l14 14M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="cart-total">
+        <span>Total</span><strong id="cartTotal">0 EGP</strong>
+      </div>
+      <button class="btn btn-solid btn-full" id="checkoutBtn">
+        Place order
+      </button>
+      <p class="muted small">Placing an order confirms it and updates stock.</p>
+    </aside>
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <p class="kicker">Remove from store</p>
+        <h3>Delete this product?</h3>
+        <p id="modalText">This will remove it from the store.</p>
+        <div class="modal-btns">
+          <button class="btn btn-line-dark" id="modalCancel">Keep it</button
+          ><button class="btn btn-danger" id="modalConfirm">Delete</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg?v=2" />
+<title>Dashboard — Atelier Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body data-page="Dashboard">
+<nav class="nav"><div class="nav-inner">
+<a class="brand" href="#"><svg class="logo" viewBox="3 1 42 44" role="img" aria-label="Atelier Store logo"><path d="M11 42V25a13 13 0 0 1 26 0v17" fill="none" stroke="#b4552d" stroke-width="3" stroke-linecap="round"/><path d="M18 42V28a6 6 0 0 1 12 0v14" fill="none" stroke="#4a382a" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="17" r="3.4" fill="#b08d57"/><path d="M6 42h36" stroke="#26221d" stroke-width="3" stroke-linecap="round"/></svg><span>Atelier<em>Store</em></span></a>
+<div class="nav-search" id="navSearch" title="Search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="search" placeholder="Search the collection" /></div>
+<div class="nav-actions">
+<button class="cart-btn" id="cartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>Cart<span class="cart-count" id="cartCount">0</span></button></div>
+<div class="page-menu"><a href="../index.html">Home</a><a href="../formal.html">Formal</a><a href="../semi-formal.html">Semi Formal</a><a href="../casual.html">Casual</a><a href="../sports.html">Sports</a><a href="../bags.html">Bags</a><a href="../accessories.html">Accessories</a></div></div></nav>
+<header class="hero">
+<div class="hero-photo"></div>
+<div class="hero-inner">
+<div class="hero-copy">
+<p class="eyebrow">Men's collection — Winter 2026</p>
+<h1>Menswear,<br/>chosen well.</h1>
+<p class="hero-sub">Shirts, tees, hoodies, jackets, trousers, shoes, bags and watches. Manage stock, prices, orders and revenue from one dashboard. Online only, delivery across Egypt.</p>
+<div class="hero-btns">
+<button class="btn btn-solid" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">Browse the collection</button>
+<button class="btn btn-line" id="seedBtn">Load sample stock</button>
+</div>
+<div class="hero-meta"><span><strong id="heroCount">0</strong> products in store</span><span class="dot"></span><span>Updated just now</span></div>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section class="stats">
+<div class="stat"><span class="stat-label">Products</span><span class="stat-value" id="totalProducts">0</span><span class="stat-note">across all categories</span></div>
+<div class="stat"><span class="stat-label">Inventory value</span><span class="stat-value"><span id="inventoryValue">0</span><small> EGP</small></span><span class="stat-note">at retail price</span></div>
+<div class="stat"><span class="stat-label">Orders</span><span class="stat-value" id="totalOrders">0</span><span class="stat-note">completed checkouts</span></div>
+<div class="stat"><span class="stat-label">Revenue</span><span class="stat-value"><span id="revenue">0</span><small> EGP</small></span><span class="stat-note">all time</span></div>
+<div class="stat warn"><span class="stat-label">Low stock</span><span class="stat-value" id="lowStock">0</span><span class="stat-note">five units or fewer</span></div>
+</section>
+<section class="chart-card">
+<div class="section-head"><div><p class="kicker">Inventory</p><h3>Value by category</h3></div><span class="head-note">Dashboard</span></div>
+<div id="chart"></div>
+</section>
+<div class="layout">
+<aside class="card form-card">
+<p class="kicker">Stock room</p>
+<h2 id="formTitle">Add a product</h2>
+<p class="muted">New products appear in the collection right away.</p>
+<form id="productForm">
+<label for="name">Product name</label><input id="name" placeholder="e.g. Linen overshirt" required />
+<label for="description">Description</label><input id="description" placeholder="Material, size, finish" />
+<div class="row2"><div><label for="price">Price (EGP)</label><input id="price" type="number" min="0" step="0.01" placeholder="850" required /></div>
+<div><label for="stock">Stock</label><input id="stock" type="number" min="0" placeholder="20" required /></div></div>
+<label for="category">Category</label><select id="category" required><option value="">Choose a category</option><option>Shirts</option><option>T-Shirts</option><option>Hoodies</option><option>Jackets</option><option>Trousers</option><option>Shoes</option><option>Bags</option><option>Watches</option><option>Suits</option><option>Ties</option><option>Accessories</option></select>
+<label>Product image</label><input id="image" type="hidden" /><label for="imageFile" class="dropzone" id="dropzone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span><strong>Upload a photo</strong><small>From your device · JPG or PNG</small></span></label><input id="imageFile" type="file" accept="image/*" hidden />
+<div class="preview"><img id="previewImg" src="../images/preview-placeholder2.jpg" alt="Product preview" onerror="this.onerror=null;this.src='../images/preview-placeholder2.jpg'" /><div><div class="preview-name" id="previewName">Product preview</div><div class="preview-price" id="previewPrice">0 EGP</div></div></div>
+<button class="btn btn-solid btn-full" type="submit" id="submitBtn">Add to store</button>
+<button class="btn btn-line-dark btn-full" type="button" id="cancelBtn">Cancel editing</button>
+</form>
+<div class="orders-box"><h3>Recent orders</h3><div id="recentOrders"><p class="muted">No orders yet.</p></div></div>
+</aside>
+<section id="productsSection">
+<div class="section-head"><div><p class="kicker">Shop floor</p><h3>The collection</h3></div>
+<select id="sort" class="sort" aria-label="Sort products"><option value="newest">Newest first</option><option value="price-low">Price, low to high</option><option value="price-high">Price, high to low</option><option value="rating">Top rated</option><option value="stock">Most stock</option></select></div>
+<div class="chips" id="chips"></div>
+<div id="productsGrid"></div>
+<div class="empty" id="emptyState" style="display:none"><h3>Nothing on this shelf</h3><p>Add a product from the stock room, or load the sample stock.</p></div>
+</section>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><p class="footer-brand">Atelier<em>Store</em></p><p>Men's clothing, shoes, bags and watches, sold online with delivery across Egypt.</p></div>
+<div><h4>Shop</h4><a href="../formal.html">Formal</a><a href="../semi-formal.html">Semi Formal</a><a href="../casual.html">Casual</a><a href="../trousers.html">Trousers</a><a href="../bags.html">Bags</a><a href="../accessories.html">Accessories</a></div>
+<div><h4>About us</h4><a href="#">Our story</a><a href="#">Quality &amp; fabrics</a><a href="#">Size guide</a><a href="#">Careers</a></div>
+<div><h4>Contact us</h4><a href="mailto:support@atelierstore.example">support@atelierstore.example</a><a href="tel:+201000000000">+20 100 000 0000</a><span>Online only · Delivery 2-5 days</span><span>Returns within 14 days</span></div>
+</div><div class="footer-bottom"><span>© 2026 Atelier Store. All rights reserved.</span><span>Privacy · Terms · Shipping &amp; returns</span></div></footer>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+<div class="drawer-head"><div><p class="kicker">Checkout</p><h2>Your cart</h2></div><button class="icon-btn" id="closeCart" aria-label="Close cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div id="cartItems"></div>
+<div class="cart-total"><span>Total</span><strong id="cartTotal">0 EGP</strong></div>
+<button class="btn btn-solid btn-full" id="checkoutBtn">Place order</button>
+<p class="muted small">Placing an order confirms it and updates stock.</p>
+</aside>
+<div class="modal-overlay" id="modalOverlay"><div class="modal">
+<p class="kicker">Remove from store</p><h3>Delete this product?</h3><p id="modalText">This will remove it from the store.</p>
+<div class="modal-btns"><button class="btn btn-line-dark" id="modalCancel">Keep it</button><button class="btn btn-danger" id="modalConfirm">Delete</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script src="../script.js"></script>
+</body></html>

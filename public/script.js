@@ -1,0 +1,583 @@
+let editingId = null;
+let allProducts = [];
+let cart = [];
+let activeCategory = ["Home", "Dashboard"].includes(document.body.dataset.page)
+  ? "All"
+  : document.body.dataset.page || "All";
+let deleteId = null;
+
+const photos = {};
+const starSvg =
+  '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>';
+const bagSvg =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>';
+const trashSvg =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></svg>';
+const categories = [
+  "All",
+  "Formal",
+  "Semi Formal",
+  "Casual",
+  "Sports",
+  "Bags",
+  "Accessories",
+  "Shirts",
+  "T-Shirts",
+  "Hoodies",
+  "Jackets",
+  "Trousers",
+  "Shoes",
+  "Suits",
+  "Ties",
+];
+const fmt = (n) => Number(n).toLocaleString() + " EGP";
+const $ = (id) => document.getElementById(id);
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = "toast show";
+  setTimeout(() => (t.className = "toast"), 2700);
+}
+
+function animateCount(id, target) {
+  const el = $(id);
+  const start = Number(el.dataset.v || 0);
+  const t0 = performance.now();
+  function step(t) {
+    const p = Math.min((t - t0) / 700, 1);
+    el.textContent = Math.round(start + (target - start) * p).toLocaleString();
+    if (p < 1) requestAnimationFrame(step);
+    else el.dataset.v = target;
+  }
+  requestAnimationFrame(step);
+}
+
+function renderChips() {
+  $("chips").innerHTML = categories
+    .map(
+      (c) =>
+        `<button class="chip ${c === activeCategory ? "active" : ""}" onclick="setCategory('${c}')">${c === "All" ? "All products" : c}</button>`,
+    )
+    .join("");
+}
+function setCategory(c) {
+  activeCategory = c;
+  renderChips();
+  loadProducts();
+}
+
+const formalTypes = [
+  "Suit",
+  "Tuxedo",
+  "Tie",
+  "Oxford Shirt",
+  "Formal Trousers",
+  "Formal Shoes",
+  "Formal Belt",
+  "Oxford Shoes",
+  "Derby Shoes",
+];
+const semiTypes = [
+  "Linen Shirt",
+  "Striped Shirt",
+  "Flannel Check Shirt",
+  "Blazer",
+  "Chino Trousers",
+  "Corduroy Trousers",
+  "Loafers",
+  "Leather Jacket",
+  "Layered Look",
+  "Polo Shirt",
+  "White Sneakers",
+  "Canvas Shoes",
+  "Minimal Sneakers",
+  "Leather Sneakers",
+];
+const sportsTypes = [
+  "Track Jacket",
+  "Gym Tee",
+  "Training Shorts",
+  "Running Shoes",
+  "Sport Watch",
+  "Sweatpants",
+  "Gym Bag",
+  "Shaker",
+  "Lifting Straps",
+  "Gym Gloves",
+];
+function styleOf(p) {
+  if (p.category === "Sports" || sportsTypes.some((t) => p.name.includes(t)))
+    return "Sports";
+  if (p.category === "Bags") return "Bags";
+  if (p.category === "Watches" || p.category === "Accessories")
+    return "Accessories";
+  if (
+    p.category === "Suits" ||
+    p.category === "Ties" ||
+    formalTypes.some((t) => p.name.includes(t))
+  )
+    return "Formal";
+  if (semiTypes.some((t) => p.name.includes(t))) return "Semi Formal";
+  return "Casual";
+}
+const isAdmin = document.body.dataset.page === "Dashboard";
+const imgPrefix = location.pathname.includes("/admin") ? "../" : "";
+const imgSrc = (p) =>
+  !p
+    ? imgPrefix + "images/preview-placeholder2.jpg"
+    : p.startsWith("data:") || p.startsWith("http")
+      ? p
+      : imgPrefix + p;
+function productCard(p, i) {
+  return `
+    <article class="product" style="animation-delay:${Math.min(i, 12) * 40}ms">
+      <div class="cover">
+        <img src="${imgSrc(p.image)}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src=imgPrefix+'images/preview-placeholder2.jpg'" />
+        <span class="cat">${p.category}</span><span class="rate">${p.rating ? starSvg + p.rating + (p.reviewsCount ? " (" + p.reviewsCount + ")" : "") : "No ratings yet"}</span>
+      </div>
+      <div class="pbody">
+        <div class="pname">${p.name}</div>
+        <div class="pdesc">${p.description || "Men's essential from our store."}</div>
+        <div class="prow"><span class="price">${Number(p.price).toLocaleString()} <small>EGP</small></span>
+        <span class="stock ${p.stock <= 5 ? "low" : ""}">${p.stock === 0 ? "Out of stock" : p.stock <= 5 ? "Only " + p.stock + " left" : p.stock + " in stock"}</span></div>
+        <div class="stockbar"><div class="${p.stock <= 5 ? "low" : ""}" style="width:${Math.min(p.stock * 2, 100)}%"></div></div>
+        <div class="pactions">
+          <button class="pbtn add" ${p.stock === 0 ? "disabled" : ""} onclick="addToCart('${p._id}')">${bagSvg}Add to cart</button>
+          ${isAdmin ? `<button class="pbtn edit" onclick="editProduct('${p._id}')">Update</button><button class="pbtn del" onclick="askDelete('${p._id}')">${trashSvg}</button>` : ""}
+        </div>
+      </div>
+    </article>`;
+}
+function renderProducts() {
+  if (document.body.dataset.page === "Home") {
+    const featured = [...allProducts]
+      .sort((a, b) => (b.rating || 0) - (a.rating || 0))
+      .slice(0, 9);
+    $("productsGrid").innerHTML =
+      `<div class="products">${featured.map(productCard).join("")}</div>`;
+    return;
+  }
+  $("emptyState").style.display = allProducts.length ? "none" : "block";
+  const cats = [
+    "Suits",
+    "Ties",
+    "Shirts",
+    "T-Shirts",
+    "Hoodies",
+    "Jackets",
+    "Trousers",
+    "Shoes",
+    "Sports",
+    "Bags",
+    "Watches",
+    "Accessories",
+  ];
+  const subType = (p) => {
+    if (p.name.includes("Formal Belt")) return "Formal Belts";
+    if (p.category === "Accessories")
+      return p.name.includes("Sunglasses")
+        ? "Sunglasses"
+        : p.name.includes("Belt")
+          ? "Belts"
+          : p.name.includes("Cap")
+            ? "Caps"
+            : "Accessories";
+    if (p.category === "Watches") return "Watches";
+    if (styleOf(p) === "Sports")
+      return sportsTypes.find((t) => p.name.includes(t)) || "Sports";
+    return p.category;
+  };
+  const subOrder = [
+    "Suits",
+    "Shirts",
+    "Jackets",
+    "T-Shirts",
+    "Hoodies",
+    "Trousers",
+    "Shoes",
+    "Track Jacket",
+    "Gym Tee",
+    "Training Shorts",
+    "Running Shoes",
+    "Sweatpants",
+    "Bags",
+    "Watches",
+    "Sunglasses",
+    "Caps",
+    "Belts",
+    "Formal Belts",
+    "Ties",
+    "Gym Bag",
+    "Shaker",
+    "Lifting Straps",
+    "Gym Gloves",
+    "Sport Watch",
+    "Accessories",
+    "Sports",
+  ];
+  const sortSubs = (subs) =>
+    subs.sort(
+      (a, b) =>
+        (subOrder.indexOf(a) + 1 || 99) - (subOrder.indexOf(b) + 1 || 99),
+    );
+  const section = (cat, items) =>
+    items.length
+      ? `<section class="cat-section"><div class="cat-head"><h3>${cat}</h3><span>${items.length} products</span></div><div class="products">${items.map(productCard).join("")}</div></section>`
+      : "";
+  if ($("search").value) {
+    $("productsGrid").innerHTML =
+      `<div class="products">${allProducts.map(productCard).join("")}</div>`;
+    return;
+  }
+  if (
+    [
+      "Formal",
+      "Semi Formal",
+      "Casual",
+      "Sports",
+      "Bags",
+      "Accessories",
+    ].includes(activeCategory)
+  ) {
+    const items = allProducts.filter((p) => styleOf(p) === activeCategory);
+    const subs = sortSubs([...new Set(items.map(subType))]);
+    $("productsGrid").innerHTML = subs
+      .map((cat) =>
+        section(
+          cat,
+          items.filter((p) => subType(p) === cat),
+        ),
+      )
+      .join("");
+    return;
+  }
+  if (activeCategory !== "All") {
+    $("productsGrid").innerHTML = section(activeCategory, allProducts);
+    return;
+  }
+  $("productsGrid").innerHTML = [
+    "Formal",
+    "Semi Formal",
+    "Casual",
+    "Sports",
+    "Bags",
+    "Accessories",
+  ]
+    .map((style) => {
+      const items = allProducts.filter((p) => styleOf(p) === style);
+      const title = style;
+      return (
+        `<section class="style-section"><div class="style-head"><h2>${title}</h2><span>${items.length} products</span></div>` +
+        sortSubs([...new Set(items.map(subType))])
+          .map((cat) =>
+            section(
+              cat,
+              items.filter((p) => subType(p) === cat),
+            ),
+          )
+          .join("") +
+        `</section>`
+      );
+    })
+    .join("");
+}
+
+async function loadProducts() {
+  const q = new URLSearchParams({
+    search: $("search").value,
+    category: [
+      "Formal",
+      "Semi Formal",
+      "Casual",
+      "Sports",
+      "Bags",
+      "Accessories",
+    ].includes(activeCategory)
+      ? "All"
+      : activeCategory,
+    sort: $("sort").value,
+  });
+  allProducts = await (await fetch("/api/products?" + q)).json();
+  renderProducts();
+}
+
+async function loadStats() {
+  if (!$("chart")) {
+    const q = new URLSearchParams({ category: "All" });
+    const all = await (await fetch("/api/products?" + q)).json();
+    $("heroCount").textContent = allProducts.length;
+    return;
+  }
+  const s = await (await fetch("/api/stats")).json();
+  animateCount("totalProducts", s.totalProducts);
+  $("heroCount").textContent = s.totalProducts;
+  animateCount("inventoryValue", s.inventoryValue);
+  animateCount("totalOrders", s.totalOrders);
+  animateCount("revenue", s.revenue);
+  animateCount("lowStock", s.lowStock);
+  const entries = Object.entries(s.byCategory);
+  const max = Math.max(...entries.map((e) => e[1]), 1);
+  $("chart").innerHTML = entries.length
+    ? entries
+        .map(
+          ([cat, val]) => `<div class="bar-row"><span>${cat}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${(val / max) * 100}%"></div></div>
+        <span class="bar-value">${fmt(val)}</span></div>`,
+        )
+        .join("")
+    : '<p class="muted">No data yet — add products to see the chart.</p>';
+  const orders = await (await fetch("/api/orders")).json();
+  $("recentOrders").innerHTML = orders.length
+    ? orders
+        .slice(0, 5)
+        .map(
+          (o) =>
+            `<div class="order-line"><span>Order · ${o.items.reduce((a, i) => a + i.quantity, 0)} items</span><strong>${fmt(o.total)}</strong></div>`,
+        )
+        .join("")
+    : '<p class="muted">No orders yet.</p>';
+}
+
+async function refresh() {
+  await loadProducts();
+  await loadStats();
+}
+
+// ---------- Search / Sort ----------
+let searchTimer;
+$("search").addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(loadProducts, 250);
+});
+$("search").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    loadProducts();
+    document
+      .getElementById("productsSection")
+      .scrollIntoView({ behavior: "smooth" });
+  }
+});
+$("navSearch").addEventListener("click", (e) => {
+  if (e.target.id !== "search") $("search").focus();
+  if ($("search").value)
+    document
+      .getElementById("productsSection")
+      .scrollIntoView({ behavior: "smooth" });
+});
+$("sort").addEventListener("change", loadProducts);
+
+// ---------- Live preview ----------
+function updatePreview() {
+  $("previewName").textContent = $("name").value || "Product preview";
+  $("previewPrice").textContent = fmt($("price").value || 0);
+  $("previewImg").src = imgSrc($("image").value);
+}
+if ($("productForm"))
+  ["name", "price", "category", "image"].forEach((id) =>
+    $(id).addEventListener("input", updatePreview),
+  );
+
+// ---------- Add / Update ----------
+function stopEditing() {
+  editingId = null;
+  $("formTitle").textContent = "Add a product";
+  $("submitBtn").textContent = "Add to store";
+  $("cancelBtn").style.display = "none";
+  $("productForm").reset();
+  updatePreview();
+}
+if ($("cancelBtn")) $("cancelBtn").onclick = stopEditing;
+
+if ($("productForm"))
+  $("productForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = {
+      name: $("name").value,
+      description: $("description").value,
+      price: Number($("price").value),
+      category: $("category").value,
+      stock: Number($("stock").value),
+      image: $("image").value,
+    };
+    if (editingId) {
+      await fetch("/api/products/" + editingId, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      toast("Product updated");
+    } else {
+      await fetch("/api/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      toast("Product added to the store");
+    }
+    stopEditing();
+    refresh();
+  });
+
+function editProduct(id) {
+  if (!$("productForm")) {
+    location.href = "index.html";
+    return;
+  }
+  const p = allProducts.find((x) => x._id === id);
+  editingId = id;
+  $("name").value = p.name;
+  $("description").value = p.description || "";
+  $("price").value = p.price;
+  $("category").value = p.category;
+  $("stock").value = p.stock;
+  $("image").value = p.image || "";
+  $("formTitle").textContent = "Update Product";
+  $("submitBtn").textContent = "Save changes";
+  $("cancelBtn").style.display = "block";
+  updatePreview();
+  document
+    .querySelector(".form-card")
+    .scrollIntoView({ behavior: "smooth", block: "start" });
+  $("name").focus();
+  toast("Editing: " + p.name);
+}
+
+// ---------- Delete with custom modal ----------
+function askDelete(id) {
+  deleteId = id;
+  const p = allProducts.find((x) => x._id === id);
+  $("modalText").textContent =
+    '"' + p.name + '" will be removed from the store.';
+  $("modalOverlay").classList.add("open");
+}
+$("modalCancel").onclick = () => $("modalOverlay").classList.remove("open");
+$("modalConfirm").onclick = async () => {
+  await fetch("/api/products/" + deleteId, { method: "DELETE" });
+  $("modalOverlay").classList.remove("open");
+  toast("Product deleted");
+  refresh();
+};
+
+// ---------- Cart ----------
+function renderCart() {
+  $("cartCount").textContent = cart.reduce((a, i) => a + i.quantity, 0);
+  $("cartTotal").textContent = fmt(
+    cart.reduce((a, i) => a + i.price * i.quantity, 0),
+  );
+  $("cartItems").innerHTML = cart.length
+    ? cart
+        .map(
+          (i) => `<div class="cart-item"><img src="${imgSrc(i.image)}" alt="" />
+        <div><div class="ci-name">${i.name}</div><div class="ci-price">${fmt(i.price)}</div></div>
+        <div class="qty"><button onclick="changeQty('${i._id}',-1)">−</button><strong>${i.quantity}</strong><button onclick="changeQty('${i._id}',1)">+</button></div></div>`,
+        )
+        .join("")
+    : '<p class="muted" style="text-align:center;padding:30px 0">Your cart is empty.</p>';
+}
+function addToCart(id) {
+  const p = allProducts.find((x) => x._id === id);
+  const item = cart.find((x) => x._id === id);
+  if (item) {
+    if (item.quantity >= p.stock) return toast("No more stock available");
+    item.quantity++;
+  } else cart.push({ ...p, quantity: 1 });
+  renderCart();
+  toast("Added to cart: " + p.name);
+}
+function changeQty(id, delta) {
+  const item = cart.find((x) => x._id === id);
+  item.quantity += delta;
+  if (item.quantity <= 0) cart = cart.filter((x) => x._id !== id);
+  renderCart();
+}
+function openCart(open) {
+  $("cartDrawer").classList.toggle("open", open);
+  $("drawerOverlay").classList.toggle("open", open);
+}
+$("cartBtn").onclick = () => openCart(true);
+$("closeCart").onclick = () => openCart(false);
+$("drawerOverlay").onclick = () => openCart(false);
+
+$("checkoutBtn").onclick = async () => {
+  if (!cart.length) return toast("Your cart is empty");
+  const res = await fetch("/api/orders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      items: cart.map((i) => ({ productId: i._id, quantity: i.quantity })),
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) return toast(data.error);
+  cart = [];
+  renderCart();
+  openCart(false);
+  toast("Order placed — " + fmt(data.total));
+  refresh();
+};
+
+// ---------- Seed ----------
+if ($("seedBtn"))
+  $("seedBtn").onclick = async () => {
+    const res = await fetch("/api/seed", { method: "POST" });
+    const data = await res.json();
+    toast(res.status === 201 ? "Sample stock added" : data.message);
+    refresh();
+  };
+
+renderChips();
+renderCart();
+if ($("productForm")) updatePreview();
+refresh();
+
+if ($("imageFile"))
+  $("imageFile").addEventListener("change", () => {
+    const f = $("imageFile").files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      $("image").value = r.result;
+      updatePreview();
+    };
+    r.readAsDataURL(f);
+  });
+// custom sort dropdown
+(function () {
+  const sel = document.getElementById("sort");
+  if (!sel || sel.style.display === "none") return;
+  const wrap = document.createElement("div");
+  wrap.className = "sort-wrap";
+  sel.parentNode.insertBefore(wrap, sel);
+  wrap.appendChild(sel);
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "sort-btn";
+  btn.innerHTML = `<span>${sel.options[sel.selectedIndex].text}</span><span class="chev">▾</span>`;
+  wrap.appendChild(btn);
+  const menu = document.createElement("div");
+  menu.className = "sort-menu";
+  wrap.appendChild(menu);
+  [...sel.options].forEach((o) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "sort-item" + (o.value === sel.value ? " active" : "");
+    b.textContent = o.text;
+    b.onclick = () => {
+      sel.value = o.value;
+      btn.querySelector("span").textContent = o.text;
+      menu
+        .querySelectorAll(".sort-item")
+        .forEach((x) => x.classList.toggle("active", x === b));
+      wrap.classList.remove("open");
+      sel.dispatchEvent(new Event("change"));
+    };
+    menu.appendChild(b);
+  });
+  btn.onclick = (e) => {
+    e.stopPropagation();
+    wrap.classList.toggle("open");
+  };
+  document.addEventListener("click", () => wrap.classList.remove("open"));
+})();

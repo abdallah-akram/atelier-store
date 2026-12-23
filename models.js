@@ -1,0 +1,59 @@
+const mongoose = require("mongoose");
+
+const productSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    category: { type: String, required: true },
+    price: { type: Number, required: true, min: 0 }, // in EGP
+    stock: { type: Number, default: 0, min: 0 },
+    description: { type: String, default: "" },
+    image: { type: String, default: "" },
+    // Rating comes from customers' reviews, not from the dashboard
+    rating: { type: Number, default: 0, min: 0, max: 5 },
+    reviewsCount: { type: Number, default: 0, min: 0 },
+  },
+  { timestamps: true },
+);
+
+const orderSchema = new mongoose.Schema(
+  {
+    items: [
+      {
+        _id: false,
+        // "ref" links the order item to a document in the products collection
+        product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
+        name: String, // name at the time of the order
+        price: { type: Number, required: true }, // price at the time of the order
+        quantity: { type: Number, required: true, min: 1 },
+      },
+    ],
+    total: { type: Number, required: true },
+    status: {
+      type: String,
+      enum: ["pending", "shipped", "delivered", "cancelled"],
+      default: "pending",
+    },
+  },
+  { timestamps: true },
+);
+
+// Written by customers on the shop site, shown in the dashboard later
+const reviewSchema = new mongoose.Schema(
+  {
+    product: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Product",
+      required: true,
+    },
+    customerName: { type: String, required: true, trim: true },
+    rating: { type: Number, required: true, min: 1, max: 5 },
+    comment: { type: String, default: "", trim: true },
+  },
+  { timestamps: true },
+);
+
+module.exports = {
+  Product: mongoose.model("Product", productSchema),
+  Order: mongoose.model("Order", orderSchema),
+  Review: mongoose.model("Review", reviewSchema),
+};
