@@ -185,7 +185,7 @@ app.get("/api/orders", requireAdmin, async (req, res) => {
 app.post("/api/seed", requireAdmin, async (req, res) => {
   const count = await Product.countDocuments();
   if (count > 0) return res.json({ message: "Products already exist", count });
-  const sample = [
+  const sample = require("./mens-catalog.json"); const _unused = [
     {
       name: "Wireless Headphones",
       price: 1499,
@@ -243,7 +243,7 @@ app.post("/api/seed", requireAdmin, async (req, res) => {
       description: "Warm/cool light, USB powered",
     },
   ];
-  await Product.insertMany(sample);
+  await Product.deleteMany({}); await Product.insertMany(sample);
   res
     .status(201)
     .json({ message: "Sample products added", count: sample.length });
