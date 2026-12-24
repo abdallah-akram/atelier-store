@@ -69,8 +69,8 @@
   <div class="auth-panel" id="accountPanel" style="display:none">
     <p class="eyebrow">My account</p>
     <h1 id="accountHello">My account</h1>
-    <p class="auth-sub" id="accountEmail"></p>
-    <p class="auth-sub" id="accountDelivery"></p>
+    <p class="auth-sub" id="accountEmail" style="margin-bottom:0;line-height:1.9"></p>
+    <p class="auth-sub" id="accountDelivery" style="margin-top:0;line-height:1.9"></p>
     <h2 style="font-family:Fraunces,Georgia,serif">My profile</h2>
     <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
       <label title="Change photo" style="cursor:pointer">
@@ -141,8 +141,8 @@ async function showAccount() {
   $id("profilePhone").value = user.phone || "";
   $id("profileAddress").value = user.address || "";
   if (user.city) $id("profileCity").value = user.city;
-  $id("accountDelivery").textContent =
-    user.address ? "Address: " + user.address + ", " + user.city : "No delivery address saved yet.";
+  $id("accountDelivery").innerHTML =
+    user.address ? "<strong>Address:</strong> " + user.address + ", " + user.city : "No delivery address saved yet.";
   const orders = await (await fetch("/api/my-orders")).json();
   const orderCard = (o) => {
       const steps = ["pending","shipped","delivered"];
