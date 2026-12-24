@@ -601,9 +601,9 @@ $("checkoutBtn").onclick = async () => {
     const a = document.createElement("a");
     a.id = "accountLink";
     a.className = "account-link";
-    a.href = imgPrefix + "account.html";
-    a.textContent = "Account";
-    document.querySelector(".nav-actions")?.appendChild(a);
+    a.href = "/login";
+    a.textContent = "Log in";
+    (document.querySelector(".page-menu") || document.querySelector(".nav-actions"))?.prepend(a);
   }
   const drawer = $("cartDrawer");
   if (drawer && $("checkoutBtn") && !$("deliveryForm")) {
@@ -646,14 +646,21 @@ $("checkoutBtn").onclick = async () => {
       currentUser = user;
       const link = $("accountLink");
       if (link)
-        link.textContent = user ? "Hi, " + user.name.split(" ")[0] : "Account";
-      // Admin session takes the header name when signed in as admin
-      fetch("/api/admin/me")
-        .then((r) => (r.ok ? r.json() : null))
-        .then((admin) => {
-          if (admin && link) link.textContent = "Hi, " + admin.username;
-        })
-        .catch(() => {});
+        link.textContent = user ? "Hi, " + user.name.split(" ")[0] : "Log in";
+      if (user && link && !$("logoutLink")) {
+        const out = document.createElement("a");
+        out.id = "logoutLink";
+        out.className = "account-link";
+        out.href = "#";
+        out.textContent = "Log out";
+        out.onclick = async (e) => {
+          e.preventDefault();
+          await fetch("/api/auth/logout", { method: "POST" });
+          try { sessionStorage.setItem("atelier-toast", "Logged out"); } catch {}
+          location.href = imgPrefix + "index.html";
+        };
+        link.after(out);
+      }
       if (user) {
         cartKey = "atelier-cart-" + user.id;
         const own = readCart(cartKey);

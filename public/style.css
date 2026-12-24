@@ -1619,3 +1619,6 @@ footer .footer-bottom span:first-child,footer .footer-bottom p:first-child{font-
 
 .account-link{display:inline-flex;align-items:center;align-self:center;line-height:1;white-space:nowrap;font:inherit;font-weight:600}
 .nav-actions{align-items:center}
+
+.page-menu{align-items:center}
+.page-menu .account-link{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1}
