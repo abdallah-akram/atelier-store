@@ -1610,3 +1610,6 @@ body[data-page="Home"] .hero-photo {
 .account-card h2{margin-top:0}
 .account-card form{display:grid;gap:10px}
 .account-card input{padding:11px 12px;border:1px solid #d8cbb8;border-radius:8px;background:#fff;font:inherit}
+.footer-bottom{font-size:13px}
+.footer-bottom p,.footer-bottom span{font-size:13px;font-weight:400}
+.footer-bottom,.footer-bottom p,.footer-bottom span{font-family:Inter,Arial,sans-serif;font-size:13px;font-weight:400;color:#8a7a68;letter-spacing:0}
