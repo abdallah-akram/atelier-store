@@ -586,6 +586,14 @@ $("checkoutBtn").onclick = async () => {
   const data = await res.json();
   if (!res.ok) return toast(data.error);
   cart = [];
+  // Clear delivery details after the order is placed
+  try {
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith("atelier-delivery"))
+      .forEach((k) => localStorage.removeItem(k));
+  } catch {}
+  for (const id of ["deliveryName","deliveryPhone","deliveryAddress","deliveryNotes"])
+    if ($(id)) $(id).value = "";
   renderCart();
   openCart(false);
   toast("Order placed — " + fmt(data.total));
@@ -690,14 +698,6 @@ $("checkoutBtn").onclick = async () => {
         try {
           localStorage.removeItem("atelier-cart-guest");
         } catch {}
-        if ($("deliveryName") && !$("deliveryName").value)
-          $("deliveryName").value = user.name || "";
-        if ($("deliveryPhone") && !$("deliveryPhone").value)
-          $("deliveryPhone").value = user.phone || "";
-        if ($("deliveryAddress") && !$("deliveryAddress").value)
-          $("deliveryAddress").value = user.address || "";
-        if ($("deliveryCity") && user.city && !$("deliveryAddress").value)
-          $("deliveryCity").value = user.city;
         renderCart();
       }
     })
