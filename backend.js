@@ -316,6 +316,11 @@ app.delete("/api/products/:id", requireAdmin, async (req, res) => {
 });
 
 // ---------- Stats API ----------
+app.get("/api/admin/me", (req, res) => {
+  if (!isAdmin(req)) return res.status(401).json({ error: "Not logged in" });
+  res.json({ username: ADMIN_USERNAME });
+});
+
 app.get("/api/stats", requireAdmin, async (req, res) => {
   const products = await Product.find();
   const orders = await Order.find();
@@ -419,7 +424,7 @@ app.get("/api/my-orders", async (req, res) => {
 });
 
 app.get("/api/orders", requireAdmin, async (req, res) => {
-  res.json(await Order.find().sort({ createdAt: -1 }).limit(10));
+  res.json(await Order.find().sort({ createdAt: -1 }).limit(50));
 });
 
 // Admin updates order status; customers follow it in My orders
