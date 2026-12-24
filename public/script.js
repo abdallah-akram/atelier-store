@@ -656,7 +656,7 @@ $("checkoutBtn").onclick = async () => {
       const link = $("accountLink");
       if (link)
         link.textContent = user ? "Hi, " + user.name.split(" ")[0] : "Log in";
-      if (user && link && !$("logoutLink")) {
+      if (user && link && !$("logoutLink") && !location.pathname.startsWith("/admin")) {
         const out = document.createElement("a");
         out.id = "logoutLink";
         out.className = "account-link";
@@ -776,8 +776,12 @@ try {
   if (msg) { sessionStorage.removeItem("atelier-toast"); setTimeout(() => toast(msg), 400); }
 } catch {}
 
-// Orders page link in the admin dashboard menu
+// Admin pages: Orders link + admin Log out, no customer Log in
 if (location.pathname.startsWith("/admin")) {
+  const acc = document.getElementById("accountLink");
+  if (acc) acc.remove();
+  const out0 = document.getElementById("logoutLink");
+  if (out0) out0.remove();
   const menu = document.querySelector(".page-menu");
   if (menu && !menu.querySelector('a[href="/admin/orders.html"]')) {
     const a = document.createElement("a");
@@ -836,3 +840,19 @@ new MutationObserver(enhanceSelects).observe(document.body, { childList: true, s
 document.addEventListener("click", () =>
   document.querySelectorAll(".custom-select.open").forEach((w) => w.classList.remove("open")),
 );
+
+if (location.pathname.startsWith("/admin")) {
+  const menu = document.querySelector(".page-menu") || document.querySelector(".nav-actions");
+  if (menu && !document.getElementById("adminLogout")) {
+    const a = document.createElement("a");
+    a.id = "adminLogout";
+    a.href = "#";
+    a.textContent = "Log out";
+    a.onclick = async (e) => {
+      e.preventDefault();
+      await fetch("/admin/logout", { method: "POST" });
+      location.href = "/admin/login";
+    };
+    menu.appendChild(a);
+  }
+}
