@@ -67,11 +67,11 @@ async function load(){
       </span>
     </div>
     <table>
-      <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Line total</th></tr></thead>
+      <thead><tr><th>Product</th><th>Price</th><th>Size</th><th>Qty</th><th>Line total</th></tr></thead>
       <tbody>
       ${o.items.map(i=>`<tr>
         <td><div class="prod">${i.image?`<img src="../${esc(i.image)}" alt="">`:""}<span>${esc(i.name)}</span></div></td>
-        <td>${egp(i.price)}</td><td>${i.quantity}</td><td>${egp(i.price*i.quantity)}</td>
+        <td>${egp(i.price)}</td><td>${i.size||'-'}</td><td>${i.quantity}</td><td>${egp(i.price*i.quantity)}</td>
       </tr>`).join("")}
       </tbody>
     </table>
