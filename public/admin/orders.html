@@ -18,6 +18,12 @@ tr:last-child td{border-bottom:0}
 .prod img{width:74px;height:56px;object-fit:cover;border-radius:9px;background:#efe7da}
 .totals{display:flex;gap:28px;justify-content:flex-end;padding-top:12px;font-weight:600;flex-wrap:wrap}
 .customer{line-height:1.55}.custom-select{width:220px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px}
+.tab{padding:11px 20px;border-radius:999px;border:1px solid #d8cbb8;background:#fffaf2;font:inherit;font-weight:600;cursor:pointer;color:#6f6152}
+.tab.active{background:#2b211a;color:#fff;border-color:#2b211a}
+.tab .count{background:#b4552d;color:#fff;border-radius:999px;padding:1px 9px;margin-left:8px;font-size:13px}
+.pill{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:700;font-size:13px;text-transform:capitalize}
+.order-card{box-shadow:0 10px 30px rgba(60,40,20,.07)}
 </style></head><body>
 <div class="orders-wrap">
 <a class="back" href="/admin">← Back to dashboard</a>
@@ -43,7 +49,7 @@ async function load(){
         ${esc(o.customer?.email)}<br>
         <strong>${esc(o.customer?.name)}</strong><br>
         ${esc(o.customer?.phone)}<br>
-        <span class="muted">${esc(o.customer?.address)}, ${esc(o.customer?.city)}${o.customer?.notes?" · Note: "+esc(o.customer.notes):""}<br><strong style="color:${{pending:"#b8860b",shipped:"#2563eb",delivered:"#2e7d32",cancelled:"#b4552d"}[o.status]};text-transform:capitalize">${esc(o.status)}</strong>${o.status==="cancelled"&&o.cancelReason?" · Reason: "+esc(o.cancelReason):""}</span>
+        <span class="muted">${esc(o.customer?.address)}, ${esc(o.customer?.city)}${o.customer?.notes?" · Note: "+esc(o.customer.notes):""}<br><span class="pill" style="background:${{pending:"#fdf3d7",shipped:"#e3ecfd",delivered:"#e2f2e4",cancelled:"#fbe9e0"}[o.status]};color:${{pending:"#b8860b",shipped:"#2563eb",delivered:"#2e7d32",cancelled:"#b4552d"}[o.status]}">${esc(o.status)}</span>${o.status==="cancelled"&&o.cancelReason?" · Reason: "+esc(o.cancelReason):""}</span>
       </div>
       <span style="display:flex;gap:10px;align-items:flex-start">
       <select class="order-status" data-id="${o._id}">
@@ -63,24 +69,36 @@ async function load(){
     </table>
     <div class="totals"><span>Subtotal ${egp(o.subtotal)}</span><span>Shipping ${egp(o.shippingFee)}</span><span>Total ${egp(o.total)}</span></div>
    </div>`;
-  document.getElementById("orders").innerHTML=
-    ["pending","shipped","delivered"].map(s=>
-      `<h2 style="font-family:Fraunces,Georgia,serif;font-size:32px;margin:36px 0 6px;text-transform:capitalize">${s} orders (${byStatus(s).length})</h2>` +
-      (byStatus(s).length?byStatus(s).map(card).join(""):'<p class="muted">No '+s+' orders.</p>')
-    ).join("") +
-    `<h2 style="font-family:Fraunces,Georgia,serif;font-size:32px;margin:44px 0 6px">Cancelled orders (${cancelled.length})</h2>
-     <p class="muted">Why customers cancel:</p>
-     ${Object.entries(reasonCounts).sort((a,b)=>b[1]-a[1]).map(([r,c])=>`<div style="display:flex;justify-content:space-between;max-width:640px;padding:8px 14px;background:#fff;border:1px solid #e4d8c4;border-radius:10px;margin:6px 0"><span>${esc(r)}</span><strong>${c}</strong></div>`).join("") || '<p class="muted">No cancellations yet.</p>'}
-     ${cancelled.map(card).join("")}`;
-  document.querySelectorAll(".save-status").forEach(btn=>{
+  const colors={pending:"#b8860b",shipped:"#2563eb",delivered:"#2e7d32",cancelled:"#b4552d"};
+  const tabs=[["all","All orders"],["pending","Pending"],["shipped","Shipped"],["delivered","Delivered"],["cancelled","Cancelled"]];
+  let current="all";
+  const render=()=>{
+    const shown=current==="all"?orders.filter(o=>o.status!=="cancelled"):byStatus(current);
+    document.getElementById("orders").innerHTML=
+      `<div class="tabs">${tabs.map(([key,label])=>{
+        const n=key==="all"?orders.filter(o=>o.status!=="cancelled").length:byStatus(key).length;
+        return `<button class="tab ${key===current?"active":""}" data-tab="${key}">${label}<span class="count">${n}</span></button>`;
+      }).join("")}</div>` +
+      (current==="cancelled"
+        ? `<div class="order-card"><strong>Why customers cancel</strong>
+           ${Object.entries(reasonCounts).sort((a,b)=>b[1]-a[1]).map(([r,c])=>`<div style="display:flex;justify-content:space-between;padding:9px 4px;border-bottom:1px solid #efe6d6"><span>${esc(r)}</span><strong>${c}</strong></div>`).join("") || '<p class="muted">No cancellations yet.</p>'}
+           </div>`
+        : "") +
+      (shown.length?shown.map(card).join(""):'<p class="muted" style="margin-top:24px">No orders here yet.</p>');
+    document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{current=b.dataset.tab;render();bindSave();});
+  };
+  const bindSave=()=>{
+    document.querySelectorAll(".save-status").forEach(btn=>{
     btn.onclick=async()=>{
       const sel=document.querySelector('.order-status[data-id="'+btn.dataset.id+'"]');
       btn.textContent="Saving…";
       const res=await fetch("/api/orders/"+btn.dataset.id+"/status",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:sel.value})});
       btn.textContent=res.ok?"Saved ✓":"Save";
-      setTimeout(()=>btn.textContent="Save",1800);
-    };
-  });
+      setTimeout(()=>{btn.textContent="Save";load();},900);
+      };
+    });
+  };
+  render();bindSave();
 }
 load().then(()=>{/* custom dropdowns */
 function enhanceSelect(sel) {
