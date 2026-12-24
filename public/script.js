@@ -492,11 +492,34 @@ $("modalConfirm").onclick = async () => {
 
 // ---------- Cart ----------
 const SHIPPING = {
+  "Cairo": 60,
+  "Giza": 60,
+  "Qalyubia": 70,
+  "Alexandria": 75,
+  "Beheira": 85,
+  "Dakahlia": 85,
+  "Damietta": 85,
+  "Gharbia": 85,
+  "Kafr El Sheikh": 85,
+  "Monufia": 85,
+  "Sharqia": 85,
+  "Ismailia": 90,
+  "Port Said": 90,
+  "Suez": 90,
+  "Faiyum": 90,
+  "Beni Suef": 95,
+  "Minya": 100,
+  "Asyut": 105,
+  "Sohag": 110,
+  "Qena": 115,
+  "Luxor": 120,
+  "Aswan": 125,
+  "Red Sea": 130,
+  "North Sinai": 130,
+  "South Sinai": 130,
+  "Matrouh": 130,
+  "New Valley": 130,
   "Cairo & Giza": 60,
-  Alexandria: 75,
-  Delta: 85,
-  "Upper Egypt": 110,
-  "Sinai & Red Sea": 130,
   Other: 100,
 };
 const cartSubtotal = () => cart.reduce((a, i) => a + i.price * i.quantity, 0);
@@ -560,6 +583,7 @@ $("checkoutBtn").onclick = async () => {
   const delivery = {
     name: $("deliveryName").value.trim(),
     phone: $("deliveryPhone").value.trim(),
+    phone2: $("deliveryPhone2") ? $("deliveryPhone2").value.trim() : "",
     address: $("deliveryAddress").value.trim(),
     city: $("deliveryCity").value,
     notes: $("deliveryNotes").value.trim(),
@@ -589,7 +613,7 @@ $("checkoutBtn").onclick = async () => {
       .filter((k) => k.startsWith("atelier-delivery"))
       .forEach((k) => localStorage.removeItem(k));
   } catch {}
-  for (const id of ["deliveryName","deliveryPhone","deliveryAddress","deliveryNotes"])
+  for (const id of ["deliveryName","deliveryPhone","deliveryPhone2","deliveryAddress","deliveryNotes"])
     if ($(id)) $(id).value = "";
   renderCart();
   openCart(false);
@@ -620,12 +644,9 @@ $("checkoutBtn").onclick = async () => {
       <h3>Delivery details</h3>
       <input id="deliveryName" placeholder="Full name *" autocomplete="name" required />
       <input id="deliveryPhone" placeholder="Phone number *" autocomplete="tel" required pattern="[0-9+ ]{10,15}" title="Enter a valid phone number" />
+      <input id="deliveryPhone2" placeholder="Second phone (optional)" autocomplete="tel" pattern="[0-9+ ]{10,15}" title="Enter a valid phone number" />
       <input id="deliveryAddress" placeholder="Address (street, building, apartment) *" autocomplete="street-address" required />
-      <select id="deliveryCity" required>
-        ${Object.keys(SHIPPING)
-          .map((c) => `<option>${c}</option>`)
-          .join("")}
-      </select>
+      <select id="deliveryCity" required><option>Cairo</option><option>Giza</option><option>Qalyubia</option><option>Alexandria</option><option>Beheira</option><option>Dakahlia</option><option>Damietta</option><option>Gharbia</option><option>Kafr El Sheikh</option><option>Monufia</option><option>Sharqia</option><option>Ismailia</option><option>Port Said</option><option>Suez</option><option>Faiyum</option><option>Beni Suef</option><option>Minya</option><option>Asyut</option><option>Sohag</option><option>Qena</option><option>Luxor</option><option>Aswan</option><option>Red Sea</option><option>North Sinai</option><option>South Sinai</option><option>Matrouh</option><option>New Valley</option></select>
       <input id="deliveryNotes" placeholder="Notes (optional)" />
       <div class="cart-line"><span>Subtotal</span><strong id="cartSubtotal">0 EGP</strong></div>
       <div class="cart-line"><span>Shipping</span><strong id="cartShipping">0 EGP</strong></div>
@@ -635,7 +656,7 @@ $("checkoutBtn").onclick = async () => {
     $("deliveryCity").addEventListener("change", renderCart);
     try { localStorage.removeItem("atelier-delivery"); } catch {}
     // Keep delivery details across refresh and drawer close/open
-    const ids = ["deliveryName","deliveryPhone","deliveryAddress","deliveryCity","deliveryNotes"];
+    const ids = ["deliveryName","deliveryPhone","deliveryPhone2","deliveryAddress","deliveryCity","deliveryNotes"];
     try {
       const saved = JSON.parse(localStorage.getItem(window.__deliveryKey || "atelier-delivery-guest") || "{}");
       for (const id of ids) if (saved[id]) $(id).value = saved[id];
@@ -692,14 +713,14 @@ $("checkoutBtn").onclick = async () => {
         link.after(out);
       }
       if (!user) {
-        for (const id of ["deliveryName","deliveryPhone","deliveryAddress","deliveryNotes"])
+        for (const id of ["deliveryName","deliveryPhone","deliveryPhone2","deliveryAddress","deliveryNotes"])
           if ($(id)) $(id).value = "";
       }
       if (user) {
         window.__deliveryKey = "atelier-delivery-" + user.id;
         try {
           const saved = JSON.parse(localStorage.getItem(window.__deliveryKey) || "{}");
-          for (const id of ["deliveryName","deliveryPhone","deliveryAddress","deliveryCity","deliveryNotes"])
+          for (const id of ["deliveryName","deliveryPhone","deliveryPhone2","deliveryAddress","deliveryCity","deliveryNotes"])
             if (saved[id] && $(id)) $(id).value = saved[id];
         } catch {}
         cartKey = "atelier-cart-" + user.id;

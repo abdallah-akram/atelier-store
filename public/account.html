@@ -82,11 +82,9 @@
       <input id="profileName" placeholder="Full name" required />
       <input id="profileEmail" placeholder="Email" disabled />
       <input id="profilePhone" placeholder="Phone number" />
+      <input id="profilePhone2" placeholder="Second phone (optional)" />
       <input id="profileAddress" placeholder="Delivery address" />
-      <select id="profileCity">
-        <option>Cairo &amp; Giza</option><option>Alexandria</option><option>Delta</option>
-        <option>Upper Egypt</option><option>Sinai &amp; Red Sea</option><option>Other</option>
-      </select>
+      <select id="profileCity"><option>Cairo</option><option>Giza</option><option>Qalyubia</option><option>Alexandria</option><option>Beheira</option><option>Dakahlia</option><option>Damietta</option><option>Gharbia</option><option>Kafr El Sheikh</option><option>Monufia</option><option>Sharqia</option><option>Ismailia</option><option>Port Said</option><option>Suez</option><option>Faiyum</option><option>Beni Suef</option><option>Minya</option><option>Asyut</option><option>Sohag</option><option>Qena</option><option>Luxor</option><option>Aswan</option><option>Red Sea</option><option>North Sinai</option><option>South Sinai</option><option>Matrouh</option><option>New Valley</option></select>
       <input id="profileCurrentPassword" type="password" placeholder="Current password (only to change password)" />
       <input id="profileNewPassword" type="password" placeholder="New password (leave empty to keep current)" />
       <button class="btn btn-solid" style="padding:12px;border-radius:9px">Save profile</button>
@@ -139,6 +137,7 @@ async function showAccount() {
   $id("profileName").value = user.name || "";
   $id("profileEmail").value = user.email || "";
   $id("profilePhone").value = user.phone || "";
+  $id("profilePhone2").value = user.phone2 || "";
   $id("profileAddress").value = user.address || "";
   if (user.city) $id("profileCity").value = user.city;
   $id("accountDelivery").innerHTML =
@@ -289,7 +288,7 @@ document.getElementById("profileForm")?.addEventListener("submit", async (e) => 
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      name: v("profileName"), phone: v("profilePhone"),
+      name: v("profileName"), phone: v("profilePhone"), phone2: v("profilePhone2"),
       address: v("profileAddress"), city: v("profileCity"),
       avatar: pendingAvatar || undefined,
       currentPassword: v("profileCurrentPassword"),
@@ -324,6 +323,7 @@ document.getElementById("avatarFile")?.addEventListener("change", (e) => {
       body: JSON.stringify({
         name: document.getElementById("profileName").value,
         phone: document.getElementById("profilePhone").value,
+        phone2: document.getElementById("profilePhone2").value,
         address: document.getElementById("profileAddress").value,
         city: document.getElementById("profileCity").value,
         avatar: pendingAvatar,
