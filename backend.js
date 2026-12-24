@@ -428,6 +428,23 @@ app.get("/api/my-orders", async (req, res) => {
   );
 });
 
+// Customer can cancel within 2 hours of ordering; after that, support
+app.post("/api/my-orders/:id/cancel", async (req, res) => {
+  const userId = currentUserId(req);
+  if (!userId) return res.status(401).json({ error: "Not logged in" });
+  const order = await Order.findOne({ _id: req.params.id, user: userId });
+  if (!order) return res.status(404).json({ error: "Order not found" });
+  if (order.status !== "pending")
+    return res.status(400).json({ error: "This order can no longer be cancelled online. Please contact support." });
+  if (Date.now() - new Date(order.createdAt).getTime() > 2 * 60 * 60 * 1000)
+    return res.status(400).json({ error: "Cancellation window (2 hours) has passed. Please contact support." });
+  order.status = "cancelled";
+  await order.save();
+  for (const i of order.items)
+    await Product.findByIdAndUpdate(i.product, { $inc: { stock: i.quantity } });
+  res.json(order);
+});
+
 app.get("/api/orders", requireAdmin, async (req, res) => {
   const orders = await Order.find().sort({ createdAt: -1 }).limit(50).lean();
   // Fill product images for orders placed before images were stored
