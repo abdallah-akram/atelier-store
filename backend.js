@@ -186,6 +186,7 @@ const publicUser = (u) => ({
   name: u.name,
   email: u.email,
   phone: u.phone,
+  phone2: u.phone2 || "",
   address: u.address,
   city: u.city,
   avatar: u.avatar || "",
@@ -251,6 +252,7 @@ app.patch("/api/auth/profile", async (req, res) => {
   if (!name) return res.status(400).json({ error: "Name is required" });
   user.name = name;
   user.phone = String(req.body.phone || "").trim();
+  user.phone2 = String(req.body.phone2 || "").trim();
   user.address = String(req.body.address || "").trim();
   user.city = String(req.body.city || "").trim();
   if (typeof req.body.avatar === "string" && req.body.avatar.length < 300000)
@@ -268,11 +270,34 @@ app.patch("/api/auth/profile", async (req, res) => {
 
 // Shipping fee by delivery zone (EGP); free above 5,000 EGP
 const SHIPPING = {
+  "Cairo": 60,
+  "Giza": 60,
+  "Qalyubia": 70,
+  "Alexandria": 75,
+  "Beheira": 85,
+  "Dakahlia": 85,
+  "Damietta": 85,
+  "Gharbia": 85,
+  "Kafr El Sheikh": 85,
+  "Monufia": 85,
+  "Sharqia": 85,
+  "Ismailia": 90,
+  "Port Said": 90,
+  "Suez": 90,
+  "Faiyum": 90,
+  "Beni Suef": 95,
+  "Minya": 100,
+  "Asyut": 105,
+  "Sohag": 110,
+  "Qena": 115,
+  "Luxor": 120,
+  "Aswan": 125,
+  "Red Sea": 130,
+  "North Sinai": 130,
+  "South Sinai": 130,
+  "Matrouh": 130,
+  "New Valley": 130,
   "Cairo & Giza": 60,
-  Alexandria: 75,
-  Delta: 85,
-  "Upper Egypt": 110,
-  "Sinai & Red Sea": 130,
   Other: 100,
 };
 const shippingFee = (city, subtotal) =>
@@ -383,6 +408,7 @@ app.post("/api/orders", async (req, res) => {
     name: String(delivery.name || user.name || "").trim(),
     email: user.email,
     phone: String(delivery.phone || "").trim(),
+    phone2: String(delivery.phone2 || "").trim(),
     address: String(delivery.address || "").trim(),
     city: String(delivery.city || "").trim(),
     notes: String(delivery.notes || "").trim(),
@@ -434,6 +460,7 @@ app.post("/api/orders", async (req, res) => {
     });
     // Remember delivery details for the next order
     user.phone = customer.phone;
+    user.phone2 = customer.phone2;
     user.address = customer.address;
     user.city = customer.city;
     await user.save();

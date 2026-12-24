@@ -28,6 +28,7 @@ const userSchema = new mongoose.Schema(
     // Stored as "salt:hash" (scrypt), never the plain password
     passwordHash: { type: String, required: true },
     phone: { type: String, default: "", trim: true },
+    phone2: { type: String, default: "", trim: true },
     address: { type: String, default: "", trim: true },
     city: { type: String, default: "", trim: true },
     avatar: { type: String, default: "" },
@@ -43,6 +44,7 @@ const orderSchema = new mongoose.Schema(
       name: { type: String, default: "" },
       email: { type: String, default: "" },
       phone: { type: String, default: "" },
+      phone2: { type: String, default: "" },
       address: { type: String, default: "" },
       city: { type: String, default: "" },
       notes: { type: String, default: "" },
