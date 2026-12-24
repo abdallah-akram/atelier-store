@@ -1,19 +1,30 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Product — ELLIOT STORE</title><meta name="description" content="ELLIOT STORE menswear product, delivered across Egypt.">
-<link rel="stylesheet" href="style.css"></head><body>
-<nav class="nav"><a class="brand" href="index.html"></a><div class="page-menu"><a href="index.html">Home</a><a href="formal.html">Formal</a><a href="casual.html">Casual</a><a href="sports.html">Sports</a><a href="bags.html">Bags</a><a href="accessories.html">Accessories</a></div></nav>
-<main style="max-width:1100px;margin:0 auto;padding:40px 24px 90px"><div id="productDetail">Loading…</div>
-<h2 style="font-family:Fraunces,Georgia,serif">Size guide</h2>
-<table style="width:100%;border-collapse:collapse;background:#fffaf2"><tr><th style="padding:12px;text-align:left">Size</th><th style="padding:12px;text-align:left">Chest (cm)</th><th style="padding:12px;text-align:left">Waist (cm)</th></tr>
-<tr><td style="padding:12px">S</td><td style="padding:12px">88-92</td><td style="padding:12px">76</td></tr>
-<tr><td style="padding:12px">M</td><td style="padding:12px">96-100</td><td style="padding:12px">81</td></tr>
-<tr><td style="padding:12px">L</td><td style="padding:12px">104-108</td><td style="padding:12px">86</td></tr>
-<tr><td style="padding:12px">XL</td><td style="padding:12px">112-116</td><td style="padding:12px">91</td></tr></table></main>
+<meta property="og:image" content="/images/hero-home.jpg"><link rel="stylesheet" href="style.css"></head><body>
+<nav class="nav"><a class="brand" href="index.html"></a><div class="page-menu"><a href="index.html">Home</a><a href="formal.html">Formal</a><a href="semi-formal.html">Semi Formal</a><a href="casual.html">Casual</a><a href="sports.html">Sports</a><a href="bags.html">Bags</a><a href="accessories.html">Accessories</a></div></nav>
+<main style="max-width:1100px;margin:0 auto;padding:40px 24px 90px"><div id="productDetail">Loading…</div><div id="sizeGuide"></div></main>
 <script>
-const id=new URLSearchParams(location.search).get("id");
+const id=new URLSearchParams(location.search).get("id"); let current=null;
+function sizesFor(p){const s=(p.category+" "+p.name).toLowerCase();
+ if(/watch|bag|tie|belt|sunglasses|cap|accessories/.test(s))return[];
+ if(/shoe|running|loafer|oxford|derby|sneaker/.test(s))return[40,41,42,43,44,45];
+ if(/trouser|jeans|pants|shorts/.test(s))return[30,32,34,36,38];
+ return["S","M","L","XL","XXL"];}
+function catPage(p){const s=(p.category+" "+p.name).toLowerCase();
+ if(/sport|running|gym|training/.test(s))return"sports.html";
+ if(/bag/.test(s))return"bags.html";
+ if(/watch|sunglasses|belt|cap|accessories/.test(s))return"accessories.html";
+ if(/suit|tie|formal/.test(s))return"formal.html";
+ return"casual.html";}
+function addCurrent(){const size=(document.getElementById("pSize")||{}).value||"";
+ const key=Object.keys(localStorage).find(k=>k.startsWith("atelier-cart"))||"atelier-cart-guest";
+ let cart=[];try{cart=JSON.parse(localStorage.getItem(key)||"[]")}catch{}
+ const item=cart.find(x=>x._id===current._id&&(x.size||"")===size);
+ if(item)item.quantity++;else cart.push({...current,size,quantity:1});
+ localStorage.setItem(key,JSON.stringify(cart));location.reload();}
 fetch("/api/products?limit=500").then(r=>r.json()).then(list=>{
- const p=list.find(x=>x._id===id)||list[0]; if(!p) return;
- document.title=p.name+" — ELLIOT STORE";
+ const p=list.find(x=>x._id===id)||list[0]; if(!p)return; current=p;
+ document.title=p.name+" — ELLIOT STORE"; const sizes=sizesFor(p);
  document.getElementById("productDetail").innerHTML=`
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px">
  <img src="${p.image}" alt="${p.name}" style="width:100%;border-radius:18px">
@@ -22,9 +33,12 @@ fetch("/api/products?limit=500").then(r=>r.json()).then(list=>{
  <p style="color:#6f6152;line-height:1.8">${p.description||""}</p>
  <p style="font-size:28px;font-weight:800">${Number(p.price).toLocaleString()} EGP</p>
  <p>${p.stock>0?p.stock+" in stock":"Out of stock"} · ★ ${p.rating||"-"} (${p.reviewsCount||0})</p>
- <label>Size <select id="pSize" style="padding:11px;border:1px solid #e4d8c4;border-radius:10px">${p.category==="Shoes"?[40,41,42,43,44,45].map(s=>`<option>${s}</option>`).join(""):["S","M","L","XL","XXL"].map(s=>`<option${s==="M"?" selected":""}>${s}</option>`).join("")}</select></label>
- <button onclick="location.href='formal.html'" style="display:block;margin-top:20px;background:#b4552d;color:#fff;border:0;padding:14px 28px;border-radius:12px;font-weight:700;cursor:pointer">Continue shopping</button>
+ ${sizes.length?`<label>Size <select id="pSize" style="padding:11px;border:1px solid #e4d8c4;border-radius:10px">${sizes.map(s=>`<option${String(s)==="42"||s==="M"||String(s)==="32"?" selected":""}>${s}</option>`).join("")}</select></label>`:""}
+ <button onclick="addCurrent()" ${p.stock===0?"disabled":""} style="display:block;margin-top:20px;background:#b4552d;color:#fff;border:0;padding:14px 28px;border-radius:12px;font-weight:700;cursor:pointer">Add to cart</button>
+ <button onclick="location.href='${catPage(p)}'" style="display:block;margin-top:12px;background:#fffaf2;border:1px solid #d8cbb8;padding:14px 28px;border-radius:12px;font-weight:700;cursor:pointer">Continue shopping</button>
  <p style="color:#6f6152">Delivery 2-5 days across Egypt · Cash on delivery, InstaPay, Vodafone Cash, Fawry, Card</p>
  </div></div>`;
+ if(sizes.length&&sizes[0]==="S")document.getElementById("sizeGuide").innerHTML=`<h2>Size guide</h2><table style="width:100%;border-collapse:collapse;background:#fffaf2"><tr><th style="padding:12px;text-align:left">Size</th><th style="padding:12px;text-align:left">Chest (cm)</th><th style="padding:12px;text-align:left">Waist (cm)</th></tr>${[["S","88-92","76"],["M","96-100","81"],["L","104-108","86"],["XL","112-116","91"]].map(r=>`<tr>${r.map(c=>`<td style="padding:12px">${c}</td>`).join("")}</tr>`).join("")}</table>`;
+ else if(sizes.length&&sizes[0]===40)document.getElementById("sizeGuide").innerHTML=`<h2>Shoe sizes</h2><p>EU 40–45. If between sizes, choose the larger size.</p>`;
 });
 </script><script src="script.js"></script></body></html>

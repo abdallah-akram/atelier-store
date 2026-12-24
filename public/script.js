@@ -378,11 +378,11 @@ async function refresh() {
 
 // ---------- Search / Sort ----------
 let searchTimer;
-$("search").addEventListener("input", () => {
+$("search")?.addEventListener("input", () => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(loadProducts, 250);
 });
-$("search").addEventListener("keydown", (e) => {
+$("search")?.addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
     e.preventDefault();
     loadProducts();
@@ -391,7 +391,7 @@ $("search").addEventListener("keydown", (e) => {
       .scrollIntoView({ behavior: "smooth" });
   }
 });
-$("navSearch").addEventListener("click", (e) => {
+$("navSearch")?.addEventListener("click", (e) => {
   if (e.target.id !== "search") $("search").focus();
   if ($("search").value)
     document
@@ -484,8 +484,8 @@ function askDelete(id) {
     '"' + p.name + '" will be removed from the store.';
   $("modalOverlay").classList.add("open");
 }
-$("modalCancel").onclick = () => $("modalOverlay").classList.remove("open");
-$("modalConfirm").onclick = async () => {
+if($("modalCancel"))$("modalCancel").onclick = () => $("modalOverlay").classList.remove("open");
+if($("modalConfirm"))$("modalConfirm").onclick = async () => {
   const res = await fetch("/api/products/" + deleteId, { method: "DELETE" });
   $("modalOverlay").classList.remove("open");
   toast(res.ok ? "Product deleted" : "Could not delete the product");
@@ -546,7 +546,7 @@ function renderCart() {
         .map(
           (i) => `<div class="cart-item"><img src="${esc(imgSrc(i.image))}" alt="" />
         <div><div class="ci-name">${esc(i.name)}</div><div class="ci-price">${fmt(i.price)}</div></div>
-        <div class="qty"><button onclick="changeQty('${i._id}',-1)">−</button><strong>${i.quantity}</strong><button onclick="changeQty('${i._id}',1)">+</button></div></div>`,
+        <div class="qty"><button onclick="changeQty('${i._id}',-1,'${i.size||""}')">−</button><strong>${i.quantity}</strong><button onclick="changeQty('${i._id}',1,'${i.size||""}')">+</button></div></div>`,
         )
         .join("")
     : '<p class="muted" style="text-align:center;padding:30px 0">Your cart is empty.</p>';
@@ -561,8 +561,8 @@ function addToCart(id) { const sizeEl=document.getElementById('size-'+id); const
   renderCart();
   toast("Added to cart: " + p.name);
 }
-function changeQty(id, delta) {
-  const item = cart.find((x) => x._id === id && (x.size||"") === size);
+function changeQty(id, delta, size) {
+  const item = cart.find((x) => x._id === id && (x.size||"") === (size||"")); if(!item) return;
   item.quantity += delta;
   if (item.quantity <= 0) cart = cart.filter((x) => x._id !== id);
   renderCart();
@@ -571,11 +571,11 @@ function openCart(open) {
   $("cartDrawer").classList.toggle("open", open);
   $("drawerOverlay").classList.toggle("open", open);
 }
-$("cartBtn").onclick = () => openCart(true);
-$("closeCart").onclick = () => openCart(false);
-$("drawerOverlay").onclick = () => openCart(false);
+if($("cartBtn"))$("cartBtn").onclick = () => openCart(true);
+if($("closeCart"))$("closeCart").onclick = () => openCart(false);
+if($("drawerOverlay"))$("drawerOverlay").onclick = () => openCart(false);
 
-$("checkoutBtn").onclick = async () => {
+if($("checkoutBtn"))$("checkoutBtn").onclick = async () => {
   if (!cart.length) return toast("Your cart is empty");
   const delivery = {
     name: $("deliveryName").value.trim(),
@@ -1056,3 +1056,24 @@ if (drawerEl && !document.getElementById("clearCartBtn")) {
   drawerEl.appendChild(b);
 }
 
+
+// Escape closes cart; checkout button after totals/payment; hamburger; pagination
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&typeof openCart==="function")openCart(false);});
+const drawer2=document.getElementById("cartDrawer"), coBtn=document.getElementById("checkoutBtn");
+if(drawer2&&coBtn) drawer2.appendChild(coBtn);
+const menu=document.querySelector(".page-menu");
+if(menu&&!document.getElementById("hamburger")){const h=document.createElement("button");h.id="hamburger";h.textContent="☰";h.setAttribute("aria-label","Menu");h.style.cssText="display:none;background:none;border:0;font-size:24px;cursor:pointer;padding:8px";menu.parentNode.insertBefore(h,menu);h.onclick=()=>menu.classList.toggle("open");
+const st=document.createElement("style");st.textContent="@media(max-width:768px){#hamburger{display:block!important}.page-menu{display:none!important}.page-menu.open{display:flex!important;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#fffaf2;padding:16px;z-index:50}}";document.head.appendChild(st);}
+let shownCount=24;
+function paginate(){const cards=[...document.querySelectorAll(".product-card,.card")];if(cards.length<=24)return;cards.forEach((c,i)=>c.style.display=i<shownCount?"":"none");
+let btn=document.getElementById("loadMore");if(!btn){btn=document.createElement("button");btn.id="loadMore";btn.textContent="Load more";btn.style.cssText="display:block;margin:24px auto;padding:13px 30px;border-radius:12px;border:1px solid #d8cbb8;background:#fffaf2;font-weight:700;cursor:pointer";btn.onclick=()=>{shownCount+=24;paginate();};document.querySelector("main")?.appendChild(btn);}
+btn.style.display=shownCount>=cards.length?"none":"block";}
+new MutationObserver(()=>paginate()).observe(document.body,{childList:true,subtree:true});
+const og=document.createElement("meta");og.setAttribute("property","og:image");og.content=location.origin+"/images/hero-home.jpg";document.head.appendChild(og);
+// Price filter
+const sortEl=document.querySelector("select");
+if(sortEl&&!document.getElementById("priceFilter")){const f=document.createElement("select");f.id="priceFilter";
+f.innerHTML='<option value="">All prices</option><option value="1000">Under 1,000 EGP</option><option value="3000">Under 3,000 EGP</option><option value="999999">3,000+ EGP</option>';
+f.onchange=()=>{document.querySelectorAll(".product-card,.card").forEach(c=>{const m=c.textContent.replace(/,/g,"").match(/(\d+)\s*EGP/);const price=m?+m[1]:0;
+c.style.display=!f.value||(f.value==="999999"?price>=3000:price<=+f.value)?"":"none";});};
+sortEl.parentNode.insertBefore(f,sortEl.nextSibling);}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elliot-store-eg.vercel.app/sitemap.xml
