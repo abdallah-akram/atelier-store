@@ -545,6 +545,17 @@ app.get("/api/site-rating", async (req, res) => {
   res.json({ average, count });
 });
 
+// Admin can delete an order entirely (stock restored if not delivered/cancelled)
+app.delete("/api/orders/:id", requireAdmin, async (req, res) => {
+  const order = await Order.findById(req.params.id);
+  if (!order) return res.status(404).json({ error: "Order not found" });
+  if (["pending", "shipped"].includes(order.status))
+    for (const i of order.items)
+      await Product.findByIdAndUpdate(i.product, { $inc: { stock: i.quantity } });
+  await order.deleteOne();
+  res.json({ message: "Order deleted" });
+});
+
 app.get("/api/orders", requireAdmin, async (req, res) => {
   const orders = await Order.find().sort({ createdAt: -1 }).limit(50).lean();
   // Fill product images for orders placed before images were stored
