@@ -66,6 +66,12 @@
     <p class="auth-sub" id="accountEmail"></p>
     <p class="auth-sub" id="accountDelivery"></p>
     <h2 style="font-family:Fraunces,Georgia,serif">My profile</h2>
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
+      <div id="profileAvatar" style="width:76px;height:76px;border-radius:50%;background:#b4552d;color:#fff;display:grid;place-items:center;font-size:30px;font-weight:700;overflow:hidden;flex:none"></div>
+      <label style="cursor:pointer;font-weight:600;color:#b4552d">Change photo
+        <input id="avatarFile" type="file" accept="image/*" hidden />
+      </label>
+    </div>
     <form id="profileForm" style="display:grid;gap:10px;margin-bottom:26px">
       <input id="profileName" placeholder="Full name" required />
       <input id="profileEmail" placeholder="Email" disabled />
@@ -79,7 +85,7 @@
       <input id="profileNewPassword" type="password" placeholder="New password (leave empty to keep current)" />
       <button class="btn btn-solid" style="padding:12px;border-radius:9px">Save profile</button>
     </form>
-    <h2 style="font-family:Fraunces,Georgia,serif">Track my orders</h2>
+    <h2 style="font-family:Fraunces,Georgia,serif">My orders & transactions</h2>
     <div id="myOrders"><p class="muted">No orders yet.</p></div>
     <button class="btn btn-solid" id="logoutBtn" style="margin-top:20px">Log out</button>
   </div>
@@ -119,6 +125,9 @@ async function showAccount() {
   $id("accountPanel").style.display = "flex";
   $id("accountHello").textContent = "Hi, " + user.name;
   $id("accountEmail").textContent = user.email + (user.phone ? " · " + user.phone : "");
+  $id("profileAvatar").innerHTML = user.avatar
+    ? `<img src="${user.avatar}" style="width:100%;height:100%;object-fit:cover">`
+    : (user.name || "?").trim()[0].toUpperCase();
   $id("profileName").value = user.name || "";
   $id("profileEmail").value = user.email || "";
   $id("profilePhone").value = user.phone || "";
@@ -127,8 +136,7 @@ async function showAccount() {
   $id("accountDelivery").textContent =
     user.address ? "Delivery: " + user.address + ", " + user.city : "No delivery address saved yet.";
   const orders = await (await fetch("/api/my-orders")).json();
-  if (orders.length)
-    $id("myOrders").innerHTML = orders.map((o) => {
+  const orderCard = (o) => {
       const steps = ["pending","shipped","delivered"];
       const labels = {pending:"Order placed", shipped:"Shipped", delivered:"Delivered"};
       const idx = steps.indexOf(o.status);
@@ -161,7 +169,14 @@ async function showAccount() {
              </div>`
           : o.status==="pending" ? `<small style="display:block;margin-top:10px;color:#7d7466">To cancel now, please contact support.</small>` : ""}
         </div>`;
-    }).join("");
+  };
+  const section = (title, list) =>
+    `<h3 style="font-family:Fraunces,Georgia,serif;margin:26px 0 4px">${title} (${list.length})</h3>` +
+    (list.length ? list.map(orderCard).join("") : '<p class="muted">Nothing here yet.</p>');
+  $id("myOrders").innerHTML =
+    section("Current orders — on the way", orders.filter((o) => ["pending", "shipped"].includes(o.status))) +
+    section("Delivered orders", orders.filter((o) => o.status === "delivered")) +
+    section("Cancelled orders", orders.filter((o) => o.status === "cancelled"));
 }
 const editState = {};
 function editQty(orderId, productId, delta) {
@@ -273,6 +288,7 @@ document.getElementById("profileForm")?.addEventListener("submit", async (e) => 
     body: JSON.stringify({
       name: v("profileName"), phone: v("profilePhone"),
       address: v("profileAddress"), city: v("profileCity"),
+      avatar: pendingAvatar || undefined,
       currentPassword: v("profileCurrentPassword"),
       newPassword: v("profileNewPassword"),
     }),
@@ -281,5 +297,26 @@ document.getElementById("profileForm")?.addEventListener("submit", async (e) => 
   if (!res.ok) return toast(data.error || "Could not save profile");
   toast("Profile saved");
   showAccount();
+});
+</script>
+
+<script>
+let pendingAvatar = null;
+document.getElementById("avatarFile")?.addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 160;
+    const ctx = canvas.getContext("2d");
+    const size = Math.min(img.width, img.height);
+    ctx.drawImage(img, (img.width - size) / 2, (img.height - size) / 2, size, size, 0, 0, 160, 160);
+    pendingAvatar = canvas.toDataURL("image/jpeg", 0.85);
+    document.getElementById("profileAvatar").innerHTML =
+      `<img src="${pendingAvatar}" style="width:100%;height:100%;object-fit:cover">`;
+    toast("Photo ready — press Save profile");
+  };
+  img.src = URL.createObjectURL(file);
 });
 </script>

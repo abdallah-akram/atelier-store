@@ -654,6 +654,17 @@ $("checkoutBtn").onclick = async () => {
       const link = $("accountLink");
       if (link)
         link.textContent = user ? "Hi, " + user.name.split(" ")[0] : "Log in";
+        if (user && !$("avatarCircle")) {
+          const av = document.createElement("a");
+          av.id = "avatarCircle";
+          av.href = "/account.html";
+          av.title = "My profile";
+          av.style.cssText = "width:34px;height:34px;border-radius:50%;background:#b4552d;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;overflow:hidden;flex:none;text-decoration:none";
+          av.innerHTML = user.avatar
+            ? `<img src="${user.avatar}" style="width:100%;height:100%;object-fit:cover">`
+            : esc(user.name.trim()[0].toUpperCase());
+          link.before(av);
+        }
       if (user && link && !$("logoutLink") && !location.pathname.startsWith("/admin")) {
         const out = document.createElement("a");
         out.id = "logoutLink";
