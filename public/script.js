@@ -727,3 +727,9 @@ if ($("imageFile"))
   };
   document.addEventListener("click", () => wrap.classList.remove("open"));
 })();
+
+// One-time toast carried across the login redirect
+try {
+  const msg = sessionStorage.getItem("atelier-toast");
+  if (msg) { sessionStorage.removeItem("atelier-toast"); setTimeout(() => toast(msg), 400); }
+} catch {}

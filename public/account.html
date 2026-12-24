@@ -117,6 +117,7 @@ async function authPost(url, body) {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const data = await res.json();
   if (!res.ok) return toast(data.error || "Something went wrong");
+  try { sessionStorage.setItem("atelier-toast", "Signed in successfully"); } catch {}
   location.href = "index.html";
 }
 $id("registerForm").addEventListener("submit", (e) => {
