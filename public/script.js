@@ -663,7 +663,9 @@ $("checkoutBtn").onclick = async () => {
           av.innerHTML = user.avatar
             ? `<img src="${user.avatar}" style="width:100%;height:100%;object-fit:cover">`
             : esc(user.name.trim()[0].toUpperCase());
-          link.before(av);
+          const brand = document.querySelector(".brand");
+          if (brand) brand.before(av);
+          else link.before(av);
         }
       if (user && link && !$("logoutLink") && !location.pathname.startsWith("/admin")) {
         const out = document.createElement("a");
@@ -885,19 +887,30 @@ function showRatingCard() {
       <h2 style="font-family:Fraunces,Georgia,serif;margin:0 0 8px">Order confirmed</h2>
       <p style="color:#6f6152;margin:0 0 18px">How was your shopping experience?</p>
       <div id="ratingStars" style="font-size:38px;letter-spacing:6px;cursor:pointer;color:#d8cbb8">
-        ${[1,2,3,4,5].map((n)=>`<span data-star="${n}">★</span>`).join("")}
+        ${[1,2,3,4,5].map((n)=>`<span data-star="${n}" style="position:relative;display:inline-block">★<span data-half="${n}" style="position:absolute;left:0;top:0;width:50%;overflow:hidden;color:inherit">★</span></span>`).join("")}
       </div>
+      <div id="ratingValue" style="font-weight:700;color:#b4552d;min-height:22px"></div>
       <input id="ratingComment" placeholder="Comment (optional)" style="width:100%;box-sizing:border-box;margin:18px 0;padding:12px;border:1px solid #d8cbb8;border-radius:10px;font:inherit" />
       <button id="ratingSubmit" style="width:100%;padding:13px;border:0;border-radius:10px;background:#b4552d;color:#fff;font:inherit;font-weight:700;cursor:pointer">Submit rating</button>
       <button id="ratingSkip" style="margin-top:10px;border:0;background:none;color:#7d7466;cursor:pointer;font:inherit">Skip</button>
     </div>`;
   document.body.appendChild(overlay);
   let stars = 0;
+  const paintStars = () => {
+    overlay.querySelectorAll("[data-star]").forEach((s) => {
+      const n = Number(s.dataset.star);
+      s.style.color = n <= Math.floor(stars) ? "#e8a33d" : "#d8cbb8";
+      const half = s.querySelector("[data-half]");
+      if (half) half.style.color = stars >= n - 0.5 ? "#e8a33d" : "#d8cbb8";
+    });
+    overlay.querySelector("#ratingValue").textContent = stars ? stars + " / 5" : "";
+  };
   overlay.querySelectorAll("[data-star]").forEach((el) => {
-    el.onclick = () => {
-      stars = Number(el.dataset.star);
-      overlay.querySelectorAll("[data-star]").forEach((s) =>
-        (s.style.color = Number(s.dataset.star) <= stars ? "#e8a33d" : "#d8cbb8"));
+    el.onclick = (e) => {
+      const rect = el.getBoundingClientRect();
+      const leftHalf = e.clientX - rect.left < rect.width / 2;
+      stars = Number(el.dataset.star) - (leftHalf ? 0.5 : 0);
+      paintStars();
     };
   });
   overlay.querySelector("#ratingSkip").onclick = () => overlay.remove();
