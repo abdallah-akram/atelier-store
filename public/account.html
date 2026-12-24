@@ -242,7 +242,7 @@ async function cancelOrder(id) {
   });
   const data = await res.json();
   if (!res.ok) return toast(data.error || "Could not cancel");
-  toast("Order cancelled");
+  toast("Order cancelled"); setTimeout(()=>location.reload(),600);
   showAccount();
 }
 async function authPost(url, body) {

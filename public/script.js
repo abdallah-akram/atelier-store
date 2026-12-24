@@ -172,6 +172,7 @@ function productCard(p, i) {
         <span class="stock ${p.stock <= 5 ? "low" : ""}">${p.stock === 0 ? "Out of stock" : p.stock <= 5 ? "Only " + p.stock + " left" : p.stock + " in stock"}</span></div>
         <div class="stockbar"><div class="${p.stock <= 5 ? "low" : ""}" style="width:${Math.min(p.stock * 2, 100)}%"></div></div>
         <div class="pactions">
+          <select class="size-select" id="size-${p._id}" aria-label="Size">${["Shoes"].includes(p.category) ? [40,41,42,43,44,45].map(s=>`<option>${s}</option>`).join("") : ["S","M","L","XL","XXL"].map(s=>`<option${s==="M"?" selected":""}>${s}</option>`).join("")}</select>
           <button class="pbtn add" ${p.stock === 0 ? "disabled" : ""} onclick="addToCart('${p._id}')">${bagSvg}Add to cart</button>
           ${isAdmin ? `<button class="pbtn edit" onclick="editProduct('${p._id}')">Update</button><button class="pbtn del" onclick="askDelete('${p._id}')">${trashSvg}</button>` : ""}
         </div>
@@ -254,7 +255,8 @@ function renderProducts() {
     items.length
       ? `<section class="cat-section"><div class="cat-head"><h3>${esc(cat)}</h3><span>${items.length} products</span></div><div class="products">${items.map(productCard).join("")}</div></section>`
       : "";
-  if ($("search").value) {
+  const hc = document.getElementById("heroCount"); if (hc) hc.textContent = allProducts.length;
+  if ($("search").value || $("sort").value.startsWith("price")) {
     $("productsGrid").innerHTML =
       `<div class="products">${allProducts.map(productCard).join("")}</div>`;
     return;
@@ -549,7 +551,7 @@ function renderCart() {
         .join("")
     : '<p class="muted" style="text-align:center;padding:30px 0">Your cart is empty.</p>';
 }
-function addToCart(id) {
+function addToCart(id) { const sizeEl=document.getElementById('size-'+id); const size=sizeEl?sizeEl.value:'';
   const p = allProducts.find((x) => x._id === id);
   const item = cart.find((x) => x._id === id);
   if (item) {
@@ -1020,3 +1022,18 @@ if (cartBtnEl) {
 document.querySelectorAll('a[href^="mailto:"]').forEach((a) => { a.href = (location.pathname.startsWith("/admin") ? "../" : "") + "support.html"; });
 
 document.querySelectorAll('a[href^="tel:"]').forEach((a) => { a.href = "https://wa.me/201024890864"; a.target = "_blank"; a.rel = "noopener"; });
+
+// Review fixes
+document.querySelectorAll("footer *").forEach((el) => {
+  if (el.children.length === 0 && /Privacy|Terms|Shipping/.test(el.textContent)) {
+    el.innerHTML = '<a href="support.html">Privacy</a> · <a href="support.html">Terms</a> · <a href="support.html">Shipping & returns</a>';
+  }
+  if (el.children.length === 0 && el.textContent.includes("daysReturns")) el.textContent = el.textContent.replace("daysReturns", "days · Returns");
+});
+const drawer = document.querySelector(".cart-drawer, #cartDrawer");
+if (drawer && !document.getElementById("codNote")) {
+  const cod = document.createElement("p"); cod.id = "codNote";
+  cod.textContent = "Payment: Cash on delivery";
+  cod.style.cssText = "font-weight:700;color:#b4552d;margin:10px 0";
+  drawer.appendChild(cod);
+}
