@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orders — Atelier Store Admin</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+body{background:#f7f1e6}.orders-wrap{max-width:1100px;margin:0 auto;padding:36px 24px 70px}
+.orders-wrap h1{font-family:Fraunces,Georgia,serif;font-size:40px;margin:8px 0}
+.order-card{background:#fffaf2;border:1px solid #e4d8c4;border-radius:16px;padding:20px;margin:16px 0}
+.order-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.order-status{height:auto;padding:9px 12px;border:1px solid #d8cbb8;border-radius:9px;background:#fff;font:inherit}
+.muted{color:#7d7466}.back{color:#b4552d;font-weight:600;text-decoration:none}
+</style></head><body>
+<div class="orders-wrap">
+<a class="back" href="/admin">← Back to dashboard</a>
+<h1>Orders</h1><p class="muted">Every customer order with delivery details. Change the status and the customer sees it in Track my orders.</p>
+<div id="orders"><p class="muted">Loading orders…</p></div>
+</div>
+<script>
+const esc=(s)=>String(s??"").replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function load(){
+  const res=await fetch("/api/orders");
+  if(!res.ok){location.href="/admin/login";return;}
+  const orders=await res.json();
+  document.getElementById("orders").innerHTML=orders.length?orders.map(o=>`
+   <div class="order-card">
+    <div class="order-head">
+      <span><strong>#${String(o._id).slice(-6).toUpperCase()}</strong> · ${new Date(o.createdAt).toLocaleString()}<br>
+      ${esc(o.customer?.name)} · ${esc(o.customer?.phone)} · ${esc(o.customer?.email)}<br>
+      <span class="muted">${esc(o.customer?.address)}, ${esc(o.customer?.city)}${o.customer?.notes?" · Note: "+esc(o.customer.notes):""}</span><br>
+      <span class="muted">${o.items.map(i=>i.quantity+" × "+esc(i.name)+" ("+i.price.toLocaleString()+" EGP)").join(", ")} · shipping ${(o.shippingFee||0).toLocaleString()} EGP</span></span>
+      <span><strong>${o.total.toLocaleString()} EGP</strong><br>
+      <select class="order-status" data-id="${o._id}">
+        ${["pending","shipped","delivered","cancelled"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}
+      </select></span>
+    </div>
+   </div>`).join(""):'<p class="muted">No orders yet.</p>';
+  document.querySelectorAll(".order-status").forEach(sel=>{
+    sel.onchange=async()=>{
+      await fetch("/api/orders/"+sel.dataset.id+"/status",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:sel.value})});
+    };
+  });
+}
+load();
+</script></body></html>
