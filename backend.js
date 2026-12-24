@@ -3,7 +3,7 @@ require("dotenv").config({ quiet: true });
 const express = require("express");
 const path = require("path");
 const connectDB = require("./db");
-const { Product, Order } = require("./models");
+const { User, Product, Order } = require("./models");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -107,6 +107,111 @@ app.use("/admin", (req, res, next) =>
 );
 app.use("/admin", express.static(path.join(__dirname, "admin")));
 
+
+// ===== Customer accounts: register / login / logout =====
+const hashPassword = (password) => {
+  const salt = crypto.randomBytes(16).toString("hex");
+  const hash = crypto.scryptSync(String(password), salt, 64).toString("hex");
+  return salt + ":" + hash;
+};
+const checkPassword = (password, stored) => {
+  const [salt, hash] = String(stored || "").split(":");
+  if (!salt || !hash) return false;
+  const candidate = crypto.scryptSync(String(password), salt, 64);
+  return crypto.timingSafeEqual(candidate, Buffer.from(hash, "hex"));
+};
+const makeUserToken = (userId) => {
+  const exp = Date.now() + 30 * 24 * 60 * 60 * 1000;
+  const payload = userId + "." + exp;
+  return payload + "." + sign(payload);
+};
+const currentUserId = (req) => {
+  const token = cookies(req).user_session || "";
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
+  const [userId, exp, sig] = parts;
+  if (Number(exp) < Date.now() || sig !== sign(userId + "." + exp))
+    return null;
+  return userId;
+};
+const setUserCookie = (req, res, userId) => {
+  const secure = req.headers["x-forwarded-proto"] === "https" ? "; Secure" : "";
+  res.setHeader(
+    "Set-Cookie",
+    `user_session=${makeUserToken(userId)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=2592000${secure}`,
+  );
+};
+const publicUser = (u) => ({
+  id: u._id,
+  name: u.name,
+  email: u.email,
+  phone: u.phone,
+  address: u.address,
+  city: u.city,
+});
+
+app.post("/api/auth/register", async (req, res) => {
+  try {
+    const name = String(req.body.name || "").trim();
+    const email = String(req.body.email || "").trim().toLowerCase();
+    const password = String(req.body.password || "");
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return res.status(400).json({ error: "Enter a valid name and email" });
+    if (password.length < 6)
+      return res
+        .status(400)
+        .json({ error: "Password must be at least 6 characters" });
+    if (await User.findOne({ email }))
+      return res
+        .status(409)
+        .json({ error: "An account with this email already exists" });
+    const user = await User.create({
+      name,
+      email,
+      passwordHash: hashPassword(password),
+      phone: String(req.body.phone || "").trim(),
+    });
+    setUserCookie(req, res, user._id);
+    res.status(201).json(publicUser(user));
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+app.post("/api/auth/login", async (req, res) => {
+  const email = String(req.body.email || "").trim().toLowerCase();
+  const user = await User.findOne({ email });
+  if (!user || !checkPassword(req.body.password || "", user.passwordHash))
+    return res.status(401).json({ error: "Wrong email or password" });
+  setUserCookie(req, res, user._id);
+  res.json(publicUser(user));
+});
+
+app.post("/api/auth/logout", (req, res) => {
+  res.setHeader("Set-Cookie", "user_session=; HttpOnly; Path=/; Max-Age=0");
+  res.json({ message: "Logged out" });
+});
+
+app.get("/api/auth/me", async (req, res) => {
+  const userId = currentUserId(req);
+  if (!userId) return res.status(401).json({ error: "Not logged in" });
+  const user = await User.findById(userId);
+  if (!user) return res.status(401).json({ error: "Not logged in" });
+  res.json(publicUser(user));
+});
+
+// Shipping fee by delivery zone (EGP); free above 5,000 EGP
+const SHIPPING = {
+  "Cairo & Giza": 60,
+  Alexandria: 75,
+  Delta: 85,
+  "Upper Egypt": 110,
+  "Sinai & Red Sea": 130,
+  Other: 100,
+};
+const shippingFee = (city, subtotal) =>
+  subtotal >= 5000 ? 0 : (SHIPPING[city] ?? SHIPPING.Other);
+
 // ---------- Products API (Add / Update / Delete) ----------
 app.get("/api/products", async (req, res) => {
   const { search = "", category = "All", sort = "newest" } = req.query;
@@ -194,7 +299,27 @@ app.get("/api/stats", requireAdmin, async (req, res) => {
 
 // ---------- Orders API (Checkout) ----------
 app.post("/api/orders", async (req, res) => {
+  const userId = currentUserId(req);
+  if (!userId)
+    return res
+      .status(401)
+      .json({ error: "Please log in or create an account first" });
+  const user = await User.findById(userId);
+  if (!user) return res.status(401).json({ error: "Please log in again" });
   const { items } = req.body;
+  const delivery = req.body.delivery || {};
+  const customer = {
+    name: String(delivery.name || user.name || "").trim(),
+    email: user.email,
+    phone: String(delivery.phone || "").trim(),
+    address: String(delivery.address || "").trim(),
+    city: String(delivery.city || "").trim(),
+    notes: String(delivery.notes || "").trim(),
+  };
+  if (!customer.name || !customer.phone || !customer.address || !customer.city)
+    return res
+      .status(400)
+      .json({ error: "Enter your name, phone, address and city" });
   if (!Array.isArray(items) || !items.length)
     return res.status(400).json({ error: "Cart is empty" });
   // Merge duplicates and validate quantities before touching stock
@@ -226,7 +351,20 @@ app.post("/api/orders", async (req, res) => {
         quantity,
       });
     }
-    const order = await Order.create({ items: orderItems, total });
+    const fee = shippingFee(customer.city, total);
+    const order = await Order.create({
+      user: user._id,
+      customer,
+      items: orderItems,
+      subtotal: total,
+      shippingFee: fee,
+      total: total + fee,
+    });
+    // Remember delivery details for the next order
+    user.phone = customer.phone;
+    user.address = customer.address;
+    user.city = customer.city;
+    await user.save();
     res.status(201).json(order);
   } catch (err) {
     // Roll back any stock already taken
@@ -234,6 +372,14 @@ app.post("/api/orders", async (req, res) => {
       await Product.findByIdAndUpdate(productId, { $inc: { stock: quantity } });
     res.status(400).json({ error: err.message });
   }
+});
+
+app.get("/api/my-orders", async (req, res) => {
+  const userId = currentUserId(req);
+  if (!userId) return res.status(401).json({ error: "Not logged in" });
+  res.json(
+    await Order.find({ user: userId }).sort({ createdAt: -1 }).limit(20),
+  );
 });
 
 app.get("/api/orders", requireAdmin, async (req, res) => {

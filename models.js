@@ -15,8 +15,39 @@ const productSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
+const userSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+    },
+    // Stored as "salt:hash" (scrypt), never the plain password
+    passwordHash: { type: String, required: true },
+    phone: { type: String, default: "", trim: true },
+    address: { type: String, default: "", trim: true },
+    city: { type: String, default: "", trim: true },
+  },
+  { timestamps: true },
+);
+
 const orderSchema = new mongoose.Schema(
   {
+    // Who ordered, plus the delivery details given at checkout
+    user: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+    customer: {
+      name: { type: String, default: "" },
+      email: { type: String, default: "" },
+      phone: { type: String, default: "" },
+      address: { type: String, default: "" },
+      city: { type: String, default: "" },
+      notes: { type: String, default: "" },
+    },
+    subtotal: { type: Number, default: 0 },
+    shippingFee: { type: Number, default: 0 },
     items: [
       {
         _id: false,
@@ -53,6 +84,7 @@ const reviewSchema = new mongoose.Schema(
 );
 
 module.exports = {
+  User: mongoose.model("User", userSchema),
   Product: mongoose.model("Product", productSchema),
   Order: mongoose.model("Order", orderSchema),
   Review: mongoose.model("Review", reviewSchema),
