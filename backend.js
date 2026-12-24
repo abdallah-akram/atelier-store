@@ -3,7 +3,7 @@ require("dotenv").config({ quiet: true });
 const express = require("express");
 const path = require("path");
 const connectDB = require("./db");
-const { User, Product, Order } = require("./models");
+const { User, Product, Order, SiteRating } = require("./models");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -516,6 +516,30 @@ app.post("/api/my-orders/:id/edit", async (req, res) => {
       await Product.findByIdAndUpdate(i.product, { $inc: { stock: -i.quantity } });
     res.status(400).json({ error: err.message });
   }
+});
+
+// Site rating after checkout; average shown at the top of the store
+app.post("/api/site-rating", async (req, res) => {
+  const userId = currentUserId(req);
+  if (!userId) return res.status(401).json({ error: "Not logged in" });
+  const stars = Number(req.body.stars);
+  if (!Number.isInteger(stars) || stars < 1 || stars > 5)
+    return res.status(400).json({ error: "Choose 1 to 5 stars" });
+  await SiteRating.create({
+    user: userId,
+    stars,
+    comment: String(req.body.comment || "").slice(0, 300),
+  });
+  res.status(201).json({ message: "Thanks for rating" });
+});
+
+app.get("/api/site-rating", async (req, res) => {
+  const ratings = await SiteRating.find({}, "stars").lean();
+  const count = ratings.length;
+  const average = count
+    ? Math.round((ratings.reduce((a, r) => a + r.stars, 0) / count) * 10) / 10
+    : 0;
+  res.json({ average, count });
 });
 
 app.get("/api/orders", requireAdmin, async (req, res) => {
