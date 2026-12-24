@@ -1,3 +1,11 @@
+// Favicon on every page
+if (!document.querySelector('link[rel="icon"]')) {
+  const fav = document.createElement("link");
+  fav.rel = "icon";
+  fav.type = "image/svg+xml";
+  fav.href = "/images/favicon.svg?v=2";
+  document.head.appendChild(fav);
+}
 let editingId = null;
 let allProducts = [];
 // Cart survives moving between section pages, and each account
@@ -353,7 +361,7 @@ async function loadStats() {
     ? orders
         .map(
           (o) =>
-            `<div class="order-line"><span><strong>#${String(o._id).slice(-6).toUpperCase()}</strong> · ${new Date(o.createdAt).toLocaleString()}<br>${esc(o.customer?.name || "Customer")} · ${esc(o.customer?.phone || "")} · ${esc(o.customer?.email || "")}<br><small>${esc(o.customer?.address || "")}, ${esc(o.customer?.city || "")}${o.customer?.notes ? " · Note: " + esc(o.customer.notes) : ""}</small><br><small>${o.items.map((i) => i.quantity + " × " + esc(i.name) + " (" + fmt(i.price) + ")").join(", ")} · shipping ${fmt(o.shippingFee || 0)}</small></span><strong>${fmt(o.total)}</strong>
+            `<div class="order-line"><span><strong>#${String(o._id).slice(-6).toUpperCase()}</strong> · ${new Date(o.createdAt).toLocaleString()}<br>${esc(o.customer?.email || "")}<br><strong>${esc(o.customer?.name || "Customer")}</strong><br>${esc(o.customer?.phone || "")}<br><small>${esc(o.customer?.address || "")}, ${esc(o.customer?.city || "")}${o.customer?.notes ? " · Note: " + esc(o.customer.notes) : ""}</small><br><small>${o.items.map((i) => i.quantity + " × " + esc(i.name) + " (" + fmt(i.price) + ")").join(", ")} · shipping ${fmt(o.shippingFee || 0)}</small></span><strong>${fmt(o.total)}</strong>
             <select class="order-status" data-id="${o._id}">
               ${["pending","shipped","delivered","cancelled"].map((s)=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}
             </select></div>`,
