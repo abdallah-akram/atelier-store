@@ -422,6 +422,20 @@ app.get("/api/orders", requireAdmin, async (req, res) => {
   res.json(await Order.find().sort({ createdAt: -1 }).limit(10));
 });
 
+// Admin updates order status; customers follow it in My orders
+app.patch("/api/orders/:id/status", requireAdmin, async (req, res) => {
+  const allowed = ["pending", "shipped", "delivered", "cancelled"];
+  if (!allowed.includes(req.body.status))
+    return res.status(400).json({ error: "Invalid status" });
+  const order = await Order.findByIdAndUpdate(
+    req.params.id,
+    { status: req.body.status },
+    { new: true },
+  );
+  if (!order) return res.status(404).json({ error: "Order not found" });
+  res.json(order);
+});
+
 // ---------- Seed sample products ----------
 app.post("/api/seed", requireAdmin, async (req, res) => {
   const sample = require("./mens-catalog.json");
