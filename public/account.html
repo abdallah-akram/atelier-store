@@ -202,7 +202,7 @@ async function saveEdit(orderId) {
   const data = await res.json();
   if (!res.ok) return toast(data.error || "Could not save changes");
   toast("Order updated");
-  showAccount();
+  setTimeout(() => (location.href = "/"), 700);
 }
 async function cancelOrder(id) {
   const reason = await new Promise((resolve) => {
@@ -296,7 +296,7 @@ document.getElementById("profileForm")?.addEventListener("submit", async (e) => 
   const data = await res.json();
   if (!res.ok) return toast(data.error || "Could not save profile");
   toast("Profile saved");
-  showAccount();
+  setTimeout(() => (location.href = "/"), 700);
 });
 </script>
 
