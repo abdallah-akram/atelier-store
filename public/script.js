@@ -711,7 +711,7 @@ $("checkoutBtn").onclick = async () => {
           try { sessionStorage.setItem("atelier-toast", "Logged out"); } catch {}
           location.href = imgPrefix + "index.html";
         };
-        link.after(out);
+        (document.querySelector(".page-menu") || link.parentNode).appendChild(out);
       }
       if (!user) {
         for (const id of ["deliveryName","deliveryPhone","deliveryPhone2","deliveryAddress","deliveryNotes"])
@@ -1005,3 +1005,14 @@ document.querySelectorAll('a[href^="mailto:support@"]').forEach((a) => { a.href 
 document.querySelectorAll("footer .brand, .footer-brand").forEach((el) => {
   el.innerHTML = `<svg class="logo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M31 14H18v20h13M18 24h10" fill="none" stroke="currentColor" stroke-width="2.8"/></svg><span style="letter-spacing:.18em">ELLIOT STORE</span>`;
 });
+
+document.querySelectorAll('link[rel="icon"]').forEach((l) => l.remove());
+const fav = document.createElement("link");
+fav.rel = "icon"; fav.type = "image/svg+xml"; fav.href = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%23fbf8f2%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2219%22%20fill%3D%22none%22%20stroke%3D%22%2326221d%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M31%2015H18v18h13M18%2024h10%22%20fill%3D%22none%22%20stroke%3D%22%2326221d%22%20stroke-width%3D%223.2%22/%3E%3C/svg%3E";
+document.head.appendChild(fav);
+
+const cartBtnEl = document.querySelector(".cart-btn");
+if (cartBtnEl) {
+  document.body.appendChild(cartBtnEl);
+  cartBtnEl.style.cssText += ";position:fixed!important;top:auto!important;right:22px!important;bottom:22px!important;left:auto!important;z-index:999!important";
+}
