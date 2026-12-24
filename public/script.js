@@ -664,8 +664,13 @@ $("checkoutBtn").onclick = async () => {
             ? `<img src="${user.avatar}" style="width:100%;height:100%;object-fit:cover">`
             : esc(user.name.trim()[0].toUpperCase());
           const brand = document.querySelector(".brand");
-          if (brand) brand.before(av);
+          const nameLink = document.createElement("a");
+          nameLink.href = "/account.html";
+          nameLink.textContent = user.name.split(" ")[0];
+          nameLink.style.cssText = "font-weight:700;color:inherit;text-decoration:none;white-space:nowrap";
+          if (brand) { brand.before(av); av.after(nameLink); }
           else link.before(av);
+          link.textContent = "My account";
         }
       if (user && link && !$("logoutLink") && !location.pathname.startsWith("/admin")) {
         const out = document.createElement("a");
