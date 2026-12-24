@@ -630,14 +630,14 @@ $("checkoutBtn").onclick = async () => {
     // Keep delivery details across refresh and drawer close/open
     const ids = ["deliveryName","deliveryPhone","deliveryAddress","deliveryCity","deliveryNotes"];
     try {
-      const saved = JSON.parse(localStorage.getItem("atelier-delivery") || "{}");
+      const saved = JSON.parse(localStorage.getItem(window.__deliveryKey || "atelier-delivery-guest") || "{}");
       for (const id of ids) if (saved[id]) $(id).value = saved[id];
     } catch {}
     for (const id of ids)
       $(id).addEventListener("input", () => {
         const data = {};
         for (const i of ids) data[i] = $(i).value;
-        try { localStorage.setItem("atelier-delivery", JSON.stringify(data)); } catch {}
+        try { localStorage.setItem(window.__deliveryKey || "atelier-delivery-guest", JSON.stringify(data)); } catch {}
       });
   }
   fetch("/api/auth/me")
@@ -656,12 +656,23 @@ $("checkoutBtn").onclick = async () => {
         out.onclick = async (e) => {
           e.preventDefault();
           await fetch("/api/auth/logout", { method: "POST" });
+          try {
+            Object.keys(localStorage)
+              .filter((k) => k.startsWith("atelier-delivery"))
+              .forEach((k) => localStorage.removeItem(k));
+          } catch {}
           try { sessionStorage.setItem("atelier-toast", "Logged out"); } catch {}
           location.href = imgPrefix + "index.html";
         };
         link.after(out);
       }
       if (user) {
+        window.__deliveryKey = "atelier-delivery-" + user.id;
+        try {
+          const saved = JSON.parse(localStorage.getItem(window.__deliveryKey) || "{}");
+          for (const id of ["deliveryName","deliveryPhone","deliveryAddress","deliveryCity","deliveryNotes"])
+            if (saved[id] && $(id)) $(id).value = saved[id];
+        } catch {}
         cartKey = "atelier-cart-" + user.id;
         const own = readCart(cartKey);
         // Merge the guest cart into the account cart so nothing is lost
