@@ -242,9 +242,20 @@ app.get("/api/orders", requireAdmin, async (req, res) => {
 
 // ---------- Seed sample products ----------
 app.post("/api/seed", requireAdmin, async (req, res) => {
-  const count = await Product.countDocuments();
-  if (count > 0) return res.json({ message: "Products already exist", count });
   const sample = require("./mens-catalog.json");
+  const count = await Product.countDocuments();
+  if (count > 0) {
+    // Refresh catalogue prices without touching stock or orders
+    let updated = 0;
+    for (const item of sample) {
+      const r = await Product.updateMany(
+        { name: item.name, category: item.category },
+        { $set: { price: item.price } },
+      );
+      updated += r.modifiedCount;
+    }
+    return res.json({ message: "Prices updated", count, updated });
+  }
   await Product.deleteMany({}); await Product.insertMany(sample);
   res
     .status(201)

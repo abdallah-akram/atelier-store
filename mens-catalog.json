@@ -2,7 +2,7 @@
   {
     "name": "Brown Oxford Shirt",
     "category": "Shirts",
-    "price": 1400,
+    "price": 1290,
     "stock": 4,
     "description": "Men's oxford shirt in a brown tone, everyday fit and finish.",
     "image": "images/shirts/brown-oxford-shirt-u.jpg",
@@ -12,7 +12,7 @@
   {
     "name": "Green Linen Shirt",
     "category": "Shirts",
-    "price": 1500,
+    "price": 1390,
     "stock": 33,
     "description": "Men's linen shirt in a green tone, everyday fit and finish.",
     "image": "images/shirts/green-linen-shirt-u.jpg",
@@ -22,7 +22,7 @@
   {
     "name": "Cream Flannel Check Shirt",
     "category": "Shirts",
-    "price": 950,
+    "price": 890,
     "stock": 3,
     "description": "Men's flannel check shirt in a cream tone, everyday fit and finish.",
     "image": "images/shirts/cream-flannel-check-shirt-u.jpg",
@@ -32,7 +32,7 @@
   {
     "name": "Mustard Denim Shirt",
     "category": "Shirts",
-    "price": 2200,
+    "price": 1990,
     "stock": 22,
     "description": "Men's denim shirt in a mustard tone, everyday fit and finish.",
     "image": "images/shirts/mustard-denim-shirt-u.jpg",
@@ -42,7 +42,7 @@
   {
     "name": "Navy Striped Shirt",
     "category": "Shirts",
-    "price": 1050,
+    "price": 1040,
     "stock": 12,
     "description": "Men's striped shirt in a navy tone, everyday fit and finish.",
     "image": "images/shirts/navy-striped-shirt-u.jpg",
@@ -52,7 +52,7 @@
   {
     "name": "Grey Floral Shirt",
     "category": "Shirts",
-    "price": 1800,
+    "price": 1690,
     "stock": 2,
     "description": "Men's floral shirt in a grey tone, everyday fit and finish.",
     "image": "images/shirts/grey-floral-shirt-u.jpg",
@@ -62,7 +62,7 @@
   {
     "name": "Blue Oxford Shirt",
     "category": "Shirts",
-    "price": 2350,
+    "price": 2140,
     "stock": 22,
     "description": "Men's oxford shirt in a blue tone, everyday fit and finish.",
     "image": "images/shirts/blue-oxford-shirt-u.jpg",
@@ -72,7 +72,7 @@
   {
     "name": "Charcoal Linen Shirt",
     "category": "Shirts",
-    "price": 1200,
+    "price": 1190,
     "stock": 2,
     "description": "Men's linen shirt in a charcoal tone, everyday fit and finish.",
     "image": "images/shirts/charcoal-linen-shirt-u.jpg",
@@ -82,7 +82,7 @@
   {
     "name": "Red Flannel Check Shirt",
     "category": "Shirts",
-    "price": 1000,
+    "price": 990,
     "stock": 15,
     "description": "Men's flannel check shirt in a red tone, everyday fit and finish.",
     "image": "images/shirts/red-flannel-check-shirt-u.jpg",
@@ -92,7 +92,7 @@
   {
     "name": "White Denim Shirt",
     "category": "Shirts",
-    "price": 1550,
+    "price": 1490,
     "stock": 3,
     "description": "Men's denim shirt in a white tone, everyday fit and finish.",
     "image": "images/shirts/white-denim-shirt-u.jpg",
@@ -102,7 +102,7 @@
   {
     "name": "Beige Striped Shirt",
     "category": "Shirts",
-    "price": 1250,
+    "price": 1240,
     "stock": 3,
     "description": "Men's striped shirt in a beige tone, everyday fit and finish.",
     "image": "images/shirts/beige-striped-shirt-u.jpg",
@@ -112,7 +112,7 @@
   {
     "name": "Burgundy Floral Shirt",
     "category": "Shirts",
-    "price": 1750,
+    "price": 1690,
     "stock": 15,
     "description": "Men's floral shirt in a burgundy tone, everyday fit and finish.",
     "image": "images/shirts/burgundy-floral-shirt-u.jpg",
@@ -122,7 +122,7 @@
   {
     "name": "Sand Oxford Shirt",
     "category": "Shirts",
-    "price": 950,
+    "price": 940,
     "stock": 55,
     "description": "Men's oxford shirt in a sand tone, everyday fit and finish.",
     "image": "images/shirts/sand-oxford-shirt-u.jpg",
@@ -132,7 +132,7 @@
   {
     "name": "Tan Linen Shirt",
     "category": "Shirts",
-    "price": 1800,
+    "price": 1740,
     "stock": 3,
     "description": "Men's linen shirt in a tan tone, everyday fit and finish.",
     "image": "images/shirts/tan-linen-shirt-u.jpg",
@@ -142,7 +142,7 @@
   {
     "name": "Black Flannel Check Shirt",
     "category": "Shirts",
-    "price": 1250,
+    "price": 1240,
     "stock": 33,
     "description": "Men's flannel check shirt in a black tone, everyday fit and finish.",
     "image": "images/shirts/black-flannel-check-shirt-u.jpg",
@@ -152,7 +152,7 @@
   {
     "name": "Olive Denim Shirt",
     "category": "Shirts",
-    "price": 1900,
+    "price": 1840,
     "stock": 27,
     "description": "Men's denim shirt in a olive tone, everyday fit and finish.",
     "image": "images/shirts/olive-denim-shirt-u.jpg",
@@ -162,7 +162,7 @@
   {
     "name": "Brown Striped Shirt",
     "category": "Shirts",
-    "price": 950,
+    "price": 940,
     "stock": 27,
     "description": "Men's striped shirt in a brown tone, everyday fit and finish.",
     "image": "images/shirts/brown-striped-shirt-u.jpg",
@@ -172,7 +172,7 @@
   {
     "name": "Green Floral Shirt",
     "category": "Shirts",
-    "price": 1800,
+    "price": 1740,
     "stock": 15,
     "description": "Men's floral shirt in a green tone, everyday fit and finish.",
     "image": "images/shirts/green-floral-shirt-u.jpg",
@@ -182,7 +182,7 @@
   {
     "name": "Cream Oxford Shirt",
     "category": "Shirts",
-    "price": 950,
+    "price": 940,
     "stock": 5,
     "description": "Men's oxford shirt in a cream tone, everyday fit and finish.",
     "image": "images/shirts/cream-oxford-shirt-u.jpg",
@@ -192,7 +192,7 @@
   {
     "name": "Mustard Linen Shirt",
     "category": "Shirts",
-    "price": 950,
+    "price": 940,
     "stock": 22,
     "description": "Men's linen shirt in a mustard tone, everyday fit and finish.",
     "image": "images/shirts/mustard-linen-shirt-u.jpg",
@@ -202,7 +202,7 @@
   {
     "name": "Navy Flannel Check Shirt",
     "category": "Shirts",
-    "price": 2250,
+    "price": 2140,
     "stock": 4,
     "description": "Men's flannel check shirt in a navy tone, everyday fit and finish.",
     "image": "images/shirts/navy-flannel-check-shirt-u.jpg",
@@ -212,7 +212,7 @@
   {
     "name": "Grey Denim Shirt",
     "category": "Shirts",
-    "price": 1350,
+    "price": 1340,
     "stock": 15,
     "description": "Men's denim shirt in a grey tone, everyday fit and finish.",
     "image": "images/shirts/grey-denim-shirt-u.jpg",
@@ -222,7 +222,7 @@
   {
     "name": "Blue Striped Shirt",
     "category": "Shirts",
-    "price": 1100,
+    "price": 1090,
     "stock": 22,
     "description": "Men's striped shirt in a blue tone, everyday fit and finish.",
     "image": "images/shirts/blue-striped-shirt-u.jpg",
@@ -232,7 +232,7 @@
   {
     "name": "Charcoal Floral Shirt",
     "category": "Shirts",
-    "price": 1050,
+    "price": 1040,
     "stock": 27,
     "description": "Men's floral shirt in a charcoal tone, everyday fit and finish.",
     "image": "images/shirts/charcoal-floral-shirt-u.jpg",
@@ -242,7 +242,7 @@
   {
     "name": "Red Oxford Shirt",
     "category": "Shirts",
-    "price": 1350,
+    "price": 1340,
     "stock": 22,
     "description": "Men's oxford shirt in a red tone, everyday fit and finish.",
     "image": "images/shirts/red-oxford-shirt-u.jpg",
@@ -252,7 +252,7 @@
   {
     "name": "White Linen Shirt",
     "category": "Shirts",
-    "price": 2200,
+    "price": 2140,
     "stock": 33,
     "description": "Men's linen shirt in a white tone, everyday fit and finish.",
     "image": "images/shirts/white-linen-shirt-u.jpg",
@@ -262,7 +262,7 @@
   {
     "name": "Beige Flannel Check Shirt",
     "category": "Shirts",
-    "price": 1150,
+    "price": 1140,
     "stock": 3,
     "description": "Men's flannel check shirt in a beige tone, everyday fit and finish.",
     "image": "images/shirts/beige-flannel-check-shirt-u.jpg",
@@ -272,7 +272,7 @@
   {
     "name": "Burgundy Denim Shirt",
     "category": "Shirts",
-    "price": 1800,
+    "price": 1790,
     "stock": 27,
     "description": "Men's denim shirt in a burgundy tone, everyday fit and finish.",
     "image": "images/shirts/burgundy-denim-shirt-u.jpg",
@@ -282,7 +282,7 @@
   {
     "name": "Blue Plain Tee",
     "category": "T-Shirts",
-    "price": 950,
+    "price": 940,
     "stock": 5,
     "description": "Men's plain tee in a blue tone, everyday fit and finish.",
     "image": "images/t-shirts/blue-plain-tee-u.jpg",
@@ -292,7 +292,7 @@
   {
     "name": "Charcoal Graphic Tee",
     "category": "T-Shirts",
-    "price": 700,
+    "price": 690,
     "stock": 3,
     "description": "Men's graphic tee in a charcoal tone, everyday fit and finish.",
     "image": "images/t-shirts/charcoal-graphic-tee-u.jpg",
@@ -302,7 +302,7 @@
   {
     "name": "Red Striped Tee",
     "category": "T-Shirts",
-    "price": 850,
+    "price": 840,
     "stock": 40,
     "description": "Men's striped tee in a red tone, everyday fit and finish.",
     "image": "images/t-shirts/red-striped-tee-u.jpg",
@@ -332,7 +332,7 @@
   {
     "name": "Burgundy Henley Tee",
     "category": "T-Shirts",
-    "price": 600,
+    "price": 590,
     "stock": 18,
     "description": "Men's henley tee in a burgundy tone, everyday fit and finish.",
     "image": "images/t-shirts/burgundy-henley-tee-u.jpg",
@@ -342,7 +342,7 @@
   {
     "name": "Sand Plain Tee",
     "category": "T-Shirts",
-    "price": 950,
+    "price": 940,
     "stock": 22,
     "description": "Men's plain tee in a sand tone, everyday fit and finish.",
     "image": "images/t-shirts/sand-plain-tee-u.jpg",
@@ -352,7 +352,7 @@
   {
     "name": "Tan Graphic Tee",
     "category": "T-Shirts",
-    "price": 750,
+    "price": 740,
     "stock": 48,
     "description": "Men's graphic tee in a tan tone, everyday fit and finish.",
     "image": "images/t-shirts/tan-graphic-tee-u.jpg",
@@ -362,7 +362,7 @@
   {
     "name": "Black Striped Tee",
     "category": "T-Shirts",
-    "price": 700,
+    "price": 690,
     "stock": 18,
     "description": "Men's striped tee in a black tone, everyday fit and finish.",
     "image": "images/t-shirts/black-striped-tee-u.jpg",
@@ -372,7 +372,7 @@
   {
     "name": "Olive V-Neck Tee",
     "category": "T-Shirts",
-    "price": 900,
+    "price": 890,
     "stock": 18,
     "description": "Men's v-neck tee in a olive tone, everyday fit and finish.",
     "image": "images/t-shirts/olive-v-neck-tee-u.jpg",
@@ -382,7 +382,7 @@
   {
     "name": "Brown Long Sleeve Tee",
     "category": "T-Shirts",
-    "price": 700,
+    "price": 690,
     "stock": 8,
     "description": "Men's long sleeve tee in a brown tone, everyday fit and finish.",
     "image": "images/t-shirts/brown-long-sleeve-tee-u.jpg",
@@ -392,7 +392,7 @@
   {
     "name": "Green Henley Tee",
     "category": "T-Shirts",
-    "price": 600,
+    "price": 590,
     "stock": 48,
     "description": "Men's henley tee in a green tone, everyday fit and finish.",
     "image": "images/t-shirts/green-henley-tee-u.jpg",
@@ -402,7 +402,7 @@
   {
     "name": "Cream Plain Tee",
     "category": "T-Shirts",
-    "price": 550,
+    "price": 540,
     "stock": 40,
     "description": "Men's plain tee in a cream tone, everyday fit and finish.",
     "image": "images/t-shirts/cream-plain-tee-u.jpg",
@@ -412,7 +412,7 @@
   {
     "name": "Mustard Graphic Tee",
     "category": "T-Shirts",
-    "price": 1050,
+    "price": 990,
     "stock": 5,
     "description": "Men's graphic tee in a mustard tone, everyday fit and finish.",
     "image": "images/t-shirts/mustard-graphic-tee-u.jpg",
@@ -432,7 +432,7 @@
   {
     "name": "Grey V-Neck Tee",
     "category": "T-Shirts",
-    "price": 650,
+    "price": 640,
     "stock": 22,
     "description": "Men's v-neck tee in a grey tone, everyday fit and finish.",
     "image": "images/t-shirts/grey-v-neck-tee-u.jpg",
@@ -442,7 +442,7 @@
   {
     "name": "Blue Long Sleeve Tee",
     "category": "T-Shirts",
-    "price": 800,
+    "price": 790,
     "stock": 12,
     "description": "Men's long sleeve tee in a blue tone, everyday fit and finish.",
     "image": "images/t-shirts/blue-long-sleeve-tee-u.jpg",
@@ -452,7 +452,7 @@
   {
     "name": "Charcoal Henley Tee",
     "category": "T-Shirts",
-    "price": 1000,
+    "price": 940,
     "stock": 18,
     "description": "Men's henley tee in a charcoal tone, everyday fit and finish.",
     "image": "images/t-shirts/charcoal-henley-tee-u.jpg",
@@ -462,7 +462,7 @@
   {
     "name": "Red Plain Tee",
     "category": "T-Shirts",
-    "price": 650,
+    "price": 640,
     "stock": 27,
     "description": "Men's plain tee in a red tone, everyday fit and finish.",
     "image": "images/t-shirts/red-plain-tee-u.jpg",
@@ -482,7 +482,7 @@
   {
     "name": "Beige Striped Tee",
     "category": "T-Shirts",
-    "price": 850,
+    "price": 840,
     "stock": 15,
     "description": "Men's striped tee in a beige tone, everyday fit and finish.",
     "image": "images/t-shirts/beige-striped-tee-u.jpg",
@@ -492,7 +492,7 @@
   {
     "name": "Burgundy V-Neck Tee",
     "category": "T-Shirts",
-    "price": 550,
+    "price": 540,
     "stock": 48,
     "description": "Men's v-neck tee in a burgundy tone, everyday fit and finish.",
     "image": "images/t-shirts/burgundy-v-neck-tee-u.jpg",
@@ -502,7 +502,7 @@
   {
     "name": "Sand Long Sleeve Tee",
     "category": "T-Shirts",
-    "price": 700,
+    "price": 690,
     "stock": 4,
     "description": "Men's long sleeve tee in a sand tone, everyday fit and finish.",
     "image": "images/t-shirts/sand-long-sleeve-tee-u.jpg",
@@ -512,7 +512,7 @@
   {
     "name": "Tan Henley Tee",
     "category": "T-Shirts",
-    "price": 800,
+    "price": 790,
     "stock": 15,
     "description": "Men's henley tee in a tan tone, everyday fit and finish.",
     "image": "images/t-shirts/tan-henley-tee-u.jpg",
@@ -542,7 +542,7 @@
   {
     "name": "Brown Striped Tee",
     "category": "T-Shirts",
-    "price": 850,
+    "price": 840,
     "stock": 27,
     "description": "Men's striped tee in a brown tone, everyday fit and finish.",
     "image": "images/t-shirts/brown-striped-tee-u.jpg",
@@ -552,7 +552,7 @@
   {
     "name": "Green V-Neck Tee",
     "category": "T-Shirts",
-    "price": 1050,
+    "price": 990,
     "stock": 55,
     "description": "Men's v-neck tee in a green tone, everyday fit and finish.",
     "image": "images/t-shirts/green-v-neck-tee-u.jpg",
@@ -562,7 +562,7 @@
   {
     "name": "Cream Long Sleeve Tee",
     "category": "T-Shirts",
-    "price": 700,
+    "price": 690,
     "stock": 12,
     "description": "Men's long sleeve tee in a cream tone, everyday fit and finish.",
     "image": "images/t-shirts/cream-long-sleeve-tee-u.jpg",
@@ -572,7 +572,7 @@
   {
     "name": "Mustard Henley Tee",
     "category": "T-Shirts",
-    "price": 1000,
+    "price": 940,
     "stock": 12,
     "description": "Men's henley tee in a mustard tone, everyday fit and finish.",
     "image": "images/t-shirts/mustard-henley-tee-u.jpg",
@@ -582,7 +582,7 @@
   {
     "name": "Burgundy Pullover Hoodie",
     "category": "Hoodies",
-    "price": 1900,
+    "price": 1240,
     "stock": 18,
     "description": "Men's pullover hoodie in a burgundy tone, everyday fit and finish.",
     "image": "images/hoodies/ig-dzellm-otbj-u.jpg",
@@ -592,7 +592,7 @@
   {
     "name": "Sand Zip Hoodie",
     "category": "Hoodies",
-    "price": 1850,
+    "price": 1190,
     "stock": 48,
     "description": "Men's zip hoodie in a sand tone, everyday fit and finish.",
     "image": "images/hoodies/ig-df1mb8-jsdq-u.jpg",
@@ -602,7 +602,7 @@
   {
     "name": "Tan Graphic Hoodie",
     "category": "Hoodies",
-    "price": 1650,
+    "price": 1140,
     "stock": 3,
     "description": "Men's graphic hoodie in a tan tone, everyday fit and finish.",
     "image": "images/hoodies/ig-dr82eadkaso-u.jpg",
@@ -612,7 +612,7 @@
   {
     "name": "Black Fleece Hoodie",
     "category": "Hoodies",
-    "price": 1050,
+    "price": 940,
     "stock": 8,
     "description": "Men's fleece hoodie in a black tone, everyday fit and finish.",
     "image": "images/hoodies/ig-dwgmlexgjfr-u.jpg",
@@ -622,7 +622,7 @@
   {
     "name": "Olive Oversized Hoodie",
     "category": "Hoodies",
-    "price": 1700,
+    "price": 1140,
     "stock": 40,
     "description": "Men's oversized hoodie in a olive tone, everyday fit and finish.",
     "image": "images/hoodies/ig-dj1c98pse7w-u.jpg",
@@ -632,7 +632,7 @@
   {
     "name": "Brown Sweatshirt",
     "category": "Hoodies",
-    "price": 2000,
+    "price": 1290,
     "stock": 3,
     "description": "Men's sweatshirt in a brown tone, everyday fit and finish.",
     "image": "images/hoodies/ig-dujbtcmde6m-u.jpg",
@@ -642,7 +642,7 @@
   {
     "name": "Green Pullover Hoodie",
     "category": "Hoodies",
-    "price": 1000,
+    "price": 890,
     "stock": 40,
     "description": "Men's pullover hoodie in a green tone, everyday fit and finish.",
     "image": "images/hoodies/ig-dungdaed5bd-u.jpg",
@@ -652,7 +652,7 @@
   {
     "name": "Cream Zip Hoodie",
     "category": "Hoodies",
-    "price": 2050,
+    "price": 1290,
     "stock": 8,
     "description": "Men's zip hoodie in a cream tone, everyday fit and finish.",
     "image": "images/hoodies/ig-dvjqri8k2yv-u.jpg",
@@ -662,7 +662,7 @@
   {
     "name": "Mustard Graphic Hoodie",
     "category": "Hoodies",
-    "price": 1950,
+    "price": 1240,
     "stock": 27,
     "description": "Men's graphic hoodie in a mustard tone, everyday fit and finish.",
     "image": "images/hoodies/ig-df1qzqwb4yq-u.jpg",
@@ -672,7 +672,7 @@
   {
     "name": "Navy Fleece Hoodie",
     "category": "Hoodies",
-    "price": 2000,
+    "price": 1290,
     "stock": 55,
     "description": "Men's fleece hoodie in a navy tone, everyday fit and finish.",
     "image": "images/hoodies/ig-di7jekibpmp-u.jpg",
@@ -682,7 +682,7 @@
   {
     "name": "Grey Oversized Hoodie",
     "category": "Hoodies",
-    "price": 1650,
+    "price": 1140,
     "stock": 8,
     "description": "Men's oversized hoodie in a grey tone, everyday fit and finish.",
     "image": "images/hoodies/grey-oversized-hoodie-u.jpg",
@@ -692,7 +692,7 @@
   {
     "name": "Blue Sweatshirt",
     "category": "Hoodies",
-    "price": 2050,
+    "price": 1290,
     "stock": 15,
     "description": "Men's sweatshirt in a blue tone, everyday fit and finish.",
     "image": "images/hoodies/blue-sweatshirt-u.jpg",
@@ -702,7 +702,7 @@
   {
     "name": "Charcoal Pullover Hoodie",
     "category": "Hoodies",
-    "price": 2000,
+    "price": 1290,
     "stock": 12,
     "description": "Men's pullover hoodie in a charcoal tone, everyday fit and finish.",
     "image": "images/hoodies/charcoal-pullover-hoodie-u.jpg",
@@ -712,7 +712,7 @@
   {
     "name": "Red Zip Hoodie",
     "category": "Hoodies",
-    "price": 950,
+    "price": 890,
     "stock": 18,
     "description": "Men's zip hoodie in a red tone, everyday fit and finish.",
     "image": "images/hoodies/red-zip-hoodie-u.jpg",
@@ -722,7 +722,7 @@
   {
     "name": "White Graphic Hoodie",
     "category": "Hoodies",
-    "price": 1500,
+    "price": 1090,
     "stock": 4,
     "description": "Men's graphic hoodie in a white tone, everyday fit and finish.",
     "image": "images/hoodies/white-graphic-hoodie-u.jpg",
@@ -732,7 +732,7 @@
   {
     "name": "Beige Fleece Hoodie",
     "category": "Hoodies",
-    "price": 1900,
+    "price": 1240,
     "stock": 3,
     "description": "Men's fleece hoodie in a beige tone, everyday fit and finish.",
     "image": "images/hoodies/beige-fleece-hoodie-u.jpg",
@@ -742,7 +742,7 @@
   {
     "name": "Burgundy Oversized Hoodie",
     "category": "Hoodies",
-    "price": 1700,
+    "price": 1190,
     "stock": 2,
     "description": "Men's oversized hoodie in a burgundy tone, everyday fit and finish.",
     "image": "images/hoodies/burgundy-oversized-hoodie-u.jpg",
@@ -752,7 +752,7 @@
   {
     "name": "Sand Sweatshirt",
     "category": "Hoodies",
-    "price": 1250,
+    "price": 1040,
     "stock": 48,
     "description": "Men's sweatshirt in a sand tone, everyday fit and finish.",
     "image": "images/hoodies/sand-sweatshirt-u.jpg",
@@ -762,7 +762,7 @@
   {
     "name": "Tan Pullover Hoodie",
     "category": "Hoodies",
-    "price": 1400,
+    "price": 1090,
     "stock": 4,
     "description": "Men's pullover hoodie in a tan tone, everyday fit and finish.",
     "image": "images/hoodies/tan-pullover-hoodie-u.jpg",
@@ -772,7 +772,7 @@
   {
     "name": "Black Zip Hoodie",
     "category": "Hoodies",
-    "price": 2100,
+    "price": 1340,
     "stock": 5,
     "description": "Men's zip hoodie in a black tone, everyday fit and finish.",
     "image": "images/hoodies/black-zip-hoodie-u.jpg",
@@ -782,7 +782,7 @@
   {
     "name": "Olive Graphic Hoodie",
     "category": "Hoodies",
-    "price": 1550,
+    "price": 1140,
     "stock": 15,
     "description": "Men's graphic hoodie in a olive tone, everyday fit and finish.",
     "image": "images/hoodies/olive-graphic-hoodie-u.jpg",
@@ -792,7 +792,7 @@
   {
     "name": "Brown Fleece Hoodie",
     "category": "Hoodies",
-    "price": 1700,
+    "price": 1190,
     "stock": 3,
     "description": "Men's fleece hoodie in a brown tone, everyday fit and finish.",
     "image": "images/hoodies/brown-fleece-hoodie-u.jpg",
@@ -802,7 +802,7 @@
   {
     "name": "Green Oversized Hoodie",
     "category": "Hoodies",
-    "price": 1200,
+    "price": 990,
     "stock": 18,
     "description": "Men's oversized hoodie in a green tone, everyday fit and finish.",
     "image": "images/hoodies/green-oversized-hoodie-u.jpg",
@@ -812,7 +812,7 @@
   {
     "name": "Cream Sweatshirt",
     "category": "Hoodies",
-    "price": 1550,
+    "price": 1140,
     "stock": 22,
     "description": "Men's sweatshirt in a cream tone, everyday fit and finish.",
     "image": "images/hoodies/cream-sweatshirt-u.jpg",
@@ -822,7 +822,7 @@
   {
     "name": "Burgundy Denim Jacket",
     "category": "Jackets",
-    "price": 3950,
+    "price": 2840,
     "stock": 4,
     "description": "Men's denim jacket in a burgundy tone, everyday fit and finish.",
     "image": "images/jackets/burgundy-denim-jacket-u.jpg",
@@ -832,7 +832,7 @@
   {
     "name": "Sand Leather Jacket",
     "category": "Jackets",
-    "price": 4950,
+    "price": 4190,
     "stock": 55,
     "description": "Men's leather jacket in a sand tone, everyday fit and finish.",
     "image": "images/jackets/sand-leather-jacket-u.jpg",
@@ -842,7 +842,7 @@
   {
     "name": "Tan Bomber Jacket",
     "category": "Jackets",
-    "price": 5700,
+    "price": 3740,
     "stock": 8,
     "description": "Men's bomber jacket in a tan tone, everyday fit and finish.",
     "image": "images/jackets/tan-bomber-jacket-u.jpg",
@@ -852,7 +852,7 @@
   {
     "name": "Black Puffer Jacket",
     "category": "Jackets",
-    "price": 4850,
+    "price": 3290,
     "stock": 12,
     "description": "Men's puffer jacket in a black tone, everyday fit and finish.",
     "image": "images/jackets/black-puffer-jacket-u.jpg",
@@ -862,7 +862,7 @@
   {
     "name": "Olive Blazer",
     "category": "Jackets",
-    "price": 4600,
+    "price": 4240,
     "stock": 5,
     "description": "Men's blazer in a olive tone, everyday fit and finish.",
     "image": "images/jackets/olive-blazer-u.jpg",
@@ -872,7 +872,7 @@
   {
     "name": "Brown Parka Jacket",
     "category": "Jackets",
-    "price": 3150,
+    "price": 2440,
     "stock": 3,
     "description": "Men's parka jacket in a brown tone, everyday fit and finish.",
     "image": "images/jackets/brown-parka-jacket-u.jpg",
@@ -882,7 +882,7 @@
   {
     "name": "Green Varsity Jacket",
     "category": "Jackets",
-    "price": 3300,
+    "price": 2540,
     "stock": 4,
     "description": "Men's varsity jacket in a green tone, everyday fit and finish.",
     "image": "images/jackets/green-varsity-jacket-u.jpg",
@@ -892,7 +892,7 @@
   {
     "name": "Cream Windbreaker",
     "category": "Jackets",
-    "price": 3650,
+    "price": 2690,
     "stock": 33,
     "description": "Men's windbreaker in a cream tone, everyday fit and finish.",
     "image": "images/jackets/cream-windbreaker-u.jpg",
@@ -902,7 +902,7 @@
   {
     "name": "Mustard Denim Jacket",
     "category": "Jackets",
-    "price": 3650,
+    "price": 2690,
     "stock": 2,
     "description": "Men's denim jacket in a mustard tone, everyday fit and finish.",
     "image": "images/jackets/mustard-denim-jacket-u.jpg",
@@ -912,7 +912,7 @@
   {
     "name": "Navy Leather Jacket",
     "category": "Jackets",
-    "price": 5300,
+    "price": 5140,
     "stock": 55,
     "description": "Men's leather jacket in a navy tone, everyday fit and finish.",
     "image": "images/jackets/navy-leather-jacket-u.jpg",
@@ -922,7 +922,7 @@
   {
     "name": "Grey Bomber Jacket",
     "category": "Jackets",
-    "price": 5950,
+    "price": 3840,
     "stock": 4,
     "description": "Men's bomber jacket in a grey tone, everyday fit and finish.",
     "image": "images/jackets/grey-bomber-jacket-u.jpg",
@@ -932,7 +932,7 @@
   {
     "name": "Blue Puffer Jacket",
     "category": "Jackets",
-    "price": 3850,
+    "price": 2790,
     "stock": 8,
     "description": "Men's puffer jacket in a blue tone, everyday fit and finish.",
     "image": "images/jackets/blue-puffer-jacket-u.jpg",
@@ -942,7 +942,7 @@
   {
     "name": "Charcoal Blazer",
     "category": "Jackets",
-    "price": 2200,
+    "price": 3190,
     "stock": 4,
     "description": "Men's blazer in a charcoal tone, everyday fit and finish.",
     "image": "images/jackets/charcoal-blazer-u.jpg",
@@ -952,7 +952,7 @@
   {
     "name": "Red Parka Jacket",
     "category": "Jackets",
-    "price": 4850,
+    "price": 3290,
     "stock": 22,
     "description": "Men's parka jacket in a red tone, everyday fit and finish.",
     "image": "images/jackets/red-parka-jacket-u.jpg",
@@ -962,7 +962,7 @@
   {
     "name": "White Varsity Jacket",
     "category": "Jackets",
-    "price": 4550,
+    "price": 3140,
     "stock": 27,
     "description": "Men's varsity jacket in a white tone, everyday fit and finish.",
     "image": "images/jackets/white-varsity-jacket-u.jpg",
@@ -972,7 +972,7 @@
   {
     "name": "Beige Windbreaker",
     "category": "Jackets",
-    "price": 5800,
+    "price": 3790,
     "stock": 12,
     "description": "Men's windbreaker in a beige tone, everyday fit and finish.",
     "image": "images/jackets/beige-windbreaker-u.jpg",
@@ -982,7 +982,7 @@
   {
     "name": "Burgundy Denim Jacket 3",
     "category": "Jackets",
-    "price": 3000,
+    "price": 2390,
     "stock": 40,
     "description": "Men's denim jacket in a burgundy tone, everyday fit and finish.",
     "image": "images/jackets/burgundy-denim-jacket-3-u.jpg",
@@ -992,7 +992,7 @@
   {
     "name": "Sand Leather Jacket 3",
     "category": "Jackets",
-    "price": 5450,
+    "price": 5290,
     "stock": 27,
     "description": "Men's leather jacket in a sand tone, everyday fit and finish.",
     "image": "images/jackets/sand-leather-jacket-3-u.jpg",
@@ -1002,7 +1002,7 @@
   {
     "name": "Tan Bomber Jacket 3",
     "category": "Jackets",
-    "price": 6350,
+    "price": 4090,
     "stock": 33,
     "description": "Men's bomber jacket in a tan tone, everyday fit and finish.",
     "image": "images/jackets/tan-bomber-jacket-3-u.jpg",
@@ -1012,7 +1012,7 @@
   {
     "name": "Black Puffer Jacket 3",
     "category": "Jackets",
-    "price": 2500,
+    "price": 2140,
     "stock": 18,
     "description": "Men's puffer jacket in a black tone, everyday fit and finish.",
     "image": "images/jackets/black-puffer-jacket-3-u.jpg",
@@ -1022,7 +1022,7 @@
   {
     "name": "Olive Blazer 3",
     "category": "Jackets",
-    "price": 5750,
+    "price": 4540,
     "stock": 15,
     "description": "Men's blazer in a olive tone, everyday fit and finish.",
     "image": "images/jackets/olive-blazer-3-u.jpg",
@@ -1032,7 +1032,7 @@
   {
     "name": "Brown Parka Jacket 3",
     "category": "Jackets",
-    "price": 4700,
+    "price": 3340,
     "stock": 15,
     "description": "Men's parka jacket in a brown tone, everyday fit and finish.",
     "image": "images/jackets/brown-parka-jacket-3-u.jpg",
@@ -1042,7 +1042,7 @@
   {
     "name": "Blue Blue Jeans",
     "category": "Trousers",
-    "price": 1450,
+    "price": 1490,
     "stock": 3,
     "description": "Men's blue jeans in a blue tone, everyday fit and finish.",
     "image": "images/trousers/blue-blue-jeans-zoom-u.jpg",
@@ -1052,7 +1052,7 @@
   {
     "name": "Charcoal Black Jeans",
     "category": "Trousers",
-    "price": 1600,
+    "price": 1640,
     "stock": 33,
     "description": "Men's black jeans in a charcoal tone, everyday fit and finish.",
     "image": "images/trousers/charcoal-black-jeans-zoom-u.jpg",
@@ -1062,7 +1062,7 @@
   {
     "name": "Red Chino Trousers",
     "category": "Trousers",
-    "price": 1450,
+    "price": 1490,
     "stock": 2,
     "description": "Men's chino trousers in a red tone, everyday fit and finish.",
     "image": "images/trousers/red-chino-trousers-zoom-u.jpg",
@@ -1072,7 +1072,7 @@
   {
     "name": "White Cargo Trousers",
     "category": "Trousers",
-    "price": 1150,
+    "price": 1140,
     "stock": 3,
     "description": "Men's cargo trousers in a white tone, everyday fit and finish.",
     "image": "images/trousers/white-cargo-trousers-zoom-u.jpg",
@@ -1082,7 +1082,7 @@
   {
     "name": "Beige Sweatpants",
     "category": "Trousers",
-    "price": 1150,
+    "price": 1140,
     "stock": 18,
     "description": "Men's sweatpants in a beige tone, everyday fit and finish.",
     "image": "images/trousers/beige-sweatpants-zoom-u.jpg",
@@ -1092,7 +1092,7 @@
   {
     "name": "Burgundy Shorts",
     "category": "Trousers",
-    "price": 1100,
+    "price": 1090,
     "stock": 3,
     "description": "Men's shorts in a burgundy tone, everyday fit and finish.",
     "image": "images/trousers/burgundy-shorts-zoom-u.jpg",
@@ -1102,7 +1102,7 @@
   {
     "name": "Sand Formal Trousers",
     "category": "Trousers",
-    "price": 1350,
+    "price": 1340,
     "stock": 27,
     "description": "Men's formal trousers in a sand tone, everyday fit and finish.",
     "image": "images/trousers/sand-formal-trousers-zoom-u.jpg",
@@ -1112,7 +1112,7 @@
   {
     "name": "Tan Corduroy Trousers",
     "category": "Trousers",
-    "price": 900,
+    "price": 890,
     "stock": 3,
     "description": "Men's corduroy trousers in a tan tone, everyday fit and finish.",
     "image": "images/trousers/tan-corduroy-trousers-zoom-u.jpg",
@@ -1122,7 +1122,7 @@
   {
     "name": "Black Blue Jeans",
     "category": "Trousers",
-    "price": 850,
+    "price": 840,
     "stock": 27,
     "description": "Men's blue jeans in a black tone, everyday fit and finish.",
     "image": "images/trousers/black-blue-jeans-zoom-u.jpg",
@@ -1132,7 +1132,7 @@
   {
     "name": "Olive Black Jeans",
     "category": "Trousers",
-    "price": 1050,
+    "price": 1040,
     "stock": 22,
     "description": "Men's black jeans in a olive tone, everyday fit and finish.",
     "image": "images/trousers/olive-black-jeans-zoom-u.jpg",
@@ -1142,7 +1142,7 @@
   {
     "name": "Brown Chino Trousers",
     "category": "Trousers",
-    "price": 1000,
+    "price": 990,
     "stock": 12,
     "description": "Men's chino trousers in a brown tone, everyday fit and finish.",
     "image": "images/trousers/brown-chino-trousers-zoom-u.jpg",
@@ -1152,7 +1152,7 @@
   {
     "name": "Green Cargo Trousers",
     "category": "Trousers",
-    "price": 1800,
+    "price": 1840,
     "stock": 2,
     "description": "Men's cargo trousers in a green tone, everyday fit and finish.",
     "image": "images/trousers/green-cargo-trousers-zoom-u.jpg",
@@ -1162,7 +1162,7 @@
   {
     "name": "Cream Sweatpants",
     "category": "Trousers",
-    "price": 950,
+    "price": 940,
     "stock": 55,
     "description": "Men's sweatpants in a cream tone, everyday fit and finish.",
     "image": "images/trousers/cream-sweatpants-zoom-u.jpg",
@@ -1172,7 +1172,7 @@
   {
     "name": "Mustard Shorts",
     "category": "Trousers",
-    "price": 1150,
+    "price": 1140,
     "stock": 27,
     "description": "Men's shorts in a mustard tone, everyday fit and finish.",
     "image": "images/trousers/mustard-shorts-zoom-u.jpg",
@@ -1182,7 +1182,7 @@
   {
     "name": "Navy Formal Trousers",
     "category": "Trousers",
-    "price": 1450,
+    "price": 1490,
     "stock": 4,
     "description": "Men's formal trousers in a navy tone, everyday fit and finish.",
     "image": "images/trousers/navy-formal-trousers-zoom-u.jpg",
@@ -1192,7 +1192,7 @@
   {
     "name": "Grey Corduroy Trousers",
     "category": "Trousers",
-    "price": 1850,
+    "price": 1890,
     "stock": 8,
     "description": "Men's corduroy trousers in a grey tone, everyday fit and finish.",
     "image": "images/trousers/grey-corduroy-trousers-zoom-u.jpg",
@@ -1202,7 +1202,7 @@
   {
     "name": "Blue Blue Jeans 3",
     "category": "Trousers",
-    "price": 1400,
+    "price": 1440,
     "stock": 27,
     "description": "Men's blue jeans in a blue tone, everyday fit and finish.",
     "image": "images/trousers/blue-blue-jeans-3-zoom-u.jpg",
@@ -1212,7 +1212,7 @@
   {
     "name": "Charcoal Black Jeans 3",
     "category": "Trousers",
-    "price": 1400,
+    "price": 1440,
     "stock": 18,
     "description": "Men's black jeans in a charcoal tone, everyday fit and finish.",
     "image": "images/trousers/charcoal-black-jeans-3-zoom-u.jpg",
@@ -1222,7 +1222,7 @@
   {
     "name": "Red Chino Trousers 3",
     "category": "Trousers",
-    "price": 1000,
+    "price": 990,
     "stock": 3,
     "description": "Men's chino trousers in a red tone, everyday fit and finish.",
     "image": "images/trousers/red-chino-trousers-3-zoom-u.jpg",
@@ -1232,7 +1232,7 @@
   {
     "name": "White Cargo Trousers 3",
     "category": "Trousers",
-    "price": 1600,
+    "price": 1640,
     "stock": 18,
     "description": "Men's cargo trousers in a white tone, everyday fit and finish.",
     "image": "images/trousers/white-cargo-trousers-3-zoom-u.jpg",
@@ -1242,7 +1242,7 @@
   {
     "name": "Beige Sweatpants 3",
     "category": "Trousers",
-    "price": 1600,
+    "price": 1640,
     "stock": 18,
     "description": "Men's sweatpants in a beige tone, everyday fit and finish.",
     "image": "images/trousers/beige-sweatpants-3-zoom-u.jpg",
@@ -1252,7 +1252,7 @@
   {
     "name": "Burgundy Shorts 3",
     "category": "Trousers",
-    "price": 1300,
+    "price": 1340,
     "stock": 3,
     "description": "Men's shorts in a burgundy tone, everyday fit and finish.",
     "image": "images/trousers/burgundy-shorts-3-zoom-u.jpg",
@@ -1262,7 +1262,7 @@
   {
     "name": "Sand Formal Trousers 3",
     "category": "Trousers",
-    "price": 1050,
+    "price": 1040,
     "stock": 3,
     "description": "Men's formal trousers in a sand tone, everyday fit and finish.",
     "image": "images/trousers/sand-formal-trousers-3-zoom-u.jpg",
@@ -1272,7 +1272,7 @@
   {
     "name": "Tan Corduroy Trousers 3",
     "category": "Trousers",
-    "price": 2000,
+    "price": 2040,
     "stock": 12,
     "description": "Men's corduroy trousers in a tan tone, everyday fit and finish.",
     "image": "images/trousers/tan-corduroy-trousers-3-zoom-u.jpg",
@@ -1282,7 +1282,7 @@
   {
     "name": "Black Blue Jeans 4",
     "category": "Trousers",
-    "price": 2000,
+    "price": 2040,
     "stock": 8,
     "description": "Men's blue jeans in a black tone, everyday fit and finish.",
     "image": "images/trousers/black-blue-jeans-4-zoom-u.jpg",
@@ -1292,7 +1292,7 @@
   {
     "name": "Olive Black Jeans 4",
     "category": "Trousers",
-    "price": 1600,
+    "price": 1640,
     "stock": 55,
     "description": "Men's black jeans in a olive tone, everyday fit and finish.",
     "image": "images/trousers/olive-black-jeans-4-zoom-u.jpg",
@@ -1302,7 +1302,7 @@
   {
     "name": "Grey White Sneakers",
     "category": "Shoes",
-    "price": 2600,
+    "price": 2290,
     "stock": 22,
     "description": "Men's white sneakers in a grey tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-1-u.jpg",
@@ -1312,7 +1312,7 @@
   {
     "name": "Blue Running Shoes",
     "category": "Shoes",
-    "price": 1700,
+    "price": 1840,
     "stock": 5,
     "description": "Men's running shoes in a blue tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-2-u.jpg",
@@ -1322,7 +1322,7 @@
   {
     "name": "Charcoal Boots",
     "category": "Shoes",
-    "price": 4950,
+    "price": 4340,
     "stock": 12,
     "description": "Men's boots in a charcoal tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-3-u.jpg",
@@ -1332,7 +1332,7 @@
   {
     "name": "Black Oxford Shoes",
     "category": "Shoes",
-    "price": 2500,
+    "price": 2190,
     "stock": 40,
     "description": "Classic formal leather shoes to wear with a suit, polished finish.",
     "image": "images/shoes/classic-shoe-1-u.jpg",
@@ -1342,7 +1342,7 @@
   {
     "name": "Black Casual Sneakers",
     "category": "Shoes",
-    "price": 5050,
+    "price": 4440,
     "stock": 2,
     "description": "Men's casual sneakers in black with a white sole, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-5-u.jpg",
@@ -1352,7 +1352,7 @@
   {
     "name": "Beige High-Top Sneakers",
     "category": "Shoes",
-    "price": 4950,
+    "price": 4340,
     "stock": 8,
     "description": "Men's high-top sneakers in a beige tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-6-u.jpg",
@@ -1362,7 +1362,7 @@
   {
     "name": "Burgundy Sandals",
     "category": "Shoes",
-    "price": 2150,
+    "price": 1890,
     "stock": 40,
     "description": "Men's sandals in a burgundy tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-7-u.jpg",
@@ -1372,7 +1372,7 @@
   {
     "name": "Sand Canvas Shoes",
     "category": "Shoes",
-    "price": 3250,
+    "price": 2840,
     "stock": 22,
     "description": "Men's canvas shoes in a sand tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-8-u.jpg",
@@ -1382,7 +1382,7 @@
   {
     "name": "Tan White Sneakers",
     "category": "Shoes",
-    "price": 3900,
+    "price": 3440,
     "stock": 4,
     "description": "Men's white sneakers in a tan tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-9-u.jpg",
@@ -1392,7 +1392,7 @@
   {
     "name": "Black Running Shoes",
     "category": "Shoes",
-    "price": 3850,
+    "price": 3840,
     "stock": 48,
     "description": "Men's running shoes in a black tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-10-u.jpg",
@@ -1402,7 +1402,7 @@
   {
     "name": "Olive Boots",
     "category": "Shoes",
-    "price": 3000,
+    "price": 2640,
     "stock": 22,
     "description": "Men's boots in a olive tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-11-u.jpg",
@@ -1412,7 +1412,7 @@
   {
     "name": "Brown Oxford Shoes",
     "category": "Shoes",
-    "price": 5050,
+    "price": 4440,
     "stock": 48,
     "description": "Classic formal leather shoes to wear with a suit, polished finish.",
     "image": "images/shoes/classic-shoe-2-u.jpg",
@@ -1422,7 +1422,7 @@
   {
     "name": "Black Derby Shoes",
     "category": "Shoes",
-    "price": 4800,
+    "price": 4340,
     "stock": 12,
     "description": "Classic formal leather shoes to wear with a suit, polished finish.",
     "image": "images/shoes/classic-shoe-3-u.jpg",
@@ -1432,7 +1432,7 @@
   {
     "name": "Cream High-Top Sneakers",
     "category": "Shoes",
-    "price": 3000,
+    "price": 2690,
     "stock": 27,
     "description": "Men's high-top sneakers in a cream tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-14-u.jpg",
@@ -1442,7 +1442,7 @@
   {
     "name": "Mustard Sandals",
     "category": "Shoes",
-    "price": 2800,
+    "price": 2490,
     "stock": 48,
     "description": "Men's sandals in a mustard tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-15-u.jpg",
@@ -1452,7 +1452,7 @@
   {
     "name": "Navy Canvas Shoes",
     "category": "Shoes",
-    "price": 3100,
+    "price": 2790,
     "stock": 55,
     "description": "Men's canvas shoes in a navy tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-16-u.jpg",
@@ -1462,7 +1462,7 @@
   {
     "name": "Grey White Sneakers 3",
     "category": "Shoes",
-    "price": 4150,
+    "price": 3740,
     "stock": 40,
     "description": "Men's white sneakers in a grey tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-17-u.jpg",
@@ -1472,7 +1472,7 @@
   {
     "name": "Blue Running Shoes 3",
     "category": "Shoes",
-    "price": 3050,
+    "price": 3040,
     "stock": 5,
     "description": "Men's running shoes in a blue tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-18-u.jpg",
@@ -1482,7 +1482,7 @@
   {
     "name": "Charcoal Boots 3",
     "category": "Shoes",
-    "price": 4900,
+    "price": 4440,
     "stock": 18,
     "description": "Men's boots in a charcoal tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-19-u.jpg",
@@ -1492,7 +1492,7 @@
   {
     "name": "Brown Loafers Classic",
     "category": "Shoes",
-    "price": 3850,
+    "price": 3690,
     "stock": 40,
     "description": "Classic formal leather shoes to wear with a suit, polished finish.",
     "image": "images/shoes/classic-shoe-4-u.jpg",
@@ -1502,7 +1502,7 @@
   {
     "name": "Black Loafers Classic",
     "category": "Shoes",
-    "price": 1750,
+    "price": 1540,
     "stock": 2,
     "description": "Classic formal leather shoes to wear with a suit, polished finish.",
     "image": "images/shoes/classic-shoe-5-u.jpg",
@@ -1512,7 +1512,7 @@
   {
     "name": "Beige High-Top Sneakers 3",
     "category": "Shoes",
-    "price": 3350,
+    "price": 3240,
     "stock": 18,
     "description": "Men's high-top sneakers in a beige tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-22-u.jpg",
@@ -1522,7 +1522,7 @@
   {
     "name": "Burgundy Sandals 3",
     "category": "Shoes",
-    "price": 3250,
+    "price": 3140,
     "stock": 5,
     "description": "Men's sandals in a burgundy tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-23-u.jpg",
@@ -1532,7 +1532,7 @@
   {
     "name": "Sand Canvas Shoes 3",
     "category": "Shoes",
-    "price": 3800,
+    "price": 3690,
     "stock": 18,
     "description": "Men's canvas shoes in a sand tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-24-u.jpg",
@@ -1542,7 +1542,7 @@
   {
     "name": "Tan White Sneakers 4",
     "category": "Shoes",
-    "price": 3800,
+    "price": 3690,
     "stock": 12,
     "description": "Men's white sneakers in a tan tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-25-u.jpg",
@@ -1552,7 +1552,7 @@
   {
     "name": "Black Running Shoes 4",
     "category": "Shoes",
-    "price": 2100,
+    "price": 2090,
     "stock": 5,
     "description": "Men's running shoes in a black tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-26-u.jpg",
@@ -1562,7 +1562,7 @@
   {
     "name": "Olive Boots 4",
     "category": "Shoes",
-    "price": 2250,
+    "price": 2190,
     "stock": 5,
     "description": "Men's boots in a olive tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-27-u.jpg",
@@ -1572,7 +1572,7 @@
   {
     "name": "Burgundy Oxford Shoes",
     "category": "Shoes",
-    "price": 4600,
+    "price": 4440,
     "stock": 5,
     "description": "Classic formal leather shoes to wear with a suit, polished finish.",
     "image": "images/shoes/classic-shoe-6-u.jpg",
@@ -1582,7 +1582,7 @@
   {
     "name": "Black Oxford Shoes 2",
     "category": "Shoes",
-    "price": 3750,
+    "price": 3740,
     "stock": 5,
     "description": "Classic formal leather shoes to wear with a suit, polished finish.",
     "image": "images/shoes/classic-shoe-7-u.jpg",
@@ -1592,7 +1592,7 @@
   {
     "name": "Beige Backpack",
     "category": "Bags",
-    "price": 4150,
+    "price": 3290,
     "stock": 27,
     "description": "Men's backpack in a beige tone, everyday fit and finish.",
     "image": "images/bags/beige-backpack-u.jpg",
@@ -1602,7 +1602,7 @@
   {
     "name": "Burgundy Duffel Bag",
     "category": "Bags",
-    "price": 1100,
+    "price": 940,
     "stock": 18,
     "description": "Men's duffel bag in a burgundy tone, everyday fit and finish.",
     "image": "images/bags/burgundy-duffel-bag-u.jpg",
@@ -1612,7 +1612,7 @@
   {
     "name": "Sand Messenger Bag",
     "category": "Bags",
-    "price": 3300,
+    "price": 2690,
     "stock": 48,
     "description": "Men's messenger bag in a sand tone, everyday fit and finish.",
     "image": "images/bags/sand-messenger-bag-u.jpg",
@@ -1622,7 +1622,7 @@
   {
     "name": "Tan Crossbody Bag",
     "category": "Bags",
-    "price": 1600,
+    "price": 1440,
     "stock": 55,
     "description": "Men's crossbody bag in a tan tone, everyday fit and finish.",
     "image": "images/bags/tan-crossbody-bag-u.jpg",
@@ -1632,7 +1632,7 @@
   {
     "name": "Black Laptop Bag",
     "category": "Bags",
-    "price": 1850,
+    "price": 1590,
     "stock": 15,
     "description": "Men's laptop bag in a black tone, everyday fit and finish.",
     "image": "images/bags/black-laptop-bag-u.jpg",
@@ -1642,7 +1642,7 @@
   {
     "name": "Olive Tote Bag",
     "category": "Bags",
-    "price": 2350,
+    "price": 1990,
     "stock": 18,
     "description": "Men's tote bag in a olive tone, everyday fit and finish.",
     "image": "images/bags/olive-tote-bag-u.jpg",
@@ -1652,7 +1652,7 @@
   {
     "name": "Brown Waist Bag",
     "category": "Bags",
-    "price": 2200,
+    "price": 1890,
     "stock": 15,
     "description": "Men's waist bag in a brown tone, everyday fit and finish.",
     "image": "images/bags/brown-waist-bag-u.jpg",
@@ -1662,7 +1662,7 @@
   {
     "name": "Green Travel Bag",
     "category": "Bags",
-    "price": 3200,
+    "price": 2590,
     "stock": 3,
     "description": "Men's travel bag in a green tone, everyday fit and finish.",
     "image": "images/bags/green-travel-bag-u.jpg",
@@ -1672,7 +1672,7 @@
   {
     "name": "Cream Backpack",
     "category": "Bags",
-    "price": 3600,
+    "price": 2890,
     "stock": 18,
     "description": "Men's backpack in a cream tone, everyday fit and finish.",
     "image": "images/bags/cream-backpack-u.jpg",
@@ -1682,7 +1682,7 @@
   {
     "name": "Mustard Duffel Bag",
     "category": "Bags",
-    "price": 3650,
+    "price": 2940,
     "stock": 40,
     "description": "Men's duffel bag in a mustard tone, everyday fit and finish.",
     "image": "images/bags/mustard-duffel-bag-u.jpg",
@@ -1692,7 +1692,7 @@
   {
     "name": "Navy Messenger Bag",
     "category": "Bags",
-    "price": 1600,
+    "price": 1440,
     "stock": 40,
     "description": "Men's messenger bag in a navy tone, everyday fit and finish.",
     "image": "images/bags/navy-messenger-bag-u.jpg",
@@ -1702,7 +1702,7 @@
   {
     "name": "Grey Crossbody Bag",
     "category": "Bags",
-    "price": 2100,
+    "price": 1790,
     "stock": 4,
     "description": "Men's crossbody bag in a grey tone, everyday fit and finish.",
     "image": "images/bags/grey-crossbody-bag-u.jpg",
@@ -1712,7 +1712,7 @@
   {
     "name": "Blue Laptop Bag",
     "category": "Bags",
-    "price": 1900,
+    "price": 1640,
     "stock": 2,
     "description": "Men's laptop bag in a blue tone, everyday fit and finish.",
     "image": "images/bags/blue-laptop-bag-u.jpg",
@@ -1722,7 +1722,7 @@
   {
     "name": "Charcoal Tote Bag",
     "category": "Bags",
-    "price": 2050,
+    "price": 1740,
     "stock": 27,
     "description": "Men's tote bag in a charcoal tone, everyday fit and finish.",
     "image": "images/bags/charcoal-tote-bag-u.jpg",
@@ -1732,7 +1732,7 @@
   {
     "name": "Red Waist Bag",
     "category": "Bags",
-    "price": 4050,
+    "price": 3240,
     "stock": 48,
     "description": "Men's waist bag in a red tone, everyday fit and finish.",
     "image": "images/bags/red-waist-bag-u.jpg",
@@ -1742,7 +1742,7 @@
   {
     "name": "White Travel Bag",
     "category": "Bags",
-    "price": 2000,
+    "price": 1740,
     "stock": 27,
     "description": "Men's travel bag in a white tone, everyday fit and finish.",
     "image": "images/bags/white-travel-bag-u.jpg",
@@ -1752,7 +1752,7 @@
   {
     "name": "Beige Backpack 3",
     "category": "Bags",
-    "price": 4100,
+    "price": 3290,
     "stock": 33,
     "description": "Men's backpack in a beige tone, everyday fit and finish.",
     "image": "images/bags/beige-backpack-3-u.jpg",
@@ -1762,7 +1762,7 @@
   {
     "name": "Burgundy Duffel Bag 3",
     "category": "Bags",
-    "price": 3300,
+    "price": 2690,
     "stock": 4,
     "description": "Men's duffel bag in a burgundy tone, everyday fit and finish.",
     "image": "images/bags/burgundy-duffel-bag-3-u.jpg",
@@ -1772,7 +1772,7 @@
   {
     "name": "Sand Messenger Bag 3",
     "category": "Bags",
-    "price": 4600,
+    "price": 3640,
     "stock": 22,
     "description": "Men's messenger bag in a sand tone, everyday fit and finish.",
     "image": "images/bags/sand-messenger-bag-3-u.jpg",
@@ -1782,7 +1782,7 @@
   {
     "name": "Tan Crossbody Bag 3",
     "category": "Bags",
-    "price": 1900,
+    "price": 1890,
     "stock": 2,
     "description": "Men's crossbody bag in a tan tone, everyday fit and finish.",
     "image": "images/bags/tan-crossbody-bag-3-u.jpg",
@@ -1792,7 +1792,7 @@
   {
     "name": "Black Laptop Bag 3",
     "category": "Bags",
-    "price": 1150,
+    "price": 1140,
     "stock": 48,
     "description": "Men's laptop bag in a black tone, everyday fit and finish.",
     "image": "images/bags/black-laptop-bag-3-u.jpg",
@@ -1802,7 +1802,7 @@
   {
     "name": "Burgundy Steel Watch",
     "category": "Watches",
-    "price": 3100,
+    "price": 2390,
     "stock": 22,
     "description": "Men's steel watch in a burgundy tone, everyday fit and finish.",
     "image": "images/watches/burgundy-steel-watch-u.jpg",
@@ -1812,7 +1812,7 @@
   {
     "name": "Sand Leather Strap Watch",
     "category": "Watches",
-    "price": 3550,
+    "price": 2640,
     "stock": 15,
     "description": "Men's leather strap watch in a sand tone, everyday fit and finish.",
     "image": "images/watches/sand-leather-strap-watch-u.jpg",
@@ -1822,7 +1822,7 @@
   {
     "name": "Tan Sport Watch",
     "category": "Watches",
-    "price": 4250,
+    "price": 1990,
     "stock": 55,
     "description": "Men's sport watch in a tan tone, everyday fit and finish.",
     "image": "images/watches/tan-sport-watch-u.jpg",
@@ -1832,7 +1832,7 @@
   {
     "name": "Black Chronograph Watch",
     "category": "Watches",
-    "price": 4500,
+    "price": 3240,
     "stock": 2,
     "description": "Men's chronograph watch in a black tone, everyday fit and finish.",
     "image": "images/watches/black-chronograph-watch-u.jpg",
@@ -1842,7 +1842,7 @@
   {
     "name": "Olive Gold Watch",
     "category": "Watches",
-    "price": 5000,
+    "price": 3540,
     "stock": 5,
     "description": "Men's gold watch in a olive tone, everyday fit and finish.",
     "image": "images/watches/olive-gold-watch-u.jpg",
@@ -1852,7 +1852,7 @@
   {
     "name": "Brown Black Watch",
     "category": "Watches",
-    "price": 5500,
+    "price": 3840,
     "stock": 22,
     "description": "Men's black watch in a brown tone, everyday fit and finish.",
     "image": "images/watches/brown-black-watch-u.jpg",
@@ -1862,7 +1862,7 @@
   {
     "name": "Green Minimalist Watch",
     "category": "Watches",
-    "price": 4850,
+    "price": 3440,
     "stock": 48,
     "description": "Men's minimalist watch in a green tone, everyday fit and finish.",
     "image": "images/watches/green-minimalist-watch-u.jpg",
@@ -1872,7 +1872,7 @@
   {
     "name": "Cream Smartwatch",
     "category": "Watches",
-    "price": 9300,
+    "price": 6790,
     "stock": 12,
     "description": "Men's smartwatch in a cream tone, everyday fit and finish.",
     "image": "images/watches/cream-smartwatch-u.jpg",
@@ -1882,7 +1882,7 @@
   {
     "name": "Mustard Steel Watch",
     "category": "Watches",
-    "price": 5100,
+    "price": 3590,
     "stock": 22,
     "description": "Men's steel watch in a mustard tone, everyday fit and finish.",
     "image": "images/watches/mustard-steel-watch-u.jpg",
@@ -1892,7 +1892,7 @@
   {
     "name": "Navy Leather Strap Watch",
     "category": "Watches",
-    "price": 7150,
+    "price": 4890,
     "stock": 55,
     "description": "Men's leather strap watch in a navy tone, everyday fit and finish.",
     "image": "images/watches/navy-leather-strap-watch-u.jpg",
@@ -1902,7 +1902,7 @@
   {
     "name": "Grey Sport Watch",
     "category": "Watches",
-    "price": 3450,
+    "price": 2140,
     "stock": 2,
     "description": "Men's sport watch in a grey tone, everyday fit and finish.",
     "image": "images/watches/grey-sport-watch-u.jpg",
@@ -1912,7 +1912,7 @@
   {
     "name": "Blue Chronograph Watch",
     "category": "Watches",
-    "price": 6300,
+    "price": 4340,
     "stock": 18,
     "description": "Men's chronograph watch in a blue tone, everyday fit and finish.",
     "image": "images/watches/blue-chronograph-watch-u.jpg",
@@ -1922,7 +1922,7 @@
   {
     "name": "Charcoal Gold Watch",
     "category": "Watches",
-    "price": 9250,
+    "price": 6190,
     "stock": 55,
     "description": "Men's gold watch in a charcoal tone, everyday fit and finish.",
     "image": "images/watches/charcoal-gold-watch-u.jpg",
@@ -1932,7 +1932,7 @@
   {
     "name": "Red Black Watch",
     "category": "Watches",
-    "price": 8400,
+    "price": 6140,
     "stock": 15,
     "description": "Men's black watch in a red tone, everyday fit and finish.",
     "image": "images/watches/red-black-watch-u.jpg",
@@ -1942,7 +1942,7 @@
   {
     "name": "White Minimalist Watch",
     "category": "Watches",
-    "price": 8200,
+    "price": 5990,
     "stock": 4,
     "description": "Men's minimalist watch in a white tone, everyday fit and finish.",
     "image": "images/watches/white-minimalist-watch-u.jpg",
@@ -1952,7 +1952,7 @@
   {
     "name": "Beige Smartwatch",
     "category": "Watches",
-    "price": 8600,
+    "price": 6790,
     "stock": 4,
     "description": "Men's smartwatch in a beige tone, everyday fit and finish.",
     "image": "images/watches/beige-smartwatch-u.jpg",
@@ -1962,7 +1962,7 @@
   {
     "name": "Burgundy Steel Watch 3",
     "category": "Watches",
-    "price": 8500,
+    "price": 6190,
     "stock": 22,
     "description": "Men's steel watch in a burgundy tone, everyday fit and finish.",
     "image": "images/watches/burgundy-steel-watch-3-u.jpg",
@@ -1972,7 +1972,7 @@
   {
     "name": "Sand Leather Strap Watch 3",
     "category": "Watches",
-    "price": 2000,
+    "price": 1740,
     "stock": 55,
     "description": "Men's leather strap watch in a sand tone, everyday fit and finish.",
     "image": "images/watches/sand-leather-strap-watch-3-u.jpg",
@@ -1982,7 +1982,7 @@
   {
     "name": "Tan Sport Watch 3",
     "category": "Watches",
-    "price": 7400,
+    "price": 3590,
     "stock": 48,
     "description": "Men's sport watch in a tan tone, everyday fit and finish.",
     "image": "images/watches/tan-sport-watch-3-u.jpg",
@@ -1992,7 +1992,7 @@
   {
     "name": "Black Chronograph Watch 3",
     "category": "Watches",
-    "price": 4100,
+    "price": 4040,
     "stock": 27,
     "description": "Men's chronograph watch in a black tone, everyday fit and finish.",
     "image": "images/watches/black-chronograph-watch-3-u.jpg",
@@ -2002,7 +2002,7 @@
   {
     "name": "Olive Gold Watch 3",
     "category": "Watches",
-    "price": 1850,
+    "price": 1690,
     "stock": 48,
     "description": "Men's gold watch in a olive tone, everyday fit and finish.",
     "image": "images/watches/olive-gold-watch-3-u.jpg",
@@ -2012,7 +2012,7 @@
   {
     "name": "Brown Black Watch 3",
     "category": "Watches",
-    "price": 3700,
+    "price": 3640,
     "stock": 4,
     "description": "Men's black watch in a brown tone, everyday fit and finish.",
     "image": "images/watches/brown-black-watch-3-u.jpg",
@@ -2022,7 +2022,7 @@
   {
     "name": "Green Minimalist Watch 3",
     "category": "Watches",
-    "price": 3600,
+    "price": 3540,
     "stock": 18,
     "description": "Men's minimalist watch in a green tone, everyday fit and finish.",
     "image": "images/watches/green-minimalist-watch-3-u.jpg",
@@ -2032,7 +2032,7 @@
   {
     "name": "Cream Smartwatch 3",
     "category": "Watches",
-    "price": 3300,
+    "price": 2790,
     "stock": 22,
     "description": "Men's smartwatch in a cream tone, everyday fit and finish.",
     "image": "images/watches/cream-smartwatch-3-u.jpg",
@@ -2042,7 +2042,7 @@
   {
     "name": "Mustard Steel Watch 4",
     "category": "Watches",
-    "price": 2550,
+    "price": 2490,
     "stock": 12,
     "description": "Men's steel watch in a mustard tone, everyday fit and finish.",
     "image": "images/watches/mustard-steel-watch-4-u.jpg",
@@ -2052,7 +2052,7 @@
   {
     "name": "Black Suit",
     "category": "Suits",
-    "price": 6950,
+    "price": 6590,
     "stock": 38,
     "description": "Men's suit in a black tone, everyday fit and finish.",
     "image": "images/suits/black-suit-u.jpg",
@@ -2062,7 +2062,7 @@
   {
     "name": "Charcoal Suit",
     "category": "Suits",
-    "price": 6950,
+    "price": 6590,
     "stock": 35,
     "description": "Men's suit in a charcoal tone, everyday fit and finish.",
     "image": "images/suits/charcoal-suit-u.jpg",
@@ -2072,7 +2072,7 @@
   {
     "name": "Brown Suit",
     "category": "Suits",
-    "price": 6500,
+    "price": 6040,
     "stock": 35,
     "description": "Men's suit in a brown tone, everyday fit and finish.",
     "image": "images/suits/brown-suit-u.jpg",
@@ -2082,7 +2082,7 @@
   {
     "name": "Olive Suit",
     "category": "Suits",
-    "price": 6500,
+    "price": 6040,
     "stock": 9,
     "description": "Men's suit in a olive tone, everyday fit and finish.",
     "image": "images/suits/olive-suit-u.jpg",
@@ -2092,7 +2092,7 @@
   {
     "name": "Blue Suit",
     "category": "Suits",
-    "price": 6350,
+    "price": 5840,
     "stock": 37,
     "description": "Men's suit in a blue tone, everyday fit and finish.",
     "image": "images/suits/blue-suit-u.jpg",
@@ -2102,7 +2102,7 @@
   {
     "name": "Tan Suit",
     "category": "Suits",
-    "price": 6300,
+    "price": 5790,
     "stock": 28,
     "description": "Men's suit in a tan tone, everyday fit and finish.",
     "image": "images/suits/tan-suit-u.jpg",
@@ -2112,7 +2112,7 @@
   {
     "name": "Black Suit",
     "category": "Suits",
-    "price": 7200,
+    "price": 6890,
     "stock": 13,
     "description": "Men's suit in a black tone, everyday fit and finish.",
     "image": "images/suits/black-suit-7-u.jpg",
@@ -2122,7 +2122,7 @@
   {
     "name": "Charcoal Suit",
     "category": "Suits",
-    "price": 6350,
+    "price": 5840,
     "stock": 6,
     "description": "Men's suit in a charcoal tone, everyday fit and finish.",
     "image": "images/suits/charcoal-suit-8-u.jpg",
@@ -2132,7 +2132,7 @@
   {
     "name": "Brown Suit",
     "category": "Suits",
-    "price": 7200,
+    "price": 6890,
     "stock": 4,
     "description": "Men's suit in a brown tone, everyday fit and finish.",
     "image": "images/suits/brown-suit-9-u.jpg",
@@ -2142,7 +2142,7 @@
   {
     "name": "Olive Suit",
     "category": "Suits",
-    "price": 6950,
+    "price": 6590,
     "stock": 40,
     "description": "Men's suit in a olive tone, everyday fit and finish.",
     "image": "images/suits/olive-suit-10-u.jpg",
@@ -2152,7 +2152,7 @@
   {
     "name": "Blue Suit",
     "category": "Suits",
-    "price": 6600,
+    "price": 6140,
     "stock": 21,
     "description": "Men's suit in a blue tone, everyday fit and finish.",
     "image": "images/suits/blue-suit-11-u.jpg",
@@ -2162,7 +2162,7 @@
   {
     "name": "Tan Suit",
     "category": "Suits",
-    "price": 6350,
+    "price": 5840,
     "stock": 32,
     "description": "Men's suit in a tan tone, everyday fit and finish.",
     "image": "images/suits/tan-suit-12-u.jpg",
@@ -2172,7 +2172,7 @@
   {
     "name": "Navy Tie",
     "category": "Ties",
-    "price": 1050,
+    "price": 790,
     "stock": 8,
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-1-u.jpg",
@@ -2182,7 +2182,7 @@
   {
     "name": "Burgundy Tie",
     "category": "Ties",
-    "price": 550,
+    "price": 480,
     "stock": 35,
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-2-u.jpg",
@@ -2192,7 +2192,7 @@
   {
     "name": "Black Tie",
     "category": "Ties",
-    "price": 1100,
+    "price": 840,
     "stock": 9,
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-3-u.jpg",
@@ -2202,7 +2202,7 @@
   {
     "name": "Grey Tie",
     "category": "Ties",
-    "price": 800,
+    "price": 740,
     "stock": 7,
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-4-u.jpg",
@@ -2212,7 +2212,7 @@
   {
     "name": "Blue Tie",
     "category": "Ties",
-    "price": 200,
+    "price": 250,
     "stock": 16,
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-5-u.jpg",
@@ -2222,7 +2222,7 @@
   {
     "name": "Brown Tie",
     "category": "Ties",
-    "price": 950,
+    "price": 840,
     "stock": 27,
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-6-u.jpg",
@@ -2232,7 +2232,7 @@
   {
     "name": "Olive Tie",
     "category": "Ties",
-    "price": 850,
+    "price": 840,
     "stock": 7,
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-7-u.jpg",
@@ -2242,7 +2242,7 @@
   {
     "name": "Red Tie",
     "category": "Ties",
-    "price": 600,
+    "price": 590,
     "stock": 24,
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-8-u.jpg",
@@ -2252,7 +2252,7 @@
   {
     "name": "Blue Sunglasses",
     "category": "Accessories",
-    "price": 650,
+    "price": 540,
     "stock": 29,
     "description": "Men's sunglasses in a blue tone, everyday fit and finish.",
     "image": "images/accessories/blue-sunglasses-u.jpg",
@@ -2262,7 +2262,7 @@
   {
     "name": "Tan Sunglasses",
     "category": "Accessories",
-    "price": 850,
+    "price": 840,
     "stock": 18,
     "description": "Men's sunglasses in a tan tone, everyday fit and finish.",
     "image": "images/accessories/tan-sunglasses-u.jpg",
@@ -2272,7 +2272,7 @@
   {
     "name": "Black Sunglasses",
     "category": "Accessories",
-    "price": 700,
+    "price": 690,
     "stock": 32,
     "description": "Men's sunglasses in a black tone, everyday fit and finish.",
     "image": "images/accessories/black-sunglasses-u.jpg",
@@ -2282,7 +2282,7 @@
   {
     "name": "Charcoal Sunglasses",
     "category": "Accessories",
-    "price": 1500,
+    "price": 1440,
     "stock": 15,
     "description": "Men's sunglasses in a charcoal tone, everyday fit and finish.",
     "image": "images/accessories/charcoal-sunglasses-u.jpg",
@@ -2292,7 +2292,7 @@
   {
     "name": "Brown Sunglasses",
     "category": "Accessories",
-    "price": 850,
+    "price": 840,
     "stock": 29,
     "description": "Men's sunglasses in a brown tone, everyday fit and finish.",
     "image": "images/accessories/brown-sunglasses-u.jpg",
@@ -2302,7 +2302,7 @@
   {
     "name": "Olive Sunglasses",
     "category": "Accessories",
-    "price": 1250,
+    "price": 1240,
     "stock": 29,
     "description": "Men's sunglasses in a olive tone, everyday fit and finish.",
     "image": "images/accessories/olive-sunglasses-u.jpg",
@@ -2312,7 +2312,7 @@
   {
     "name": "Blue Sunglasses",
     "category": "Accessories",
-    "price": 1050,
+    "price": 1040,
     "stock": 40,
     "description": "Men's sunglasses in a blue tone, everyday fit and finish.",
     "image": "images/accessories/blue-sunglasses-7-u.jpg",
@@ -2322,7 +2322,7 @@
   {
     "name": "Tan Sunglasses",
     "category": "Accessories",
-    "price": 950,
+    "price": 940,
     "stock": 14,
     "description": "Men's sunglasses in a tan tone, everyday fit and finish.",
     "image": "images/accessories/tan-sunglasses-8-u.jpg",
@@ -2332,7 +2332,7 @@
   {
     "name": "Brown Belt",
     "category": "Accessories",
-    "price": 1200,
+    "price": 940,
     "stock": 9,
     "description": "Men's belt in a brown tone, everyday fit and finish.",
     "image": "images/accessories/brown-belt-u.jpg",
@@ -2342,7 +2342,7 @@
   {
     "name": "Olive Belt",
     "category": "Accessories",
-    "price": 600,
+    "price": 640,
     "stock": 31,
     "description": "Men's belt in a olive tone, everyday fit and finish.",
     "image": "images/accessories/olive-belt-u.jpg",
@@ -2352,7 +2352,7 @@
   {
     "name": "Blue Belt",
     "category": "Accessories",
-    "price": 800,
+    "price": 790,
     "stock": 21,
     "description": "Men's belt in a blue tone, everyday fit and finish.",
     "image": "images/accessories/blue-belt-u.jpg",
@@ -2362,7 +2362,7 @@
   {
     "name": "Tan Belt",
     "category": "Accessories",
-    "price": 400,
+    "price": 440,
     "stock": 16,
     "description": "Men's belt in a tan tone, everyday fit and finish.",
     "image": "images/accessories/tan-belt-u.jpg",
@@ -2372,7 +2372,7 @@
   {
     "name": "Black Belt",
     "category": "Accessories",
-    "price": 300,
+    "price": 350,
     "stock": 26,
     "description": "Men's belt in a black tone, everyday fit and finish.",
     "image": "images/accessories/black-belt-u.jpg",
@@ -2382,7 +2382,7 @@
   {
     "name": "Charcoal Belt",
     "category": "Accessories",
-    "price": 500,
+    "price": 490,
     "stock": 40,
     "description": "Men's belt in a charcoal tone, everyday fit and finish.",
     "image": "images/accessories/charcoal-belt-u.jpg",
@@ -2392,7 +2392,7 @@
   {
     "name": "Brown Belt",
     "category": "Accessories",
-    "price": 500,
+    "price": 490,
     "stock": 27,
     "description": "Men's belt in a brown tone, everyday fit and finish.",
     "image": "images/accessories/brown-belt-7-u.jpg",
@@ -2402,7 +2402,7 @@
   {
     "name": "Olive Belt",
     "category": "Accessories",
-    "price": 750,
+    "price": 740,
     "stock": 17,
     "description": "Men's belt in a olive tone, everyday fit and finish.",
     "image": "images/accessories/olive-belt-8-u.jpg",
@@ -2412,7 +2412,7 @@
   {
     "name": "Black Cap",
     "category": "Accessories",
-    "price": 450,
+    "price": 360,
     "stock": 13,
     "description": "Men's cap in a black tone, everyday fit and finish.",
     "image": "images/accessories/black-cap-u.jpg",
@@ -2422,7 +2422,7 @@
   {
     "name": "Charcoal Cap",
     "category": "Accessories",
-    "price": 450,
+    "price": 360,
     "stock": 27,
     "description": "Men's cap in a charcoal tone, everyday fit and finish.",
     "image": "images/accessories/charcoal-cap-u.jpg",
@@ -2432,7 +2432,7 @@
   {
     "name": "Brown Cap",
     "category": "Accessories",
-    "price": 250,
+    "price": 270,
     "stock": 29,
     "description": "Men's cap in a brown tone, everyday fit and finish.",
     "image": "images/accessories/brown-cap-u.jpg",
@@ -2442,7 +2442,7 @@
   {
     "name": "Olive Cap",
     "category": "Accessories",
-    "price": 200,
+    "price": 250,
     "stock": 35,
     "description": "Men's cap in a olive tone, everyday fit and finish.",
     "image": "images/accessories/olive-cap-u.jpg",
@@ -2452,7 +2452,7 @@
   {
     "name": "Blue Cap",
     "category": "Accessories",
-    "price": 750,
+    "price": 490,
     "stock": 19,
     "description": "Men's cap in a blue tone, everyday fit and finish.",
     "image": "images/accessories/blue-cap-u.jpg",
@@ -2462,7 +2462,7 @@
   {
     "name": "Tan Cap",
     "category": "Accessories",
-    "price": 900,
+    "price": 540,
     "stock": 21,
     "description": "Men's cap in a tan tone, everyday fit and finish.",
     "image": "images/accessories/tan-cap-u.jpg",
@@ -2472,7 +2472,7 @@
   {
     "name": "Black Cap",
     "category": "Accessories",
-    "price": 350,
+    "price": 300,
     "stock": 17,
     "description": "Men's cap in a black tone, everyday fit and finish.",
     "image": "images/accessories/black-cap-7-u.jpg",
@@ -2482,7 +2482,7 @@
   {
     "name": "Charcoal Cap",
     "category": "Accessories",
-    "price": 1100,
+    "price": 640,
     "stock": 7,
     "description": "Men's cap in a charcoal tone, everyday fit and finish.",
     "image": "images/accessories/charcoal-cap-8-u.jpg",
@@ -2492,7 +2492,7 @@
   {
     "name": "Black Track Jacket",
     "category": "Sports",
-    "price": 1600,
+    "price": 1240,
     "stock": 35,
     "description": "Men's track jacket for training and everyday sport.",
     "image": "images/sports/black-track-jacket-u.jpg",
@@ -2502,7 +2502,7 @@
   {
     "name": "Grey Track Jacket",
     "category": "Sports",
-    "price": 1800,
+    "price": 1790,
     "stock": 7,
     "description": "Men's track jacket for training and everyday sport.",
     "image": "images/sports/grey-track-jacket-u.jpg",
@@ -2512,7 +2512,7 @@
   {
     "name": "Red Track Jacket",
     "category": "Sports",
-    "price": 1950,
+    "price": 1940,
     "stock": 13,
     "description": "Men's track jacket for training and everyday sport.",
     "image": "images/sports/red-track-jacket-u.jpg",
@@ -2522,7 +2522,7 @@
   {
     "name": "Olive Track Jacket",
     "category": "Sports",
-    "price": 1650,
+    "price": 1640,
     "stock": 13,
     "description": "Men's track jacket for training and everyday sport.",
     "image": "images/sports/olive-track-jacket-u.jpg",
@@ -2532,7 +2532,7 @@
   {
     "name": "Black Track Jacket",
     "category": "Sports",
-    "price": 2250,
+    "price": 2240,
     "stock": 18,
     "description": "Men's track jacket for training and everyday sport.",
     "image": "images/sports/black-track-jacket-5-u.jpg",
@@ -2542,7 +2542,7 @@
   {
     "name": "Grey Track Jacket",
     "category": "Sports",
-    "price": 1750,
+    "price": 1740,
     "stock": 6,
     "description": "Men's track jacket for training and everyday sport.",
     "image": "images/sports/grey-track-jacket-6-u.jpg",
@@ -2552,7 +2552,7 @@
   {
     "name": "Olive Gym Tee",
     "category": "Sports",
-    "price": 1000,
+    "price": 890,
     "stock": 17,
     "description": "Men's gym tee for training and everyday sport.",
     "image": "images/sports/olive-gym-tee-u.jpg",
@@ -2562,7 +2562,7 @@
   {
     "name": "Black Gym Tee",
     "category": "Sports",
-    "price": 1050,
+    "price": 940,
     "stock": 43,
     "description": "Men's gym tee for training and everyday sport.",
     "image": "images/sports/black-gym-tee-u.jpg",
@@ -2572,7 +2572,7 @@
   {
     "name": "Grey Gym Tee",
     "category": "Sports",
-    "price": 800,
+    "price": 790,
     "stock": 31,
     "description": "Men's gym tee for training and everyday sport.",
     "image": "images/sports/grey-gym-tee-u.jpg",
@@ -2582,7 +2582,7 @@
   {
     "name": "Red Gym Tee",
     "category": "Sports",
-    "price": 550,
+    "price": 490,
     "stock": 8,
     "description": "Men's gym tee for training and everyday sport.",
     "image": "images/sports/red-gym-tee-u.jpg",
@@ -2592,7 +2592,7 @@
   {
     "name": "Olive Gym Tee",
     "category": "Sports",
-    "price": 700,
+    "price": 690,
     "stock": 18,
     "description": "Men's gym tee for training and everyday sport.",
     "image": "images/sports/olive-gym-tee-5-u.jpg",
@@ -2602,7 +2602,7 @@
   {
     "name": "Black Gym Tee",
     "category": "Sports",
-    "price": 500,
+    "price": 460,
     "stock": 10,
     "description": "Men's gym tee for training and everyday sport.",
     "image": "images/sports/black-gym-tee-6-u.jpg",
@@ -2612,7 +2612,7 @@
   {
     "name": "Red Training Shorts",
     "category": "Sports",
-    "price": 750,
+    "price": 690,
     "stock": 18,
     "description": "Men's training shorts for training and everyday sport.",
     "image": "images/sports/red-training-shorts-u.jpg",
@@ -2622,7 +2622,7 @@
   {
     "name": "Olive Training Shorts",
     "category": "Sports",
-    "price": 750,
+    "price": 940,
     "stock": 26,
     "description": "Men's training shorts for training and everyday sport.",
     "image": "images/sports/olive-training-shorts-u.jpg",
@@ -2632,7 +2632,7 @@
   {
     "name": "Olive Running Shoes",
     "category": "Sports",
-    "price": 2950,
+    "price": 2940,
     "stock": 7,
     "description": "Men's running shoes for training and everyday sport.",
     "image": "images/sports/olive-running-shoes-u.jpg",
@@ -2642,7 +2642,7 @@
   {
     "name": "Black Running Shoes",
     "category": "Sports",
-    "price": 2700,
+    "price": 2690,
     "stock": 41,
     "description": "Men's running shoes for training and everyday sport.",
     "image": "images/sports/black-running-shoes-2-u.jpg",
@@ -2652,7 +2652,7 @@
   {
     "name": "Grey Running Shoes",
     "category": "Sports",
-    "price": 2700,
+    "price": 2690,
     "stock": 18,
     "description": "Men's running shoes for training and everyday sport.",
     "image": "images/sports/grey-running-shoes-u.jpg",
@@ -2662,7 +2662,7 @@
   {
     "name": "Black Formal Belt",
     "category": "Accessories",
-    "price": 800,
+    "price": 790,
     "stock": 26,
     "description": "Men's formal belt, everyday fit and finish.",
     "image": "images/accessories/black-formal-belt-u.jpg",
@@ -2672,7 +2672,7 @@
   {
     "name": "Navy Formal Belt",
     "category": "Accessories",
-    "price": 800,
+    "price": 790,
     "stock": 41,
     "description": "Men's formal belt, everyday fit and finish.",
     "image": "images/accessories/navy-formal-belt-u.jpg",
@@ -2682,7 +2682,7 @@
   {
     "name": "Tan Formal Belt",
     "category": "Accessories",
-    "price": 900,
+    "price": 890,
     "stock": 22,
     "description": "Men's formal belt, everyday fit and finish.",
     "image": "images/accessories/tan-formal-belt-u.jpg",
@@ -2692,7 +2692,7 @@
   {
     "name": "Black Formal Belt",
     "category": "Accessories",
-    "price": 500,
+    "price": 490,
     "stock": 20,
     "description": "Men's formal belt, everyday fit and finish.",
     "image": "images/accessories/black-formal-belt-4-u.jpg",
@@ -2702,7 +2702,7 @@
   {
     "name": "Navy Formal Belt",
     "category": "Accessories",
-    "price": 850,
+    "price": 840,
     "stock": 14,
     "description": "Men's formal belt, everyday fit and finish.",
     "image": "images/accessories/navy-formal-belt-5-u.jpg",
@@ -2712,7 +2712,7 @@
   {
     "name": "Tan Formal Belt",
     "category": "Accessories",
-    "price": 600,
+    "price": 590,
     "stock": 21,
     "description": "Men's formal belt, everyday fit and finish.",
     "image": "images/accessories/tan-formal-belt-6-u.jpg",
@@ -2722,7 +2722,7 @@
   {
     "name": "Black Gym Bag",
     "category": "Sports",
-    "price": 1700,
+    "price": 1640,
     "stock": 8,
     "description": "Men's gym bag, everyday fit and finish.",
     "image": "images/sports/black-gym-bag-u.jpg",
@@ -2732,7 +2732,7 @@
   {
     "name": "Navy Gym Bag",
     "category": "Sports",
-    "price": 1250,
+    "price": 840,
     "stock": 32,
     "description": "Men's gym bag, everyday fit and finish.",
     "image": "images/sports/navy-gym-bag-u.jpg",
@@ -2742,7 +2742,7 @@
   {
     "name": "Tan Gym Bag",
     "category": "Sports",
-    "price": 1300,
+    "price": 1340,
     "stock": 28,
     "description": "Men's gym bag, everyday fit and finish.",
     "image": "images/sports/tan-gym-bag-u.jpg",
@@ -2752,7 +2752,7 @@
   {
     "name": "Black Gym Bag",
     "category": "Sports",
-    "price": 1650,
+    "price": 1690,
     "stock": 6,
     "description": "Men's gym bag, everyday fit and finish.",
     "image": "images/sports/black-gym-bag-4-u.jpg",
@@ -2762,7 +2762,7 @@
   {
     "name": "Navy Gym Bag",
     "category": "Sports",
-    "price": 1800,
+    "price": 1840,
     "stock": 16,
     "description": "Men's gym bag, everyday fit and finish.",
     "image": "images/sports/navy-gym-bag-5-u.jpg",
@@ -2772,7 +2772,7 @@
   {
     "name": "Tan Gym Bag",
     "category": "Sports",
-    "price": 1400,
+    "price": 1390,
     "stock": 44,
     "description": "Men's gym bag, everyday fit and finish.",
     "image": "images/sports/tan-gym-bag-6-u.jpg",
@@ -2782,7 +2782,7 @@
   {
     "name": "Black Shaker",
     "category": "Sports",
-    "price": 300,
+    "price": 240,
     "stock": 32,
     "description": "Men's shaker, everyday fit and finish.",
     "image": "images/sports/black-shaker-u.jpg",
@@ -2792,7 +2792,7 @@
   {
     "name": "Navy Shaker",
     "category": "Sports",
-    "price": 400,
+    "price": 330,
     "stock": 30,
     "description": "Men's shaker, everyday fit and finish.",
     "image": "images/sports/navy-shaker-u.jpg",
@@ -2802,7 +2802,7 @@
   {
     "name": "Tan Shaker",
     "category": "Sports",
-    "price": 250,
+    "price": 210,
     "stock": 31,
     "description": "Men's shaker, everyday fit and finish.",
     "image": "images/sports/tan-shaker-u.jpg",
@@ -2812,7 +2812,7 @@
   {
     "name": "Black Shaker",
     "category": "Sports",
-    "price": 550,
+    "price": 450,
     "stock": 30,
     "description": "Men's shaker, everyday fit and finish.",
     "image": "images/sports/black-shaker-4-u.jpg",
@@ -2822,7 +2822,7 @@
   {
     "name": "Navy Shaker",
     "category": "Sports",
-    "price": 300,
+    "price": 280,
     "stock": 9,
     "description": "Men's shaker, everyday fit and finish.",
     "image": "images/sports/navy-shaker-5-u.jpg",
@@ -2832,7 +2832,7 @@
   {
     "name": "Tan Shaker",
     "category": "Sports",
-    "price": 500,
+    "price": 450,
     "stock": 39,
     "description": "Men's shaker, everyday fit and finish.",
     "image": "images/sports/tan-shaker-6-u.jpg",
@@ -2852,7 +2852,7 @@
   {
     "name": "Navy Lifting Straps",
     "category": "Sports",
-    "price": 250,
+    "price": 200,
     "stock": 13,
     "description": "Men's lifting straps, everyday fit and finish.",
     "image": "images/sports/navy-lifting-straps-u.jpg",
@@ -2862,7 +2862,7 @@
   {
     "name": "Tan Lifting Straps",
     "category": "Sports",
-    "price": 700,
+    "price": 450,
     "stock": 11,
     "description": "Men's lifting straps, everyday fit and finish.",
     "image": "images/sports/tan-lifting-straps-u.jpg",
@@ -2882,7 +2882,7 @@
   {
     "name": "Tan Gym Gloves",
     "category": "Sports",
-    "price": 700,
+    "price": 490,
     "stock": 11,
     "description": "Men's gym gloves, everyday fit and finish.",
     "image": "images/sports/tan-gym-gloves-u.jpg",
@@ -2892,7 +2892,7 @@
   {
     "name": "Black Gym Gloves",
     "category": "Sports",
-    "price": 400,
+    "price": 250,
     "stock": 32,
     "description": "Men's gym gloves, everyday fit and finish.",
     "image": "images/sports/black-gym-gloves-u.jpg",
@@ -2902,7 +2902,7 @@
   {
     "name": "Navy Gym Gloves",
     "category": "Sports",
-    "price": 750,
+    "price": 540,
     "stock": 31,
     "description": "Men's gym gloves, everyday fit and finish.",
     "image": "images/sports/navy-gym-gloves-u.jpg",
@@ -2912,7 +2912,7 @@
   {
     "name": "Tan Gym Gloves",
     "category": "Sports",
-    "price": 750,
+    "price": 540,
     "stock": 22,
     "description": "Men's gym gloves, everyday fit and finish.",
     "image": "images/sports/tan-gym-gloves-4-u.jpg",
@@ -2922,7 +2922,7 @@
   {
     "name": "Instagram Suit Look 1",
     "category": "Suits",
-    "price": 5350,
+    "price": 4590,
     "stock": 15,
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-1-u.jpg",
@@ -2932,7 +2932,7 @@
   {
     "name": "Instagram Suit Look 2",
     "category": "Suits",
-    "price": 5500,
+    "price": 5540,
     "stock": 25,
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-2-u.jpg",
@@ -2942,7 +2942,7 @@
   {
     "name": "Instagram Suit Look 3",
     "category": "Suits",
-    "price": 5650,
+    "price": 5690,
     "stock": 8,
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-3-u.jpg",
@@ -2952,7 +2952,7 @@
   {
     "name": "Instagram Suit Look 4",
     "category": "Suits",
-    "price": 5800,
+    "price": 5840,
     "stock": 21,
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-4-u.jpg",
@@ -2962,7 +2962,7 @@
   {
     "name": "Instagram Suit Look 5",
     "category": "Suits",
-    "price": 5950,
+    "price": 5990,
     "stock": 18,
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-5-u.jpg",
@@ -2972,7 +2972,7 @@
   {
     "name": "Instagram Suit Look 6",
     "category": "Suits",
-    "price": 6100,
+    "price": 6140,
     "stock": 7,
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-6-u.jpg",
@@ -2982,7 +2982,7 @@
   {
     "name": "Instagram Suit Look 7",
     "category": "Suits",
-    "price": 6250,
+    "price": 6290,
     "stock": 23,
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-7-u.jpg",
@@ -2992,7 +2992,7 @@
   {
     "name": "Instagram Suit Look 8",
     "category": "Suits",
-    "price": 6400,
+    "price": 6440,
     "stock": 25,
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-8-u.jpg",
@@ -3002,7 +3002,7 @@
   {
     "name": "Formal Instagram Look 9",
     "category": "Suits",
-    "price": 6480,
+    "price": 6540,
     "stock": 19,
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-9-u.jpg",
@@ -3012,7 +3012,7 @@
   {
     "name": "Formal Instagram Look 10",
     "category": "Suits",
-    "price": 6600,
+    "price": 6640,
     "stock": 9,
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-10-u.jpg",
@@ -3022,7 +3022,7 @@
   {
     "name": "Formal Instagram Look 11",
     "category": "Suits",
-    "price": 6720,
+    "price": 6790,
     "stock": 5,
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-11-u.jpg",
@@ -3032,7 +3032,7 @@
   {
     "name": "Formal Instagram Look 12",
     "category": "Suits",
-    "price": 6840,
+    "price": 6890,
     "stock": 24,
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-12-u.jpg",
@@ -3042,7 +3042,7 @@
   {
     "name": "Formal Instagram Look 13",
     "category": "Suits",
-    "price": 6960,
+    "price": 6990,
     "stock": 24,
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-13-u.jpg",
@@ -3052,7 +3052,7 @@
   {
     "name": "Formal Instagram Look 14",
     "category": "Suits",
-    "price": 7080,
+    "price": 7140,
     "stock": 17,
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-14-u.jpg",
@@ -3062,7 +3062,7 @@
   {
     "name": "Formal Instagram Look 15",
     "category": "Suits",
-    "price": 7200,
+    "price": 7240,
     "stock": 28,
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-15-u.jpg",
@@ -3072,7 +3072,7 @@
   {
     "name": "Formal Instagram Look 16",
     "category": "Suits",
-    "price": 7320,
+    "price": 7390,
     "stock": 12,
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-16-u.jpg",
@@ -3082,7 +3082,7 @@
   {
     "name": "Premium Blazer Look",
     "category": "Jackets",
-    "price": 7050,
+    "price": 5440,
     "stock": 18,
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/jackets/premium-look-1-u.jpg",
@@ -3092,7 +3092,7 @@
   {
     "name": "Premium Leather Jacket Look",
     "category": "Jackets",
-    "price": 7300,
+    "price": 6890,
     "stock": 18,
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/jackets/premium-look-2-u.jpg",
@@ -3102,7 +3102,7 @@
   {
     "name": "Premium Tuxedo Look",
     "category": "Suits",
-    "price": 7550,
+    "price": 8640,
     "stock": 10,
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/suits/full-suit-17-u.jpg",
@@ -3112,7 +3112,7 @@
   {
     "name": "Premium Evening Suit Look",
     "category": "Suits",
-    "price": 7800,
+    "price": 8190,
     "stock": 19,
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/suits/full-suit-18-u.jpg",
@@ -3122,7 +3122,7 @@
   {
     "name": "Premium Polo Shirt Look",
     "category": "Shirts",
-    "price": 8050,
+    "price": 1790,
     "stock": 9,
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/shirts/premium-look-5-u.jpg",
@@ -3132,7 +3132,7 @@
   {
     "name": "Premium Tweed Blazer Look",
     "category": "Jackets",
-    "price": 8300,
+    "price": 5890,
     "stock": 8,
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/jackets/premium-look-6-u.jpg",
@@ -3142,7 +3142,7 @@
   {
     "name": "Premium Layered Look",
     "category": "Jackets",
-    "price": 8550,
+    "price": 5240,
     "stock": 5,
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/jackets/premium-look-7-u.jpg",
@@ -3152,7 +3152,7 @@
   {
     "name": "Premium Classic Suit Look",
     "category": "Suits",
-    "price": 8800,
+    "price": 8890,
     "stock": 18,
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/suits/full-suit-19-u.jpg",
@@ -3162,7 +3162,7 @@
   {
     "name": "Technical Bomber Jacket",
     "category": "Jackets",
-    "price": 2590,
+    "price": 2290,
     "stock": 28,
     "description": "Technical Bomber Jacket from the Zara Man collection, premium menswear finish.",
     "image": "images/jackets/zara-1-u.jpg",
@@ -3172,7 +3172,7 @@
   {
     "name": "Wool Leather Collar Jacket",
     "category": "Jackets",
-    "price": 8990,
+    "price": 5390,
     "stock": 11,
     "description": "Wool Leather Collar Jacket from the Zara Man collection, premium menswear finish.",
     "image": "images/jackets/zara-2-u.jpg",
@@ -3182,7 +3182,7 @@
   {
     "name": "Basic Loose Jogger Trousers",
     "category": "Trousers",
-    "price": 2290,
+    "price": 2340,
     "stock": 14,
     "description": "Basic Loose Jogger Trousers from the Zara Man collection, premium menswear finish.",
     "image": "images/trousers/zara-3-u.jpg",
@@ -3222,7 +3222,7 @@
   {
     "name": "Wool Belted Coat",
     "category": "Jackets",
-    "price": 7490,
+    "price": 5390,
     "stock": 15,
     "description": "Wool Belted Coat from the Zara Man collection, premium menswear finish.",
     "image": "images/jackets/zara-7-u.jpg",
@@ -3232,7 +3232,7 @@
   {
     "name": "Technical Parka Hoodie",
     "category": "Jackets",
-    "price": 6690,
+    "price": 5390,
     "stock": 11,
     "description": "Technical Parka Hoodie from the Zara Man collection, premium menswear finish.",
     "image": "images/jackets/zara-8-u.jpg",
@@ -3242,7 +3242,7 @@
   {
     "name": "Technical Training T-Shirt",
     "category": "T-Shirts",
-    "price": 1290,
+    "price": 1240,
     "stock": 11,
     "description": "Technical Training T-Shirt from the Zara Man collection, premium menswear finish.",
     "image": "images/t-shirts/zara-9-u.jpg",
@@ -3252,7 +3252,7 @@
   {
     "name": "Basic Medium Weight T-Shirt",
     "category": "T-Shirts",
-    "price": 1290,
+    "price": 1240,
     "stock": 16,
     "description": "Basic Medium Weight T-Shirt from the Zara Man collection, premium menswear finish.",
     "image": "images/t-shirts/zara-10-u.jpg",
@@ -3272,7 +3272,7 @@
   {
     "name": "Faux Fur Bomber Jacket",
     "category": "Jackets",
-    "price": 5690,
+    "price": 5390,
     "stock": 19,
     "description": "Faux Fur Bomber Jacket from the Zara Man collection, premium menswear finish.",
     "image": "images/jackets/zara-12-u.jpg",
@@ -3282,7 +3282,7 @@
   {
     "name": "Satin Padded Jacket",
     "category": "Jackets",
-    "price": 5690,
+    "price": 5390,
     "stock": 20,
     "description": "Satin Padded Jacket from the Zara Man collection, premium menswear finish.",
     "image": "images/jackets/zara-13-u.jpg",
@@ -3312,7 +3312,7 @@
   {
     "name": "Wool Regular Jumper",
     "category": "Hoodies",
-    "price": 4990,
+    "price": 2340,
     "stock": 35,
     "description": "Wool Regular Jumper from the Zara Man collection, premium menswear finish.",
     "image": "images/hoodies/zara-16-u.jpg",
