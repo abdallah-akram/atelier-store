@@ -1636,3 +1636,4 @@ footer .footer-bottom span:first-child,footer .footer-bottom p:first-child{font-
 select.enhanced{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .back-arrow{position:fixed;left:22px;top:96px;z-index:90;width:46px;height:46px;border-radius:50%;border:0;background:#2b211a;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 16px 36px rgba(24,16,10,.35);display:grid;place-items:center}
 .back-arrow:hover{background:#b4552d}
+.nav-inner{max-width:none;margin:0;padding:14px 20px;gap:16px}
