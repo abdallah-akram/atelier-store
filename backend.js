@@ -202,7 +202,7 @@ app.post("/api/auth/register", async (req, res) => {
     if (await User.findOne({ email }))
       return res
         .status(409)
-        .json({ error: "An account with this email already exists" });
+        .json({ error: "Could not create account" });
     const user = await User.create({
       name,
       email,
@@ -212,7 +212,7 @@ app.post("/api/auth/register", async (req, res) => {
     setUserCookie(req, res, user._id);
     res.status(201).json(publicUser(user));
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    res.status(400).json({ error: "Invalid request" });
   }
 });
 
@@ -299,9 +299,10 @@ const SHIPPING = {
 const shippingFee = (city, subtotal) =>
   subtotal >= 5000 ? 0 : (SHIPPING[city] ?? SHIPPING.Other);
 
+app.get("/admin/orders.html", requireAdmin, (req, res) => res.sendFile(require("path").join(__dirname, "admin", "orders.html")));
 // ---------- Products API (Add / Update / Delete) ----------
 app.get("/api/products", async (req, res) => {
-  const { search = "", category = "All", sort = "newest" } = req.query;
+  const search = String(req.query.search || ""); const category = String(req.query.category || "All"); const sort = String(req.query.sort || "newest");
   const filter = {};
   if (category !== "All") filter.category = category;
   if (search) {
@@ -345,7 +346,7 @@ app.post("/api/products", requireAdmin, async (req, res) => {
   try {
     res.status(201).json(await Product.create(productFields(req.body)));
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    res.status(400).json({ error: "Invalid request" });
   }
 });
 
@@ -361,7 +362,7 @@ app.put("/api/products/:id", requireAdmin, async (req, res) => {
     if (!product) return res.status(404).json({ error: "Product not found" });
     res.json(product);
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    res.status(400).json({ error: "Invalid request" });
   }
 });
 
@@ -460,7 +461,7 @@ app.post("/api/orders", async (req, res) => {
     // Roll back any stock already taken
     for (const { productId, quantity } of taken)
       await Product.findByIdAndUpdate(productId, { $inc: { stock: quantity } });
-    res.status(400).json({ error: err.message });
+    res.status(400).json({ error: "Invalid request" });
   }
 });
 
@@ -535,7 +536,7 @@ app.post("/api/my-orders/:id/edit", async (req, res) => {
       await Product.findByIdAndUpdate(productId, { $inc: { stock: quantity } });
     for (const i of order.items)
       await Product.findByIdAndUpdate(i.product, { $inc: { stock: -i.quantity } });
-    res.status(400).json({ error: err.message });
+    res.status(400).json({ error: "Invalid request" });
   }
 });
 
@@ -546,11 +547,7 @@ app.post("/api/site-rating", async (req, res) => {
   const stars = Number(req.body.stars);
   if (!(stars >= 0.5 && stars <= 5 && Number.isInteger(stars * 2)))
     return res.status(400).json({ error: "Choose 0.5 to 5 stars" });
-  await SiteRating.create({
-    user: userId,
-    stars,
-    comment: String(req.body.comment || "").slice(0, 300),
-  });
+  await SiteRating.findOneAndUpdate({ user: userId }, { stars, comment: String(req.body.comment || "").slice(0, 300) }, { upsert: true });
   res.status(201).json({ message: "Thanks for rating" });
 });
 
