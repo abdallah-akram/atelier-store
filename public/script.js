@@ -1016,3 +1016,5 @@ if (cartBtnEl) {
   document.body.appendChild(cartBtnEl);
   cartBtnEl.style.cssText += ";position:fixed!important;top:auto!important;right:22px!important;bottom:22px!important;left:auto!important;z-index:999!important";
 }
+
+document.querySelectorAll('a[href^="mailto:"]').forEach((a) => { a.href = (location.pathname.startsWith("/admin") ? "../" : "") + "support.html"; });

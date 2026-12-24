@@ -12,6 +12,19 @@
 <p style="margin:0"><strong>Delivery:</strong> Online only, delivered across Egypt in 2-5 days. Free shipping on orders over 5,000 EGP.</p>
 <p style="margin:0"><strong>Returns:</strong> Within 14 days.</p>
 <p style="margin:0"><strong>Orders:</strong> You can edit or cancel within 2 hours of ordering from your account. After that, contact support.</p>
-</div></main>
+</div><div class="card" style="max-width:640px;margin:28px auto;text-align:left">
+<h3>Message support</h3>
+<label>Your name<input id="supName" style="width:100%;padding:12px;border:1px solid #e4d8c4;border-radius:10px;margin:6px 0 14px"></label>
+<label>Order number (optional)<input id="supOrder" style="width:100%;padding:12px;border:1px solid #e4d8c4;border-radius:10px;margin:6px 0 14px"></label>
+<label>Your message<textarea id="supMsg" rows="5" style="width:100%;padding:12px;border:1px solid #e4d8c4;border-radius:10px;margin:6px 0 16px"></textarea></label>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<button id="supWhats" style="background:#1faa55;color:#fff;border:0;padding:13px 24px;border-radius:12px;font-weight:700;cursor:pointer">Send on WhatsApp</button>
+<button id="supMail" style="background:#b4552d;color:#fff;border:0;padding:13px 24px;border-radius:12px;font-weight:700;cursor:pointer">Send by email</button>
+</div></div>
+<script>
+function supText(){return "Hello ELLIOT STORE support,%0AName: "+encodeURIComponent(document.getElementById("supName").value)+"%0AOrder: "+encodeURIComponent(document.getElementById("supOrder").value)+"%0A"+encodeURIComponent(document.getElementById("supMsg").value)}
+document.getElementById("supWhats").onclick=()=>window.open("https://wa.me/201024890864?text="+supText(),"_blank");
+document.getElementById("supMail").onclick=()=>window.open("https://mail.google.com/mail/?view=cm&to=support@elliot.example&su=Support%20request&body="+supText(),"_blank");
+</script></main>
 <footer><div class="footer-inner"><span>© 2026 Atelier Store. All rights reserved.</span><a href="support.html">Support</a><a href="mailto:support@atelierstore.example">support@atelierstore.example</a><a href="tel:+201024890864">01024890864</a></div></footer>
 <script src="script.js"></script></body></html>
