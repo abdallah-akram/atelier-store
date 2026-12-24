@@ -126,8 +126,25 @@ async function showAccount() {
           <small>${new Date(o.createdAt).toLocaleDateString()} · ${o.items.map(i=>i.quantity+" × "+i.name).join(", ")}</small><br>
           <small>${o.customer.address}, ${o.customer.city} · shipping ${o.shippingFee} EGP</small></span>
           <strong>${o.total.toLocaleString()} EGP</strong>
-        </div>${track}</div>`;
+        </div>${track}
+        ${o.status==="pending" && Date.now()-new Date(o.createdAt).getTime() < 2*60*60*1000
+          ? `<button class="btn" style="margin-top:12px;border:1px solid #b4552d;color:#b4552d;background:#fff;padding:10px 16px;border-radius:9px;cursor:pointer" onclick="cancelOrder('${o._id}')">Cancel order</button>
+             <small style="display:block;margin-top:6px;color:#7d7466">You can cancel within 2 hours of ordering.</small>`
+          : o.status==="pending" ? `<small style="display:block;margin-top:10px;color:#7d7466">To cancel now, please contact support.</small>` : ""}
+        </div>`;
     }).join("");
+}
+async function cancelOrder(id) {
+  const reason = prompt("Why are you cancelling this order? (optional)") || "";
+  const res = await fetch("/api/my-orders/" + id + "/cancel", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ reason }),
+  });
+  const data = await res.json();
+  if (!res.ok) return toast(data.error || "Could not cancel");
+  toast("Order cancelled");
+  showAccount();
 }
 async function authPost(url, body) {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
