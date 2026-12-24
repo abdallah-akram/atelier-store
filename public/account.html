@@ -1,4 +1,25 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=2"/><title>Account — Atelier Store</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"/></head>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=2"/><title>Account — Atelier Store</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"/><style>
+.auth-hero{position:relative;min-height:calc(100vh - 72px);display:grid;place-items:center;padding:48px 20px;background:url("images/hero-formal.jpg") center/cover no-repeat}
+.auth-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,16,10,.78),rgba(24,16,10,.45) 55%,rgba(24,16,10,.25))}
+.auth-shell{position:relative;width:min(1020px,100%);display:grid;grid-template-columns:1.05fr .95fr;background:#fffaf2;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.auth-photo{position:relative;min-height:560px;background:url("images/hero-semi-formal.jpg") center/cover no-repeat}
+.auth-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(24,16,10,.82))}
+.auth-photo-copy{position:absolute;left:34px;right:34px;bottom:32px;z-index:1;color:#fff}
+.auth-photo-copy h2{font-family:Fraunces,Georgia,serif;font-size:38px;line-height:1.1;margin:0 0 10px}
+.auth-photo-copy p{margin:0;opacity:.88;line-height:1.6}
+.auth-panel{padding:42px 40px;display:flex;flex-direction:column;justify-content:center}
+.auth-panel .eyebrow{color:#b4552d;letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700;margin:0 0 8px}
+.auth-panel h1{font-family:Fraunces,Georgia,serif;font-size:36px;margin:0 0 8px}
+.auth-sub{color:#6f6152;margin:0 0 24px;line-height:1.6}
+.auth-panel form{display:grid;gap:12px}
+.auth-panel input{padding:13px 14px;border:1px solid #d8cbb8;border-radius:10px;background:#fff;font:inherit;width:100%;box-sizing:border-box}
+.auth-panel input:focus{outline:2px solid #b4552d33;border-color:#b4552d}
+.auth-switch{margin-top:20px;color:#6f6152;text-align:center}
+.auth-switch button{background:none;border:0;color:#b4552d;font:inherit;font-weight:700;cursor:pointer;padding:0}
+.auth-switch button:hover{text-decoration:underline}
+.auth-perks{display:grid;gap:8px;margin-top:26px;padding-top:20px;border-top:1px solid #e4d8c4;color:#6f6152;font-size:14px}
+@media(max-width:820px){.auth-shell{grid-template-columns:1fr}.auth-photo{min-height:220px}.auth-panel{padding:30px 24px}}
+</style></head>
 <body data-page="Account"><nav class="nav"><div class="nav-inner">
 <a class="brand" href="index.html"><svg class="logo" viewBox="3 1 42 44" role="img" aria-label="Atelier Store logo"><path d="M11 42V25a13 13 0 0 1 26 0v17" fill="none" stroke="#b4552d" stroke-width="3" stroke-linecap="round"/><path d="M18 42V28a6 6 0 0 1 12 0v14" fill="none" stroke="#4a382a" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="17" r="3.4" fill="#b08d57"/><path d="M6 42h36" stroke="#26221d" stroke-width="3" stroke-linecap="round"/></svg><span>Atelier<em>Store</em></span></a>
 <div class="nav-search" id="navSearch" title="Search">
@@ -9,40 +30,47 @@
 <div class="page-menu"><a href="index.html">Home</a><a href="formal.html">Formal</a><a href="semi-formal.html">Semi Formal</a><a href="casual.html">Casual</a><a href="sports.html">Sports</a><a href="bags.html">Bags</a><a href="accessories.html">Accessories</a></div></div></nav>
 
 <main>
-<div id="authForms" class="account-wrap">
-  <section class="account-card">
-    <h2>Create account</h2>
-    <form id="registerForm">
+<section class="auth-hero">
+<div class="auth-shell">
+  <div class="auth-photo"><div class="auth-photo-copy">
+    <h2>Your wardrobe,<br/>your account.</h2>
+    <p>Save your delivery details, keep your own cart, and follow every order from checkout to your door.</p>
+  </div></div>
+  <div class="auth-panel" id="authForms">
+    <p class="eyebrow">Atelier Store</p>
+    <h1 id="authTitle">Welcome back</h1>
+    <p class="auth-sub" id="authSub">Log in to your account to continue shopping and track your orders.</p>
+    <form id="loginForm">
+      <input id="loginEmail" type="email" placeholder="Email" autocomplete="email" required />
+      <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required />
+      <button class="btn btn-solid btn-full" type="submit">Log in</button>
+    </form>
+    <form id="registerForm" style="display:none">
       <input id="regName" placeholder="Full name" autocomplete="name" required />
       <input id="regEmail" type="email" placeholder="Email" autocomplete="email" required />
       <input id="regPhone" placeholder="Phone number" autocomplete="tel" />
       <input id="regPassword" type="password" placeholder="Password (6+ characters)" autocomplete="new-password" required />
       <button class="btn btn-solid btn-full" type="submit">Create account</button>
     </form>
-  </section>
-  <section class="account-card">
-    <h2>Log in</h2>
-    <form id="loginForm">
-      <input id="loginEmail" type="email" placeholder="Email" autocomplete="email" required />
-      <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required />
-      <button class="btn btn-solid btn-full" type="submit">Log in</button>
-    </form>
-  </section>
-</div>
-
-<div id="accountPanel" class="account-wrap" style="display:none">
-  <section class="account-card">
-    <h2 id="accountHello">My account</h2>
-    <p id="accountEmail" class="muted"></p>
-    <p id="accountDelivery" class="muted"></p>
-    <button class="btn btn-solid" id="logoutBtn">Log out</button>
-  </section>
-  <section class="account-card">
-    <h2>My orders</h2>
+    <p class="auth-switch" id="switchToRegister">New to Atelier Store? <button type="button" id="showRegister">Create an account</button></p>
+    <p class="auth-switch" id="switchToLogin" style="display:none">Already have an account? <button type="button" id="showLogin">Log in</button></p>
+    <div class="auth-perks">
+      <span>Delivery across Egypt in 2-5 days</span>
+      <span>Free shipping on orders over 5,000 EGP</span>
+      <span>Returns within 14 days</span>
+    </div>
+  </div>
+  <div class="auth-panel" id="accountPanel" style="display:none">
+    <p class="eyebrow">My account</p>
+    <h1 id="accountHello">My account</h1>
+    <p class="auth-sub" id="accountEmail"></p>
+    <p class="auth-sub" id="accountDelivery"></p>
+    <h2 style="font-family:Fraunces,Georgia,serif">My orders</h2>
     <div id="myOrders"><p class="muted">No orders yet.</p></div>
-  </section>
+    <button class="btn btn-solid" id="logoutBtn" style="margin-top:20px">Log out</button>
+  </div>
 </div>
-
+</section>
 <section id="productsSection" style="display:none">
 <select id="sort"><option value="newest">Newest first</option></select>
 <div id="chips"></div><div id="productsGrid"></div>
@@ -74,7 +102,7 @@ async function showAccount() {
   if (!res.ok) return;
   const user = await res.json();
   $id("authForms").style.display = "none";
-  $id("accountPanel").style.display = "grid";
+  $id("accountPanel").style.display = "flex";
   $id("accountHello").textContent = "Hi, " + user.name;
   $id("accountEmail").textContent = user.email + (user.phone ? " · " + user.phone : "");
   $id("accountDelivery").textContent =
@@ -102,6 +130,22 @@ $id("loginForm").addEventListener("submit", (e) => {
 $id("logoutBtn").addEventListener("click", async () => {
   await fetch("/api/auth/logout", { method: "POST" });
   location.reload();
+});
+$id("showRegister").addEventListener("click", () => {
+  $id("loginForm").style.display = "none";
+  $id("registerForm").style.display = "grid";
+  $id("switchToRegister").style.display = "none";
+  $id("switchToLogin").style.display = "block";
+  $id("authTitle").textContent = "Create your account";
+  $id("authSub").textContent = "Join Atelier Store for faster checkout and order tracking.";
+});
+$id("showLogin").addEventListener("click", () => {
+  $id("registerForm").style.display = "none";
+  $id("loginForm").style.display = "grid";
+  $id("switchToLogin").style.display = "none";
+  $id("switchToRegister").style.display = "block";
+  $id("authTitle").textContent = "Welcome back";
+  $id("authSub").textContent = "Log in to your account to continue shopping and track your orders.";
 });
 showAccount();
 </script>
