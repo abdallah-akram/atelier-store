@@ -33,7 +33,7 @@
 <input id="search" placeholder="Search the collection" /></div>
 <div class="nav-actions">
 <button class="cart-btn" id="cartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>Cart<span class="cart-count" id="cartCount">0</span></button></div>
-<div class="page-menu"><a href="index.html">Home</a><a href="formal.html">Formal</a><a href="semi-formal.html">Semi Formal</a><a href="casual.html">Casual</a><a href="sports.html">Sports</a><a href="bags.html">Bags</a><a href="accessories.html">Accessories</a></div></div></nav>
+<div class="page-menu"><a href="index.html">Home</a><a href="formal.html">Formal</a><a href="semi-formal.html">Semi Formal</a><a href="casual.html">Casual</a><a href="sports.html">Sports</a><a href="bags.html">Bags</a><a href="accessories.html">Accessories</a><a href="#" id="logoutLink" onclick="event.preventDefault();fetch('/api/auth/logout',{method:'POST'}).then(()=>location.href='index.html')">Log out</a></div></div></nav>
 
 <main>
 <section class="auth-hero">
