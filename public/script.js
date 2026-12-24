@@ -987,3 +987,17 @@ document.querySelectorAll("footer a").forEach((a) => {
   const page = FOOTER_PAGES[a.textContent.trim()];
   if (page) a.href = (location.pathname.includes("/admin/") ? "../" : "") + page;
 });
+
+// ELLIOT rebrand: monogram logo + name everywhere
+document.title = document.title.replace(/Atelier Store/g, "ELLIOT");
+document.querySelectorAll(".brand").forEach((brand) => {
+  brand.innerHTML = `<svg class="logo" viewBox="0 0 48 48" role="img" aria-label="ELLIOT logo"><circle cx="24" cy="24" r="21" fill="none" stroke="#26221d" stroke-width="1.8"/><path d="M31 14H18v20h13M18 24h10" fill="none" stroke="#26221d" stroke-width="2.8"/></svg><span style="letter-spacing:.3em;font-size:.82em">ELLIOT <em style="letter-spacing:.1em">Store</em></span>`;
+});
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+const nodes = [];
+while (walker.nextNode()) nodes.push(walker.currentNode);
+nodes.forEach((n) => {
+  if (n.nodeValue.includes("Atelier Store")) n.nodeValue = n.nodeValue.replace(/Atelier Store/g, "ELLIOT");
+  if (n.nodeValue.includes("support@atelierstore.example")) n.nodeValue = n.nodeValue.replace(/support@atelierstore\.example/g, "support@elliot.example");
+});
+document.querySelectorAll('a[href^="mailto:support@"]').forEach((a) => { a.href = "mailto:support@elliot.example"; });
