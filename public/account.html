@@ -278,6 +278,20 @@ $id("showLogin").addEventListener("click", () => {
 });
 showAccount();
 </script>
+<script>
+(function(){
+  const cart=document.querySelector(".cart-btn");
+  if(cart){document.body.appendChild(cart);cart.style.cssText="position:fixed!important;top:auto!important;right:22px!important;bottom:22px!important;left:auto!important;z-index:999!important";}
+  fetch("/api/auth/me").then(r=>r.json()).then(d=>{
+    if(d.user && !document.getElementById("logoutLink")){
+      const menu=document.querySelector(".page-menu"); if(!menu) return;
+      const out=document.createElement("a"); out.id="logoutLink"; out.href="#"; out.textContent="Log out";
+      out.onclick=async(e)=>{e.preventDefault();await fetch("/api/auth/logout",{method:"POST"});location.href="index.html";};
+      menu.appendChild(out);
+    }
+  }).catch(()=>{});
+})();
+</script>
 </body></html>
 
 <script>
