@@ -31,7 +31,7 @@ async function load(){
   const res=await fetch("/api/orders");
   if(!res.ok){location.href="/admin/login";return;}
   const orders=await res.json();
-  const active=orders.filter(o=>o.status!=="cancelled");
+  const byStatus=(s)=>orders.filter(o=>o.status===s);
   const cancelled=orders.filter(o=>o.status==="cancelled");
   const reasonCounts={};
   cancelled.forEach(o=>{const r=(o.cancelReason||"No reason given").trim()||"No reason given";reasonCounts[r]=(reasonCounts[r]||0)+1;});
@@ -64,7 +64,10 @@ async function load(){
     <div class="totals"><span>Subtotal ${egp(o.subtotal)}</span><span>Shipping ${egp(o.shippingFee)}</span><span>Total ${egp(o.total)}</span></div>
    </div>`;
   document.getElementById("orders").innerHTML=
-    (active.length?active.map(card).join(""):'<p class="muted">No active orders.</p>') +
+    ["pending","shipped","delivered"].map(s=>
+      `<h2 style="font-family:Fraunces,Georgia,serif;font-size:32px;margin:36px 0 6px;text-transform:capitalize">${s} orders (${byStatus(s).length})</h2>` +
+      (byStatus(s).length?byStatus(s).map(card).join(""):'<p class="muted">No '+s+' orders.</p>')
+    ).join("") +
     `<h2 style="font-family:Fraunces,Georgia,serif;font-size:32px;margin:44px 0 6px">Cancelled orders (${cancelled.length})</h2>
      <p class="muted">Why customers cancel:</p>
      ${Object.entries(reasonCounts).sort((a,b)=>b[1]-a[1]).map(([r,c])=>`<div style="display:flex;justify-content:space-between;max-width:640px;padding:8px 14px;background:#fff;border:1px solid #e4d8c4;border-radius:10px;margin:6px 0"><span>${esc(r)}</span><strong>${c}</strong></div>`).join("") || '<p class="muted">No cancellations yet.</p>'}
