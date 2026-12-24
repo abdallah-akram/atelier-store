@@ -899,6 +899,7 @@ if (location.pathname.startsWith("/admin")) {
 if (!["/", "/index.html"].includes(location.pathname)) {
   const back = document.createElement("button");
   back.className = "back-arrow";
+  back.style.cssText = "position:fixed;top:96px;left:22px;z-index:999;width:46px;height:46px;border-radius:50%;border:0;background:#2b211a;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 16px 36px rgba(24,16,10,.35);display:grid;place-items:center";
   back.textContent = "←";
   back.title = "Back";
   back.onclick = () => (history.length > 1 ? history.back() : (location.href = "/"));
