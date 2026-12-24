@@ -659,7 +659,7 @@ $("checkoutBtn").onclick = async () => {
           av.id = "avatarCircle";
           av.href = "/account.html";
           av.title = "My profile";
-          av.style.cssText = "margin-left:-14px;margin-right:-18px;width:34px;height:34px;border-radius:50%;background:#b4552d;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;overflow:hidden;flex:none;text-decoration:none";
+          av.style.cssText = "margin-left:-14px;margin-right:-6px;width:34px;height:34px;border-radius:50%;background:#b4552d;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;overflow:hidden;flex:none;text-decoration:none";
           av.innerHTML = user.avatar
             ? `<img src="${user.avatar}" style="width:100%;height:100%;object-fit:cover">`
             : esc(user.name.trim()[0].toUpperCase());
