@@ -31,6 +31,10 @@ const categories = [
   "Ties",
 ];
 const fmt = (n) => Number(n).toLocaleString() + " EGP";
+const esc = (v) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[c]);
 const $ = (id) => document.getElementById(id);
 
 function toast(msg) {
@@ -133,12 +137,12 @@ function productCard(p, i) {
   return `
     <article class="product" style="animation-delay:${Math.min(i, 12) * 40}ms">
       <div class="cover">
-        <img src="${imgSrc(p.image)}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src=imgPrefix+'images/preview-placeholder2.jpg'" />
-        <span class="cat">${p.category}</span><span class="rate">${p.rating ? starSvg + p.rating + (p.reviewsCount ? " (" + p.reviewsCount + ")" : "") : "No ratings yet"}</span>
+        <img src="${esc(imgSrc(p.image))}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src=imgPrefix+'images/preview-placeholder2.jpg'" />
+        <span class="cat">${esc(p.category)}</span><span class="rate">${p.rating ? starSvg + p.rating + (p.reviewsCount ? " (" + p.reviewsCount + ")" : "") : "No ratings yet"}</span>
       </div>
       <div class="pbody">
-        <div class="pname">${p.name}</div>
-        <div class="pdesc">${p.description || "Men's essential from our store."}</div>
+        <div class="pname">${esc(p.name)}</div>
+        <div class="pdesc">${esc(p.description || "Men's essential from our store.")}</div>
         <div class="prow"><span class="price">${Number(p.price).toLocaleString()} <small>EGP</small></span>
         <span class="stock ${p.stock <= 5 ? "low" : ""}">${p.stock === 0 ? "Out of stock" : p.stock <= 5 ? "Only " + p.stock + " left" : p.stock + " in stock"}</span></div>
         <div class="stockbar"><div class="${p.stock <= 5 ? "low" : ""}" style="width:${Math.min(p.stock * 2, 100)}%"></div></div>
@@ -223,7 +227,7 @@ function renderProducts() {
     );
   const section = (cat, items) =>
     items.length
-      ? `<section class="cat-section"><div class="cat-head"><h3>${cat}</h3><span>${items.length} products</span></div><div class="products">${items.map(productCard).join("")}</div></section>`
+      ? `<section class="cat-section"><div class="cat-head"><h3>${esc(cat)}</h3><span>${items.length} products</span></div><div class="products">${items.map(productCard).join("")}</div></section>`
       : "";
   if ($("search").value) {
     $("productsGrid").innerHTML =
@@ -268,7 +272,7 @@ function renderProducts() {
       const items = allProducts.filter((p) => styleOf(p) === style);
       const title = style;
       return (
-        `<section class="style-section"><div class="style-head"><h2>${title}</h2><span>${items.length} products</span></div>` +
+        `<section class="style-section"><div class="style-head"><h2>${esc(title)}</h2><span>${items.length} products</span></div>` +
         sortSubs([...new Set(items.map(subType))])
           .map((cat) =>
             section(
@@ -321,7 +325,7 @@ async function loadStats() {
   $("chart").innerHTML = entries.length
     ? entries
         .map(
-          ([cat, val]) => `<div class="bar-row"><span>${cat}</span>
+          ([cat, val]) => `<div class="bar-row"><span>${esc(cat)}</span>
         <div class="bar-track"><div class="bar-fill" style="width:${(val / max) * 100}%"></div></div>
         <span class="bar-value">${fmt(val)}</span></div>`,
         )
@@ -454,9 +458,9 @@ function askDelete(id) {
 }
 $("modalCancel").onclick = () => $("modalOverlay").classList.remove("open");
 $("modalConfirm").onclick = async () => {
-  await fetch("/api/products/" + deleteId, { method: "DELETE" });
+  const res = await fetch("/api/products/" + deleteId, { method: "DELETE" });
   $("modalOverlay").classList.remove("open");
-  toast("Product deleted");
+  toast(res.ok ? "Product deleted" : "Could not delete the product");
   refresh();
 };
 
@@ -469,8 +473,8 @@ function renderCart() {
   $("cartItems").innerHTML = cart.length
     ? cart
         .map(
-          (i) => `<div class="cart-item"><img src="${imgSrc(i.image)}" alt="" />
-        <div><div class="ci-name">${i.name}</div><div class="ci-price">${fmt(i.price)}</div></div>
+          (i) => `<div class="cart-item"><img src="${esc(imgSrc(i.image))}" alt="" />
+        <div><div class="ci-name">${esc(i.name)}</div><div class="ci-price">${fmt(i.price)}</div></div>
         <div class="qty"><button onclick="changeQty('${i._id}',-1)">−</button><strong>${i.quantity}</strong><button onclick="changeQty('${i._id}',1)">+</button></div></div>`,
         )
         .join("")
