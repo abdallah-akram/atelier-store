@@ -627,6 +627,7 @@ $("checkoutBtn").onclick = async () => {
     const total = drawer.querySelector(".cart-total");
     drawer.insertBefore(form, total);
     $("deliveryCity").addEventListener("change", renderCart);
+    try { localStorage.removeItem("atelier-delivery"); } catch {}
     // Keep delivery details across refresh and drawer close/open
     const ids = ["deliveryName","deliveryPhone","deliveryAddress","deliveryCity","deliveryNotes"];
     try {
@@ -665,6 +666,10 @@ $("checkoutBtn").onclick = async () => {
           location.href = imgPrefix + "index.html";
         };
         link.after(out);
+      }
+      if (!user) {
+        for (const id of ["deliveryName","deliveryPhone","deliveryAddress","deliveryNotes"])
+          if ($(id)) $(id).value = "";
       }
       if (user) {
         window.__deliveryKey = "atelier-delivery-" + user.id;
