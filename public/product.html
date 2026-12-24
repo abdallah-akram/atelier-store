@@ -17,27 +17,9 @@ function catPage(p){const s=(p.category+" "+p.name).toLowerCase();
  if(/suit|tie|formal/.test(s))return"formal.html";
  return"casual.html";}
 function addCurrent(){const size=(document.getElementById("pSize")||{}).value||"";
- const key=Object.keys(localStorage).find(k=>k.startsWith("atelier-cart"))||"atelier-cart-guest";
- let cart=[];try{cart=JSON.parse(localStorage.getItem(key)||"[]")}catch{}
- const item=cart.find(x=>x._id===current._id&&(x.size||"")===size);
- if(item)item.quantity++;else cart.push({...current,size,quantity:1});
- localStorage.setItem(key,JSON.stringify(cart));location.reload();}
-fetch("/api/products/"+encodeURIComponent(id)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(p=>{ current=p;
- document.title=p.name+" — ELLIOT STORE"; const sizes=sizesFor(p);
- document.getElementById("productDetail").innerHTML=`
- <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px">
- <img src="${p.image}" alt="${p.name}" style="width:100%;border-radius:18px">
- <div><p style="color:#b4552d;letter-spacing:.2em;text-transform:uppercase;font-size:12px">${p.category}</p>
- <h1 style="font-family:Fraunces,Georgia,serif;font-size:42px;margin:8px 0">${p.name}</h1>
- <p style="color:#6f6152;line-height:1.8">${p.description||""}</p>
- <p style="font-size:28px;font-weight:800">${Number(p.price).toLocaleString()} EGP</p>
- <p>${p.stock>0?p.stock+" in stock":"Out of stock"} · ★ ${p.rating||"-"} (${p.reviewsCount||0})</p>
- ${sizes.length?`<label>Size <select id="pSize" style="padding:11px;border:1px solid #e4d8c4;border-radius:10px">${sizes.map(s=>`<option${String(s)==="42"||s==="M"||String(s)==="32"?" selected":""}>${s}</option>`).join("")}</select></label>`:""}
- <button onclick="addCurrent()" ${p.stock===0?"disabled":""} style="display:block;margin-top:20px;background:#b4552d;color:#fff;border:0;padding:14px 28px;border-radius:12px;font-weight:700;cursor:pointer">Add to cart</button>
- <button onclick="location.href='${catPage(p)}'" style="display:block;margin-top:12px;background:#fffaf2;border:1px solid #d8cbb8;padding:14px 28px;border-radius:12px;font-weight:700;cursor:pointer">Continue shopping</button>
- <p style="color:#6f6152">Delivery 2-5 days across Egypt · Cash on delivery, InstaPay, Vodafone Cash, Fawry, Card</p>
- </div></div>`;
- if(sizes.length&&sizes[0]==="S")document.getElementById("sizeGuide").innerHTML=`<h2>Size guide</h2><table style="width:100%;border-collapse:collapse;background:#fffaf2"><tr><th style="padding:12px;text-align:left">Size</th><th style="padding:12px;text-align:left">Chest (cm)</th><th style="padding:12px;text-align:left">Waist (cm)</th></tr>${[["S","88-92","76"],["M","96-100","81"],["L","104-108","86"],["XL","112-116","91"]].map(r=>`<tr>${r.map(c=>`<td style="padding:12px">${c}</td>`).join("")}</tr>`).join("")}</table>`;
- else if(sizes.length&&sizes[0]===40)document.getElementById("sizeGuide").innerHTML=`<h2>Shoe sizes</h2><p>EU 40–45. If between sizes, choose the larger size.</p>`;
-}).catch(()=>{document.getElementById("productDetail").innerHTML="<h1>Product not found</h1><p><a href=\"index.html\">Back to store</a></p>";});
+ if(typeof cart!=="undefined"&&typeof renderCart==="function"){const item=cart.find(x=>x._id===current._id&&(x.size||"")===size);
+ if(item)item.quantity++;else cart.push({...current,size,quantity:1});renderCart();if(typeof saveCart==="function")saveCart();if(typeof toast==="function")toast("Added to cart");return;}
+ const key="atelier-cart-guest";let c=[];try{c=JSON.parse(localStorage.getItem(key)||"[]")}catch{}
+ const item=c.find(x=>x._id===current._id&&(x.size||"")===size);if(item)item.quantity++;else c.push({...current,size,quantity:1});
+ localStorage.setItem(key,JSON.stringify(c));alert("Added to cart");}).catch(()=>{document.getElementById("productDetail").innerHTML="<h1>Product not found</h1><p><a href=\"index.html\">Back to store</a></p>";});
 </script><script src="script.js"></script></body></html>

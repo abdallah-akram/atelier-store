@@ -314,7 +314,9 @@ function renderProducts() {
     .join("");
 }
 
-async function loadProducts() {
+let loadingProducts=false;
+async function loadProducts() { if(loadingProducts) return; loadingProducts=true; try{ return await loadProductsInner(); } finally { loadingProducts=false; } }
+async function loadProductsInner() {
   const q = new URLSearchParams({
     search: $("search").value,
     category: [
@@ -1068,7 +1070,7 @@ let shownCount=24;
 function paginate(){const cards=[...document.querySelectorAll(".product-card,.card")];if(cards.length<=24)return;cards.forEach((c,i)=>c.style.display=i<shownCount?"":"none");
 let btn=document.getElementById("loadMore");if(!btn){btn=document.createElement("button");btn.id="loadMore";btn.textContent="Load more";btn.style.cssText="display:block;margin:24px auto;padding:13px 30px;border-radius:12px;border:1px solid #d8cbb8;background:#fffaf2;font-weight:700;cursor:pointer";btn.onclick=()=>{shownCount+=24;paginate();};document.querySelector("main")?.appendChild(btn);}
 btn.style.display=shownCount>=cards.length?"none":"block";}
-new MutationObserver(()=>paginate()).observe(document.body,{childList:true,subtree:true});
+setTimeout(paginate,800);
 const og=document.createElement("meta");og.setAttribute("property","og:image");og.content=location.origin+"/images/hero-home.jpg";document.head.appendChild(og);
 // Price filter
 const sortEl=document.querySelector("select");
