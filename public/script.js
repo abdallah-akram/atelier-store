@@ -1056,7 +1056,3 @@ if (drawerEl && !document.getElementById("clearCartBtn")) {
   drawerEl.appendChild(b);
 }
 
-const rtlBtn=document.createElement("button"); rtlBtn.textContent="عربي";
-rtlBtn.style.cssText="position:fixed;left:22px;bottom:22px;z-index:999;padding:10px 14px;border-radius:999px;border:1px solid #d8cbb8;background:#fffaf2;font-weight:700;cursor:pointer";
-rtlBtn.onclick=()=>{const ar=document.documentElement.dir!=="rtl";document.documentElement.dir=ar?"rtl":"ltr";document.documentElement.lang=ar?"ar":"en";rtlBtn.textContent=ar?"English":"عربي";};
-document.body.appendChild(rtlBtn);
