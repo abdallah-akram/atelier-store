@@ -991,7 +991,7 @@ document.querySelectorAll("footer a").forEach((a) => {
 // ELLIOT rebrand: monogram logo + name everywhere
 document.title = document.title.replace(/Atelier Store/g, "ELLIOT");
 document.querySelectorAll(".brand").forEach((brand) => {
-  brand.innerHTML = `<svg class="logo" viewBox="0 0 48 48" role="img" aria-label="ELLIOT logo"><circle cx="24" cy="24" r="21" fill="none" stroke="#26221d" stroke-width="1.8"/><path d="M31 14H18v20h13M18 24h10" fill="none" stroke="#26221d" stroke-width="2.8"/></svg><span style="letter-spacing:.3em;font-size:.82em">ELLIOT <em style="letter-spacing:.1em">Store</em></span>`;
+  brand.innerHTML = `<svg class="logo" viewBox="0 0 48 48" role="img" aria-label="ELLIOT logo"><circle cx="24" cy="24" r="21" fill="none" stroke="#26221d" stroke-width="1.8"/><path d="M31 14H18v20h13M18 24h10" fill="none" stroke="#26221d" stroke-width="2.8"/></svg><span style="letter-spacing:.3em;font-size:.82em;display:inline-flex;align-items:center">ELLIOT&nbsp;STORE</span>`;
 });
 const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 const nodes = [];
