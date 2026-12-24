@@ -1693,3 +1693,6 @@ img{max-width:100%}
 .products .product{max-width:420px}
 .size-select{padding:10px;border:1px solid #e4d8c4;border-radius:10px;background:#fffaf2;font:inherit}
 .pactions{display:flex;gap:8px;flex-wrap:wrap}
+
+#checkoutBtn{position:sticky;bottom:0;z-index:5}
+@media(max-width:700px){.nav{padding:8px 14px!important}.brand span{font-size:15px!important}.page-menu{gap:10px!important;font-size:11px!important}.cart-btn{padding:10px 14px!important;right:14px!important;bottom:14px!important}}

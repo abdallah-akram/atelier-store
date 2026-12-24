@@ -162,17 +162,17 @@ function productCard(p, i) {
   return `
     <article class="product" style="animation-delay:${Math.min(i, 12) * 40}ms">
       <div class="cover">
-        <img src="${esc(imgSrc(p.image))}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src=imgPrefix+'images/preview-placeholder2.jpg'" />
+        <a href="product.html?id=${p._id}"><img src="${esc(imgSrc(p.image))}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src=imgPrefix+'images/preview-placeholder2.jpg'" />
         <span class="cat">${esc(p.category)}</span><span class="rate">${p.rating ? starSvg + p.rating + (p.reviewsCount ? " (" + p.reviewsCount + ")" : "") : "No ratings yet"}</span>
       </div>
       <div class="pbody">
-        <div class="pname">${esc(p.name)}</div>
+        <div class="pname"><a href="product.html?id=${p._id}" style="color:inherit;text-decoration:none">${esc(p.name)}</a></div>
         <div class="pdesc">${esc(p.description || "Men's essential from our store.")}</div>
         <div class="prow"><span class="price">${Number(p.price).toLocaleString()} <small>EGP</small></span>
         <span class="stock ${p.stock <= 5 ? "low" : ""}">${p.stock === 0 ? "Out of stock" : p.stock <= 5 ? "Only " + p.stock + " left" : p.stock + " in stock"}</span></div>
         <div class="stockbar"><div class="${p.stock <= 5 ? "low" : ""}" style="width:${Math.min(p.stock * 2, 100)}%"></div></div>
         <div class="pactions">
-          <select class="size-select" id="size-${p._id}" aria-label="Size">${["Shoes"].includes(p.category) ? [40,41,42,43,44,45].map(s=>`<option>${s}</option>`).join("") : ["S","M","L","XL","XXL"].map(s=>`<option${s==="M"?" selected":""}>${s}</option>`).join("")}</select>
+          ${["Watches","Accessories","Bags","Ties"].includes(p.category) ? "" : `<select class="size-select" id="size-${p._id}" aria-label="Size">${(p.category==="Shoes"||/Shoe|Sneaker|Runner|Loafer|Oxford|Derby/.test(p.name)) ? [40,41,42,43,44,45].map(s=>`<option${s===42?" selected":""}>${s}</option>`).join("") : p.category==="Trousers" ? [30,32,34,36,38].map(s=>`<option${s===32?" selected":""}>${s}</option>`).join("") : ["S","M","L","XL","XXL"].map(s=>`<option${s==="M"?" selected":""}>${s}</option>`).join("")}</select>`}
           <button class="pbtn add" ${p.stock === 0 ? "disabled" : ""} onclick="addToCart('${p._id}')">${bagSvg}Add to cart</button>
           ${isAdmin ? `<button class="pbtn edit" onclick="editProduct('${p._id}')">Update</button><button class="pbtn del" onclick="askDelete('${p._id}')">${trashSvg}</button>` : ""}
         </div>
@@ -553,16 +553,16 @@ function renderCart() {
 }
 function addToCart(id) { const sizeEl=document.getElementById('size-'+id); const size=sizeEl?sizeEl.value:'';
   const p = allProducts.find((x) => x._id === id);
-  const item = cart.find((x) => x._id === id);
+  const item = cart.find((x) => x._id === id && (x.size||"") === size);
   if (item) {
     if (item.quantity >= p.stock) return toast("No more stock available");
     item.quantity++;
-  } else cart.push({ ...p, quantity: 1 });
+  } else cart.push({ ...p, size, quantity: 1 });
   renderCart();
   toast("Added to cart: " + p.name);
 }
 function changeQty(id, delta) {
-  const item = cart.find((x) => x._id === id);
+  const item = cart.find((x) => x._id === id && (x.size||"") === size);
   item.quantity += delta;
   if (item.quantity <= 0) cart = cart.filter((x) => x._id !== id);
   renderCart();
@@ -577,11 +577,6 @@ $("drawerOverlay").onclick = () => openCart(false);
 
 $("checkoutBtn").onclick = async () => {
   if (!cart.length) return toast("Your cart is empty");
-  if (!currentUser) {
-    toast("Log in or create an account to place your order");
-    location.href = imgPrefix + "account.html";
-    return;
-  }
   const delivery = {
     name: $("deliveryName").value.trim(),
     phone: $("deliveryPhone").value.trim(),
@@ -602,7 +597,8 @@ $("checkoutBtn").onclick = async () => {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      items: cart.map((i) => ({ productId: i._id, quantity: i.quantity })),
+      items: cart.map((i) => ({ productId: i._id, quantity: i.quantity, size: i.size || "" })),
+      paymentMethod: (document.getElementById("paymentMethod")||{}).value || "Cash on delivery",
       delivery,
     }),
   });
@@ -619,7 +615,7 @@ $("checkoutBtn").onclick = async () => {
     if ($(id)) $(id).value = "";
   renderCart();
   openCart(false);
-  toast("Order placed — " + fmt(data.total));
+  toast("Order #" + String(data._id).slice(-6).toUpperCase() + " placed — " + fmt(data.total) + " · " + (data.paymentMethod||"Cash on delivery")); sessionStorage.setItem("lastOrder", JSON.stringify({id:String(data._id).slice(-6).toUpperCase(), total:data.total}));
   showRatingCard();
   refresh();
 };
@@ -1033,7 +1029,15 @@ document.querySelectorAll("footer *").forEach((el) => {
 const drawer = document.querySelector(".cart-drawer, #cartDrawer");
 if (drawer && !document.getElementById("codNote")) {
   const cod = document.createElement("p"); cod.id = "codNote";
-  cod.textContent = "Payment: Cash on delivery";
+  cod.innerHTML = 'Payment method <select id="paymentMethod" style="width:100%;padding:11px;border:1px solid #e4d8c4;border-radius:10px;margin-top:6px"><option>Cash on delivery</option><option>InstaPay</option><option>Vodafone Cash</option><option>Fawry</option><option>Card</option></select><span style="display:block;font-weight:400;color:#6f6152;margin-top:8px">Shipping fee is shown above by governorate before you pay. Free over 5,000 EGP.</span>';
   cod.style.cssText = "font-weight:700;color:#b4552d;margin:10px 0";
   drawer.appendChild(cod);
 }
+
+if (!document.querySelector('meta[name="description"]')) {
+  const m=document.createElement("meta"); m.name="description";
+  m.content="ELLIOT STORE — men's clothing, suits, casual, sports, bags and accessories delivered across Egypt.";
+  document.head.appendChild(m);
+  const og=document.createElement("meta"); og.setAttribute("property","og:title"); og.content=document.title; document.head.appendChild(og);
+}
+document.querySelectorAll('a[href="trousers.html"],a[href="/trousers.html"]').forEach(a=>a.href="casual.html");
