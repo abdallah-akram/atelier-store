@@ -190,7 +190,29 @@ async function saveEdit(orderId) {
   showAccount();
 }
 async function cancelOrder(id) {
-  const reason = prompt("Why are you cancelling this order? (optional)") || "";
+  const reason = await new Promise((resolve) => {
+    const overlay = document.createElement("div");
+    overlay.style.cssText = "position:fixed;inset:0;background:rgba(24,16,10,.55);z-index:200;display:grid;place-items:center;padding:20px";
+    overlay.innerHTML = `
+      <div style="background:#fffaf2;border-radius:20px;padding:30px;max-width:420px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.35)">
+        <h2 style="font-family:Fraunces,Georgia,serif;margin:0 0 8px">Cancel this order?</h2>
+        <p style="color:#6f6152;margin:0 0 16px">Tell us why, so we can improve.</p>
+        <input id="cancelReasonInput" placeholder="Reason for cancelling" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #d8cbb8;border-radius:10px;font:inherit" />
+        <button id="cancelConfirm" style="width:100%;margin-top:16px;padding:13px;border:0;border-radius:10px;background:#b4552d;color:#fff;font:inherit;font-weight:700;cursor:pointer">Cancel order</button>
+        <button id="cancelBack" style="width:100%;margin-top:10px;border:0;background:none;color:#7d7466;cursor:pointer;font:inherit">Keep my order</button>
+      </div>`;
+    document.body.appendChild(overlay);
+    overlay.querySelector("#cancelConfirm").onclick = () => {
+      const value = overlay.querySelector("#cancelReasonInput").value;
+      overlay.remove();
+      resolve(value);
+    };
+    overlay.querySelector("#cancelBack").onclick = () => {
+      overlay.remove();
+      resolve(null);
+    };
+  });
+  if (reason === null) return;
   const res = await fetch("/api/my-orders/" + id + "/cancel", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
