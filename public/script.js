@@ -648,6 +648,8 @@ $("checkoutBtn").onclick = async () => {
 })();
 
 // ---------- Seed ----------
+// Sample-stock button belongs to the admin dashboard only
+if ($("seedBtn") && !location.pathname.startsWith("/admin")) $("seedBtn").remove();
 if ($("seedBtn"))
   $("seedBtn").onclick = async () => {
     const res = await fetch("/api/seed", { method: "POST" });
