@@ -59,5 +59,54 @@ async function load(){
     };
   });
 }
-load();
+load().then(()=>{/* custom dropdowns */ (site design, every select) ----------
+function enhanceSelect(sel) {
+  if (sel.classList.contains("enhanced")) return;
+  sel.classList.add("enhanced");
+  const wrap = document.createElement("div");
+  wrap.className = "custom-select";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "custom-select-btn";
+  const menu = document.createElement("div");
+  menu.className = "custom-select-menu";
+  const sync = () => {
+    btn.textContent = sel.options[sel.selectedIndex]?.textContent || "Choose";
+    menu.innerHTML = "";
+    [...sel.options].forEach((opt) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "custom-select-option" + (opt.selected ? " active" : "");
+      b.textContent = opt.textContent;
+      b.onclick = () => {
+        sel.value = opt.value;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        sel.dispatchEvent(new Event("input", { bubbles: true }));
+        wrap.classList.remove("open");
+        sync();
+      };
+      menu.appendChild(b);
+    });
+  };
+  btn.onclick = (e) => {
+    e.stopPropagation();
+    document.querySelectorAll(".custom-select.open").forEach((w) => {
+      if (w !== wrap) w.classList.remove("open");
+    });
+    wrap.classList.toggle("open");
+  };
+  sel.after(wrap);
+  wrap.append(btn, menu);
+  sel.addEventListener("change", sync);
+  sync();
+}
+function enhanceSelects() {
+  document.querySelectorAll("select").forEach(enhanceSelect);
+}
+enhanceSelects();
+new MutationObserver(enhanceSelects).observe(document.body, { childList: true, subtree: true });
+document.addEventListener("click", () =>
+  document.querySelectorAll(".custom-select.open").forEach((w) => w.classList.remove("open")),
+);
+});
 </script></body></html>
