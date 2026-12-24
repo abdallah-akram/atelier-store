@@ -29,8 +29,8 @@ const crypto = require("crypto");
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || "admin";
 // Stable across serverless instances/restarts so logins survive refresh
-const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex");
-if (!process.env.SESSION_SECRET) console.warn("SESSION_SECRET not set");
+const SESSION_SECRET = process.env.SESSION_SECRET;
+if (!SESSION_SECRET) throw new Error("SESSION_SECRET environment variable is required");
 const sign = (v) =>
   crypto.createHmac("sha256", SESSION_SECRET).update(v).digest("hex");
 const makeToken = () => {
