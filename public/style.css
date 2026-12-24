@@ -1670,3 +1670,5 @@ img{max-width:100%}
 .cart-btn{position:fixed!important;top:auto!important;right:22px!important;bottom:22px!important;left:auto!important}
 .back-arrow{position:fixed!important;top:96px!important;left:22px!important;bottom:auto!important;z-index:95!important}
 @media(max-width:820px){.back-arrow{top:170px!important;left:14px!important}}
+.nav-inner{padding-left:30px}
+@media(max-width:820px){.nav-inner{padding-left:18px}}
