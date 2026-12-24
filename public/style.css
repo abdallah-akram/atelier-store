@@ -1625,3 +1625,12 @@ footer .footer-bottom span:first-child,footer .footer-bottom p:first-child{font-
 
 .order-status{height:auto!important;align-self:flex-start;padding:8px 10px}
 .order-line{align-items:flex-start}
+.custom-select{position:relative;width:100%}
+.custom-select-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid #d8cbb8;border-radius:10px;background:#fffaf2;color:#2b211a;font:inherit;cursor:pointer;text-align:left}
+.custom-select-btn::after{content:"▾";color:#b4552d;font-size:13px}
+.custom-select-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:130;background:#fffaf2;border:1px solid #e4d8c4;border-radius:12px;box-shadow:0 18px 40px rgba(24,16,10,.18);padding:6px;max-height:280px;overflow:auto;display:none}
+.custom-select.open .custom-select-menu{display:block}
+.custom-select-option{width:100%;text-align:left;padding:10px 12px;border:0;border-radius:8px;background:transparent;font:inherit;cursor:pointer;color:#2b211a}
+.custom-select-option:hover{background:#f3ead9}
+.custom-select-option.active{background:#b4552d;color:#fff}
+select.enhanced{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
