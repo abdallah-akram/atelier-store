@@ -439,6 +439,7 @@ app.post("/api/my-orders/:id/cancel", async (req, res) => {
   if (Date.now() - new Date(order.createdAt).getTime() > 2 * 60 * 60 * 1000)
     return res.status(400).json({ error: "Cancellation window (2 hours) has passed. Please contact support." });
   order.status = "cancelled";
+  order.cancelReason = String(req.body.reason || "").slice(0, 300);
   await order.save();
   for (const i of order.items)
     await Product.findByIdAndUpdate(i.product, { $inc: { stock: i.quantity } });

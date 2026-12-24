@@ -60,6 +60,7 @@ const orderSchema = new mongoose.Schema(
       },
     ],
     total: { type: Number, required: true },
+    cancelReason: { type: String, default: "" },
     status: {
       type: String,
       enum: ["pending", "shipped", "delivered", "cancelled"],
