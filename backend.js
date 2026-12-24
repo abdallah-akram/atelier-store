@@ -609,6 +609,7 @@ async function renameCatalogue() {
   }
 }
 app.post("/api/seed", requireAdmin, async (req, res) => {
+  await renameCatalogue();
   const sample = require("./mens-catalog.json");
   const count = await Product.countDocuments();
   if (count > 0) {
