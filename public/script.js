@@ -1,6 +1,18 @@
 let editingId = null;
 let allProducts = [];
+// Cart survives moving between section pages
 let cart = [];
+try {
+  cart = JSON.parse(localStorage.getItem("atelier-cart") || "[]");
+  if (!Array.isArray(cart)) cart = [];
+} catch {
+  cart = [];
+}
+const saveCart = () => {
+  try {
+    localStorage.setItem("atelier-cart", JSON.stringify(cart));
+  } catch {}
+};
 let activeCategory = ["Home", "Dashboard"].includes(document.body.dataset.page)
   ? "All"
   : document.body.dataset.page || "All";
@@ -466,6 +478,7 @@ $("modalConfirm").onclick = async () => {
 
 // ---------- Cart ----------
 function renderCart() {
+  saveCart();
   $("cartCount").textContent = cart.reduce((a, i) => a + i.quantity, 0);
   $("cartTotal").textContent = fmt(
     cart.reduce((a, i) => a + i.price * i.quantity, 0),
