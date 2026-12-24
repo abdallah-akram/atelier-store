@@ -526,8 +526,8 @@ app.post("/api/site-rating", async (req, res) => {
   const userId = currentUserId(req);
   if (!userId) return res.status(401).json({ error: "Not logged in" });
   const stars = Number(req.body.stars);
-  if (!Number.isInteger(stars) || stars < 1 || stars > 5)
-    return res.status(400).json({ error: "Choose 1 to 5 stars" });
+  if (!(stars >= 0.5 && stars <= 5 && Number.isInteger(stars * 2)))
+    return res.status(400).json({ error: "Choose 0.5 to 5 stars" });
   await SiteRating.create({
     user: userId,
     stars,
