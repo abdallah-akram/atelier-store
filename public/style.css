@@ -1677,3 +1677,9 @@ img{max-width:100%}
 .brand span{display:inline-flex;align-items:center;line-height:1}
 
 .brand{gap:8px!important}.brand .logo{width:40px;height:40px;flex:none}.brand span{line-height:1!important;transform:translateY(1px)}
+
+.custom-select{position:relative}
+.custom-select-menu{position:absolute!important;top:calc(100% + 6px)!important;bottom:auto!important;left:0;right:0;max-height:240px;overflow-y:auto;background:#fffaf2;border:1px solid #e4d8c4;border-radius:14px;box-shadow:0 18px 40px rgba(60,40,20,.18);z-index:1000;padding:6px}
+.custom-select-option{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:9px;font:inherit;cursor:pointer}
+.custom-select-option:hover{background:#f3ead9}
+.custom-select-option.active{background:#b4552d;color:#fff}
