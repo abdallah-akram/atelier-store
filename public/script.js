@@ -618,8 +618,16 @@ $("checkoutBtn").onclick = async () => {
       if (user) {
         cartKey = "atelier-cart-" + user.id;
         const own = readCart(cartKey);
-        // First login with a guest cart: keep what they picked
-        cart = own.length ? own : cart;
+        // Merge the guest cart into the account cart so nothing is lost
+        for (const item of cart) {
+          const existing = own.find((x) => x._id === item._id);
+          if (existing) existing.quantity += item.quantity;
+          else own.push(item);
+        }
+        cart = own;
+        try {
+          localStorage.removeItem("atelier-cart-guest");
+        } catch {}
         if ($("deliveryName")) $("deliveryName").value = user.name || "";
         if ($("deliveryPhone")) $("deliveryPhone").value = user.phone || "";
         if ($("deliveryAddress"))

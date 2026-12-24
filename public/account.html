@@ -2,7 +2,7 @@
 .auth-hero{position:relative;min-height:calc(100vh - 72px);display:grid;place-items:center;padding:48px 20px;background:url("images/hero-formal.jpg") center/cover no-repeat}
 .auth-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,16,10,.78),rgba(24,16,10,.45) 55%,rgba(24,16,10,.25))}
 .auth-shell{position:relative;width:min(1020px,100%);display:grid;grid-template-columns:1.05fr .95fr;background:#fffaf2;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-.auth-photo{position:relative;min-height:560px;background:url("images/hero-semi-formal.jpg") center/cover no-repeat}
+.auth-photo{position:relative;min-height:560px;background:url("images/hero-semi-formal.jpg") center 12%/cover no-repeat}
 .auth-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(24,16,10,.82))}
 .auth-photo-copy{position:absolute;left:34px;right:34px;bottom:32px;z-index:1;color:#fff}
 .auth-photo-copy h2{font-family:Fraunces,Georgia,serif;font-size:38px;line-height:1.1;margin:0 0 10px}
@@ -117,7 +117,7 @@ async function authPost(url, body) {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const data = await res.json();
   if (!res.ok) return toast(data.error || "Something went wrong");
-  location.reload();
+  location.href = "index.html";
 }
 $id("registerForm").addEventListener("submit", (e) => {
   e.preventDefault();
