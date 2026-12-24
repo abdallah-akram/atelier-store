@@ -7,6 +7,17 @@ const { Product, Order } = require("./models");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+let dbReady = null;
+app.use("/api", async (req, res, next) => {
+  try {
+    if (!dbReady) dbReady = connectDB();
+    await dbReady;
+    next();
+  } catch (err) {
+    dbReady = null;
+    res.status(500).json({ error: "Database connection failed" });
+  }
+});
 
 // The 5mb limit lets the dashboard upload a product image from the device
 app.use(express.json({ limit: "5mb" }));
@@ -261,4 +272,5 @@ async function main() {
   }
 }
 
-main();
+if (require.main === module) main();
+module.exports = app;
