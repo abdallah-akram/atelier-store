@@ -93,7 +93,6 @@
     </form>
     <div id="ordersBlock"><h2 style="font-family:Fraunces,Georgia,serif">My orders & transactions</h2>
     <div id="myOrders"><p class="muted">No orders yet.</p></div></div>
-    <button class="btn btn-solid" id="logoutBtn" style="margin-top:20px">Log out</button>
   </div>
 </div>
 </section>
@@ -260,11 +259,6 @@ $id("loginForm").addEventListener("submit", (e) => {
   e.preventDefault();
   authPost("/api/auth/login", { email: $id("loginEmail").value, password: $id("loginPassword").value });
 });
-$id("logoutBtn").addEventListener("click", async () => {
-  await fetch("/api/auth/logout", { method: "POST" });
-  try { Object.keys(localStorage).filter(k=>k.startsWith("atelier-delivery")).forEach(k=>localStorage.removeItem(k)); } catch {}
-  location.reload();
-});
 $id("showRegister").addEventListener("click", () => {
   $id("loginForm").style.display = "none";
   $id("registerForm").style.display = "grid";
@@ -322,7 +316,17 @@ document.getElementById("avatarFile")?.addEventListener("change", (e) => {
     pendingAvatar = canvas.toDataURL("image/jpeg", 0.85);
     document.getElementById("profileAvatar").innerHTML =
       `<img src="${pendingAvatar}" style="width:100%;height:100%;object-fit:cover">`;
-    toast("Photo ready — press Save profile");
+    fetch("/api/auth/profile", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: document.getElementById("profileName").value,
+        phone: document.getElementById("profilePhone").value,
+        address: document.getElementById("profileAddress").value,
+        city: document.getElementById("profileCity").value,
+        avatar: pendingAvatar,
+      }),
+    }).then((res) => toast(res.ok ? "Photo saved" : "Could not save photo"));
   };
   img.src = URL.createObjectURL(file);
 });
