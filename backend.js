@@ -188,6 +188,7 @@ const publicUser = (u) => ({
   phone: u.phone,
   address: u.address,
   city: u.city,
+  avatar: u.avatar || "",
 });
 
 app.post("/api/auth/register", async (req, res) => {
@@ -252,6 +253,8 @@ app.patch("/api/auth/profile", async (req, res) => {
   user.phone = String(req.body.phone || "").trim();
   user.address = String(req.body.address || "").trim();
   user.city = String(req.body.city || "").trim();
+  if (typeof req.body.avatar === "string" && req.body.avatar.length < 300000)
+    user.avatar = req.body.avatar;
   if (req.body.newPassword) {
     if (!checkPassword(req.body.currentPassword || "", user.passwordHash))
       return res.status(401).json({ error: "Current password is wrong" });

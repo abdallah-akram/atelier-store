@@ -44,6 +44,7 @@ const orderSchema = new mongoose.Schema(
       phone: { type: String, default: "" },
       address: { type: String, default: "" },
       city: { type: String, default: "" },
+    avatar: { type: String, default: "" },
       notes: { type: String, default: "" },
     },
     subtotal: { type: Number, default: 0 },
