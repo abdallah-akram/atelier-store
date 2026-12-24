@@ -647,6 +647,13 @@ $("checkoutBtn").onclick = async () => {
       const link = $("accountLink");
       if (link)
         link.textContent = user ? "Hi, " + user.name.split(" ")[0] : "Account";
+      // Admin session takes the header name when signed in as admin
+      fetch("/api/admin/me")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((admin) => {
+          if (admin && link) link.textContent = "Hi, " + admin.username;
+        })
+        .catch(() => {});
       if (user) {
         cartKey = "atelier-cart-" + user.id;
         const own = readCart(cartKey);
