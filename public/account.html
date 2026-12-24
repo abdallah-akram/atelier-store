@@ -12,7 +12,7 @@
 .auth-panel h1{font-family:Fraunces,Georgia,serif;font-size:36px;margin:0 0 8px}
 .auth-sub{color:#6f6152;margin:0 0 24px;line-height:1.6}
 .auth-panel form{display:grid;gap:12px}
-.auth-panel input{padding:13px 14px;border:1px solid #d8cbb8;border-radius:10px;background:#fff;font:inherit;width:100%;box-sizing:border-box}
+.auth-panel input,.auth-panel select{padding:13px 14px;border:1px solid #d8cbb8;border-radius:10px;background:#fff;font:inherit;width:100%;box-sizing:border-box}
 .auth-panel input:focus{outline:2px solid #b4552d33;border-color:#b4552d}
 .auth-switch{margin-top:20px;color:#6f6152;text-align:center}
 .auth-switch button{background:none;border:0;color:#b4552d;font:inherit;font-weight:700;cursor:pointer;padding:0}
@@ -65,6 +65,20 @@
     <h1 id="accountHello">My account</h1>
     <p class="auth-sub" id="accountEmail"></p>
     <p class="auth-sub" id="accountDelivery"></p>
+    <h2 style="font-family:Fraunces,Georgia,serif">My profile</h2>
+    <form id="profileForm" style="display:grid;gap:10px;margin-bottom:26px">
+      <input id="profileName" placeholder="Full name" required />
+      <input id="profileEmail" placeholder="Email" disabled />
+      <input id="profilePhone" placeholder="Phone number" />
+      <input id="profileAddress" placeholder="Delivery address" />
+      <select id="profileCity">
+        <option>Cairo &amp; Giza</option><option>Alexandria</option><option>Delta</option>
+        <option>Upper Egypt</option><option>Sinai &amp; Red Sea</option><option>Other</option>
+      </select>
+      <input id="profileCurrentPassword" type="password" placeholder="Current password (only to change password)" />
+      <input id="profileNewPassword" type="password" placeholder="New password (leave empty to keep current)" />
+      <button class="btn btn-solid" style="padding:12px;border-radius:9px">Save profile</button>
+    </form>
     <h2 style="font-family:Fraunces,Georgia,serif">Track my orders</h2>
     <div id="myOrders"><p class="muted">No orders yet.</p></div>
     <button class="btn btn-solid" id="logoutBtn" style="margin-top:20px">Log out</button>
@@ -105,6 +119,11 @@ async function showAccount() {
   $id("accountPanel").style.display = "flex";
   $id("accountHello").textContent = "Hi, " + user.name;
   $id("accountEmail").textContent = user.email + (user.phone ? " · " + user.phone : "");
+  $id("profileName").value = user.name || "";
+  $id("profileEmail").value = user.email || "";
+  $id("profilePhone").value = user.phone || "";
+  $id("profileAddress").value = user.address || "";
+  if (user.city) $id("profileCity").value = user.city;
   $id("accountDelivery").textContent =
     user.address ? "Delivery: " + user.address + ", " + user.city : "No delivery address saved yet.";
   const orders = await (await fetch("/api/my-orders")).json();
@@ -129,10 +148,46 @@ async function showAccount() {
         </div>${track}
         ${o.status==="pending" && Date.now()-new Date(o.createdAt).getTime() < 2*60*60*1000
           ? `<button class="btn" style="margin-top:12px;border:1px solid #b4552d;color:#b4552d;background:#fff;padding:10px 16px;border-radius:9px;cursor:pointer" onclick="cancelOrder('${o._id}')">Cancel order</button>
-             <small style="display:block;margin-top:6px;color:#7d7466">You can cancel within 2 hours of ordering.</small>`
+             <small style="display:block;margin-top:6px;color:#7d7466">You can edit or cancel within 2 hours of ordering. After that, contact support.</small>
+             <div style="margin-top:10px;display:grid;gap:8px">
+               ${o.items.map(i=>`<div style="display:flex;align-items:center;gap:10px">
+                 ${i.image?`<img src="${i.image}" style="width:56px;height:42px;object-fit:cover;border-radius:8px">`:""}
+                 <span style="flex:1">${i.name}</span>
+                 <button onclick="editQty('${o._id}','${i.product}',-1)" style="width:30px;height:30px;border-radius:8px;border:1px solid #d8cbb8;background:#fff;cursor:pointer">−</button>
+                 <strong id="qty-${o._id}-${i.product}">${i.quantity}</strong>
+                 <button onclick="editQty('${o._id}','${i.product}',1)" style="width:30px;height:30px;border-radius:8px;border:1px solid #d8cbb8;background:#fff;cursor:pointer">+</button>
+               </div>`).join("")}
+               <button class="btn btn-solid" style="padding:11px;border-radius:9px" onclick="saveEdit('${o._id}')">Save changes</button>
+             </div>`
           : o.status==="pending" ? `<small style="display:block;margin-top:10px;color:#7d7466">To cancel now, please contact support.</small>` : ""}
         </div>`;
     }).join("");
+}
+const editState = {};
+function editQty(orderId, productId, delta) {
+  const el = document.getElementById("qty-" + orderId + "-" + productId);
+  const next = Math.max(0, Number(el.textContent) + delta);
+  el.textContent = next;
+  (editState[orderId] ||= {})[productId] = next;
+}
+async function saveEdit(orderId) {
+  const changes = editState[orderId] || {};
+  if (!Object.keys(changes).length) return toast("No changes yet");
+  const orders = await (await fetch("/api/my-orders")).json();
+  const order = orders.find((o) => o._id === orderId);
+  const items = order.items.map((i) => ({
+    productId: i.product,
+    quantity: changes[i.product] !== undefined ? changes[i.product] : i.quantity,
+  }));
+  const res = await fetch("/api/my-orders/" + orderId + "/edit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ items }),
+  });
+  const data = await res.json();
+  if (!res.ok) return toast(data.error || "Could not save changes");
+  toast("Order updated");
+  showAccount();
 }
 async function cancelOrder(id) {
   const reason = prompt("Why are you cancelling this order? (optional)") || "";
@@ -185,3 +240,24 @@ $id("showLogin").addEventListener("click", () => {
 showAccount();
 </script>
 </body></html>
+
+<script>
+document.getElementById("profileForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const v = (id) => document.getElementById(id).value;
+  const res = await fetch("/api/auth/profile", {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: v("profileName"), phone: v("profilePhone"),
+      address: v("profileAddress"), city: v("profileCity"),
+      currentPassword: v("profileCurrentPassword"),
+      newPassword: v("profileNewPassword"),
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) return toast(data.error || "Could not save profile");
+  toast("Profile saved");
+  showAccount();
+});
+</script>
