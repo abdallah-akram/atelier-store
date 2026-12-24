@@ -1664,3 +1664,6 @@ img{max-width:100%}
   .orders-wrap{padding:24px 14px 50px!important}
   .order-head{flex-direction:column}
 }
+.brand{font-size:clamp(17px,2.4vw,25px)}
+.brand span{display:inline!important}
+@media(max-width:520px){.brand{font-size:17px;gap:7px}.logo{width:30px}}
