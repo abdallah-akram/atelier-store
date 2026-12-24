@@ -997,7 +997,7 @@ const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 const nodes = [];
 while (walker.nextNode()) nodes.push(walker.currentNode);
 nodes.forEach((n) => {
-  if (n.nodeValue.includes("Atelier Store")) n.nodeValue = n.nodeValue.replace(/Atelier Store/g, "ELLIOT");
+  if (n.nodeValue.includes("Atelier")) n.nodeValue = n.nodeValue.replace(/Atelier ?Store/g, "ELLIOT STORE").replace(/AtelierStore/g, "ELLIOT STORE");
   if (n.nodeValue.includes("support@atelierstore.example")) n.nodeValue = n.nodeValue.replace(/support@atelierstore\.example/g, "support@elliot.example");
 });
 document.querySelectorAll('a[href^="mailto:support@"]').forEach((a) => { a.href = "mailto:support@elliot.example"; });
