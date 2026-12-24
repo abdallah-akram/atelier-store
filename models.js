@@ -63,6 +63,7 @@ const orderSchema = new mongoose.Schema(
       },
     ],
     total: { type: Number, required: true },
+    paymentMethod: { type: String, default: "Cash on delivery" },
     cancelReason: { type: String, default: "" },
     status: {
       type: String,

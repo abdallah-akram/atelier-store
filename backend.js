@@ -396,17 +396,12 @@ app.get("/api/stats", requireAdmin, async (req, res) => {
 // ---------- Orders API (Checkout) ----------
 app.post("/api/orders", async (req, res) => {
   const userId = currentUserId(req);
-  if (!userId)
-    return res
-      .status(401)
-      .json({ error: "Please log in or create an account first" });
-  const user = await User.findById(userId);
-  if (!user) return res.status(401).json({ error: "Please log in again" });
+  const user = userId ? await User.findById(userId) : null;
   const { items } = req.body;
   const delivery = req.body.delivery || {};
   const customer = {
-    name: String(delivery.name || user.name || "").trim(),
-    email: user.email,
+    name: String(delivery.name || (user && user.name) || "").trim(),
+    email: user ? user.email : String(delivery.email || "").trim(),
     phone: String(delivery.phone || "").trim(),
     phone2: String(delivery.phone2 || "").trim(),
     address: String(delivery.address || "").trim(),
@@ -425,13 +420,13 @@ app.post("/api/orders", async (req, res) => {
     const qty = Number(item && item.quantity);
     if (!item || !item.productId || !Number.isInteger(qty) || qty < 1 || qty > 99)
       return res.status(400).json({ error: "Invalid quantity" });
-    wanted.set(String(item.productId), (wanted.get(String(item.productId)) || 0) + qty);
+    wanted.set(String(item.productId) + "|" + String(item.size || ""), { productId: String(item.productId), size: String(item.size || ""), quantity: ((wanted.get(String(item.productId) + "|" + String(item.size || "")) || {}).quantity || 0) + qty });
   }
   const taken = [];
   try {
     let total = 0;
     const orderItems = [];
-    for (const [productId, quantity] of wanted) {
+    for (const { productId, size, quantity } of wanted.values()) {
       // Atomic: only decrement when enough stock exists (no overselling)
       const product = await Product.findOneAndUpdate(
         { _id: productId, stock: { $gte: quantity } },
@@ -447,23 +442,19 @@ app.post("/api/orders", async (req, res) => {
         image: product.image,
         price: product.price,
         quantity,
+        size,
       });
     }
     const fee = shippingFee(customer.city, total);
     const order = await Order.create({
-      user: user._id,
+      user: user ? user._id : undefined,
+      paymentMethod: String(req.body.paymentMethod || "Cash on delivery"),
       customer,
       items: orderItems,
       subtotal: total,
       shippingFee: fee,
       total: total + fee,
     });
-    // Remember delivery details for the next order
-    user.phone = customer.phone;
-    user.phone2 = customer.phone2;
-    user.address = customer.address;
-    user.city = customer.city;
-    await user.save();
     res.status(201).json(order);
   } catch (err) {
     // Roll back any stock already taken
@@ -522,7 +513,7 @@ app.post("/api/my-orders/:id/edit", async (req, res) => {
   try {
     let total = 0;
     const items = [];
-    for (const [productId, quantity] of wanted) {
+    for (const { productId, size, quantity } of wanted.values()) {
       const product = await Product.findOneAndUpdate(
         { _id: productId, stock: { $gte: quantity } },
         { $inc: { stock: -quantity } },
@@ -609,6 +600,14 @@ app.patch("/api/orders/:id/status", requireAdmin, async (req, res) => {
 });
 
 // ---------- Seed sample products ----------
+async function renameCatalogue() {
+  const all = await Product.find();
+  for (const p of all) {
+    const name = p.name.replace(/Instagram Suit Look (\d+)/, "Premium Suit Look $1").replace(/Formal Instagram Look (\d+)/, "Formal Suit Look $1").replace(/Zara /g, "").replace(/Instagram /g, "");
+    const description = (p.description || "").replace(/ from the Zara Man collection/g, "").replace(/Zara Man /g, "").replace(/Zara /g, "").replace(/Instagram /g, "");
+    if (name !== p.name || description !== p.description) { p.name = name; p.description = description; await p.save(); }
+  }
+}
 app.post("/api/seed", requireAdmin, async (req, res) => {
   const sample = require("./mens-catalog.json");
   const count = await Product.countDocuments();

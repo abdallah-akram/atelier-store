@@ -2920,7 +2920,7 @@
     "reviewsCount": 179
   },
   {
-    "name": "Instagram Suit Look 1",
+    "name": "Premium Suit Look 1",
     "category": "Suits",
     "price": 4590,
     "stock": 15,
@@ -2930,7 +2930,7 @@
     "reviewsCount": 111
   },
   {
-    "name": "Instagram Suit Look 2",
+    "name": "Premium Suit Look 2",
     "category": "Suits",
     "price": 5540,
     "stock": 25,
@@ -2940,7 +2940,7 @@
     "reviewsCount": 147
   },
   {
-    "name": "Instagram Suit Look 3",
+    "name": "Premium Suit Look 3",
     "category": "Suits",
     "price": 5690,
     "stock": 8,
@@ -2950,7 +2950,7 @@
     "reviewsCount": 24
   },
   {
-    "name": "Instagram Suit Look 4",
+    "name": "Premium Suit Look 4",
     "category": "Suits",
     "price": 5840,
     "stock": 21,
@@ -2960,7 +2960,7 @@
     "reviewsCount": 32
   },
   {
-    "name": "Instagram Suit Look 5",
+    "name": "Premium Suit Look 5",
     "category": "Suits",
     "price": 5990,
     "stock": 18,
@@ -2970,7 +2970,7 @@
     "reviewsCount": 71
   },
   {
-    "name": "Instagram Suit Look 6",
+    "name": "Premium Suit Look 6",
     "category": "Suits",
     "price": 6140,
     "stock": 7,
@@ -2980,7 +2980,7 @@
     "reviewsCount": 25
   },
   {
-    "name": "Instagram Suit Look 7",
+    "name": "Premium Suit Look 7",
     "category": "Suits",
     "price": 6290,
     "stock": 23,
@@ -2990,7 +2990,7 @@
     "reviewsCount": 67
   },
   {
-    "name": "Instagram Suit Look 8",
+    "name": "Premium Suit Look 8",
     "category": "Suits",
     "price": 6440,
     "stock": 25,
@@ -3000,7 +3000,7 @@
     "reviewsCount": 25
   },
   {
-    "name": "Formal Instagram Look 9",
+    "name": "Formal Suit Look 9",
     "category": "Suits",
     "price": 6540,
     "stock": 19,
@@ -3010,7 +3010,7 @@
     "reviewsCount": 78
   },
   {
-    "name": "Formal Instagram Look 10",
+    "name": "Formal Suit Look 10",
     "category": "Suits",
     "price": 6640,
     "stock": 9,
@@ -3020,7 +3020,7 @@
     "reviewsCount": 183
   },
   {
-    "name": "Formal Instagram Look 11",
+    "name": "Formal Suit Look 11",
     "category": "Suits",
     "price": 6790,
     "stock": 5,
@@ -3030,7 +3030,7 @@
     "reviewsCount": 128
   },
   {
-    "name": "Formal Instagram Look 12",
+    "name": "Formal Suit Look 12",
     "category": "Suits",
     "price": 6890,
     "stock": 24,
@@ -3040,7 +3040,7 @@
     "reviewsCount": 151
   },
   {
-    "name": "Formal Instagram Look 13",
+    "name": "Formal Suit Look 13",
     "category": "Suits",
     "price": 6990,
     "stock": 24,
@@ -3050,7 +3050,7 @@
     "reviewsCount": 196
   },
   {
-    "name": "Formal Instagram Look 14",
+    "name": "Formal Suit Look 14",
     "category": "Suits",
     "price": 7140,
     "stock": 17,
@@ -3060,7 +3060,7 @@
     "reviewsCount": 125
   },
   {
-    "name": "Formal Instagram Look 15",
+    "name": "Formal Suit Look 15",
     "category": "Suits",
     "price": 7240,
     "stock": 28,
@@ -3070,7 +3070,7 @@
     "reviewsCount": 53
   },
   {
-    "name": "Formal Instagram Look 16",
+    "name": "Formal Suit Look 16",
     "category": "Suits",
     "price": 7390,
     "stock": 12,
@@ -3164,7 +3164,7 @@
     "category": "Jackets",
     "price": 2290,
     "stock": 28,
-    "description": "Technical Bomber Jacket from the Zara Man collection, premium menswear finish.",
+    "description": "Technical Bomber Jacket, premium menswear finish.",
     "image": "images/jackets/zara-1-u.jpg",
     "rating": 5.0,
     "reviewsCount": 30
@@ -3174,7 +3174,7 @@
     "category": "Jackets",
     "price": 5390,
     "stock": 11,
-    "description": "Wool Leather Collar Jacket from the Zara Man collection, premium menswear finish.",
+    "description": "Wool Leather Collar Jacket, premium menswear finish.",
     "image": "images/jackets/zara-2-u.jpg",
     "rating": 4.3,
     "reviewsCount": 39
@@ -3184,7 +3184,7 @@
     "category": "Trousers",
     "price": 2340,
     "stock": 14,
-    "description": "Basic Loose Jogger Trousers from the Zara Man collection, premium menswear finish.",
+    "description": "Basic Loose Jogger Trousers, premium menswear finish.",
     "image": "images/trousers/zara-3-u.jpg",
     "rating": 4.5,
     "reviewsCount": 8
@@ -3194,7 +3194,7 @@
     "category": "Trousers",
     "price": 2290,
     "stock": 40,
-    "description": "Basic Slim Fit Jeans from the Zara Man collection, premium menswear finish.",
+    "description": "Basic Slim Fit Jeans, premium menswear finish.",
     "image": "images/trousers/zara-4-u.jpg",
     "rating": 4.4,
     "reviewsCount": 10
@@ -3204,7 +3204,7 @@
     "category": "Suits",
     "price": 8290,
     "stock": 35,
-    "description": "Double Breasted Suit Blazer from the Zara Man collection, premium menswear finish.",
+    "description": "Double Breasted Suit Blazer, premium menswear finish.",
     "image": "images/suits/zara-5-u.jpg",
     "rating": 4.5,
     "reviewsCount": 20
@@ -3214,7 +3214,7 @@
     "category": "Suits",
     "price": 8290,
     "stock": 13,
-    "description": "Pinstripe Suit Blazer from the Zara Man collection, premium menswear finish.",
+    "description": "Pinstripe Suit Blazer, premium menswear finish.",
     "image": "images/suits/zara-6-u.jpg",
     "rating": 4.6,
     "reviewsCount": 8
@@ -3224,7 +3224,7 @@
     "category": "Jackets",
     "price": 5390,
     "stock": 15,
-    "description": "Wool Belted Coat from the Zara Man collection, premium menswear finish.",
+    "description": "Wool Belted Coat, premium menswear finish.",
     "image": "images/jackets/zara-7-u.jpg",
     "rating": 5.0,
     "reviewsCount": 45
@@ -3234,7 +3234,7 @@
     "category": "Jackets",
     "price": 5390,
     "stock": 11,
-    "description": "Technical Parka Hoodie from the Zara Man collection, premium menswear finish.",
+    "description": "Technical Parka Hoodie, premium menswear finish.",
     "image": "images/jackets/zara-8-u.jpg",
     "rating": 4.7,
     "reviewsCount": 30
@@ -3244,7 +3244,7 @@
     "category": "T-Shirts",
     "price": 1240,
     "stock": 11,
-    "description": "Technical Training T-Shirt from the Zara Man collection, premium menswear finish.",
+    "description": "Technical Training T-Shirt, premium menswear finish.",
     "image": "images/t-shirts/zara-9-u.jpg",
     "rating": 5.0,
     "reviewsCount": 7
@@ -3254,7 +3254,7 @@
     "category": "T-Shirts",
     "price": 1240,
     "stock": 16,
-    "description": "Basic Medium Weight T-Shirt from the Zara Man collection, premium menswear finish.",
+    "description": "Basic Medium Weight T-Shirt, premium menswear finish.",
     "image": "images/t-shirts/zara-10-u.jpg",
     "rating": 4.4,
     "reviewsCount": 14
@@ -3264,7 +3264,7 @@
     "category": "Suits",
     "price": 5690,
     "stock": 15,
-    "description": "Dynamic Slim Suit Blazer from the Zara Man collection, premium menswear finish.",
+    "description": "Dynamic Slim Suit Blazer, premium menswear finish.",
     "image": "images/suits/zara-11-u.jpg",
     "rating": 4.7,
     "reviewsCount": 40
@@ -3274,7 +3274,7 @@
     "category": "Jackets",
     "price": 5390,
     "stock": 19,
-    "description": "Faux Fur Bomber Jacket from the Zara Man collection, premium menswear finish.",
+    "description": "Faux Fur Bomber Jacket, premium menswear finish.",
     "image": "images/jackets/zara-12-u.jpg",
     "rating": 4.3,
     "reviewsCount": 41
@@ -3284,7 +3284,7 @@
     "category": "Jackets",
     "price": 5390,
     "stock": 20,
-    "description": "Satin Padded Jacket from the Zara Man collection, premium menswear finish.",
+    "description": "Satin Padded Jacket, premium menswear finish.",
     "image": "images/jackets/zara-13-u.jpg",
     "rating": 4.5,
     "reviewsCount": 40
@@ -3294,7 +3294,7 @@
     "category": "Jackets",
     "price": 4990,
     "stock": 12,
-    "description": "Leather Effect Jacket from the Zara Man collection, premium menswear finish.",
+    "description": "Leather Effect Jacket, premium menswear finish.",
     "image": "images/jackets/zara-14-u.jpg",
     "rating": 4.7,
     "reviewsCount": 44
@@ -3304,7 +3304,7 @@
     "category": "Jackets",
     "price": 4990,
     "stock": 21,
-    "description": "Cropped Denim Jacket from the Zara Man collection, premium menswear finish.",
+    "description": "Cropped Denim Jacket, premium menswear finish.",
     "image": "images/jackets/zara-15-u.jpg",
     "rating": 4.6,
     "reviewsCount": 39
@@ -3314,7 +3314,7 @@
     "category": "Hoodies",
     "price": 2340,
     "stock": 35,
-    "description": "Wool Regular Jumper from the Zara Man collection, premium menswear finish.",
+    "description": "Wool Regular Jumper, premium menswear finish.",
     "image": "images/hoodies/zara-16-u.jpg",
     "rating": 4.8,
     "reviewsCount": 34
