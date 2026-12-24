@@ -55,7 +55,7 @@ async function load(){
         <strong>#${String(o._id).slice(-6).toUpperCase()}</strong> · ${new Date(o.createdAt).toLocaleString()}<br>
         ${esc(o.customer?.email)}<br>
         <strong>${esc(o.customer?.name)}</strong><br>
-        ${esc(o.customer?.phone)}<br>
+        ${esc(o.customer?.phone)}${o.customer?.phone2 ? " / " + esc(o.customer.phone2) : ""}<br>
         <span class="muted">${esc(o.customer?.address)}, ${esc(o.customer?.city)}${o.customer?.notes?" · Note: "+esc(o.customer.notes):""}<br><span class="pill" style="background:${{pending:"#fdf3d7",shipped:"#e3ecfd",delivered:"#e2f2e4",cancelled:"#fbe9e0"}[o.status]};color:${{pending:"#b8860b",shipped:"#2563eb",delivered:"#2e7d32",cancelled:"#b4552d"}[o.status]}">${esc(o.status)}</span>${o.status==="cancelled"&&o.cancelReason?" · Reason: "+esc(o.cancelReason):""}</span>
       </div>
       <span style="display:flex;gap:10px;align-items:flex-start">
