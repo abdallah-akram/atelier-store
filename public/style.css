@@ -1622,3 +1622,6 @@ footer .footer-bottom span:first-child,footer .footer-bottom p:first-child{font-
 
 .page-menu{align-items:center}
 .page-menu .account-link{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+
+.order-status{height:auto!important;align-self:flex-start;padding:8px 10px}
+.order-line{align-items:flex-start}

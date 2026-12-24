@@ -759,3 +759,14 @@ try {
   const msg = sessionStorage.getItem("atelier-toast");
   if (msg) { sessionStorage.removeItem("atelier-toast"); setTimeout(() => toast(msg), 400); }
 } catch {}
+
+// Orders page link in the admin dashboard menu
+if (location.pathname.startsWith("/admin")) {
+  const menu = document.querySelector(".page-menu");
+  if (menu && !menu.querySelector('a[href="/admin/orders.html"]')) {
+    const a = document.createElement("a");
+    a.href = "/admin/orders.html";
+    a.textContent = "Orders";
+    menu.prepend(a);
+  }
+}
