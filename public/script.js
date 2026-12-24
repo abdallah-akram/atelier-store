@@ -555,8 +555,14 @@ $("checkoutBtn").onclick = async () => {
     city: $("deliveryCity").value,
     notes: $("deliveryNotes").value.trim(),
   };
-  if (!delivery.name || !delivery.phone || !delivery.address)
-    return toast("Enter your name, phone and delivery address");
+  for (const id of ["deliveryName", "deliveryPhone", "deliveryAddress", "deliveryCity"]) {
+    const field = $(id);
+    if (!field.checkValidity()) {
+      field.reportValidity();
+      field.focus();
+      return toast("Please fill in all required delivery details");
+    }
+  }
   const res = await fetch("/api/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -594,10 +600,10 @@ $("checkoutBtn").onclick = async () => {
     form.className = "delivery-form";
     form.innerHTML = `
       <h3>Delivery details</h3>
-      <input id="deliveryName" placeholder="Full name" autocomplete="name" />
-      <input id="deliveryPhone" placeholder="Phone number" autocomplete="tel" />
-      <input id="deliveryAddress" placeholder="Address (street, building, apartment)" autocomplete="street-address" />
-      <select id="deliveryCity">
+      <input id="deliveryName" placeholder="Full name *" autocomplete="name" required />
+      <input id="deliveryPhone" placeholder="Phone number *" autocomplete="tel" required pattern="[0-9+ ]{10,15}" title="Enter a valid phone number" />
+      <input id="deliveryAddress" placeholder="Address (street, building, apartment) *" autocomplete="street-address" required />
+      <select id="deliveryCity" required>
         ${Object.keys(SHIPPING)
           .map((c) => `<option>${c}</option>`)
           .join("")}
