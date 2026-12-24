@@ -110,6 +110,7 @@ async function load(){
       btn.textContent="Saving…";
       const res=await fetch("/api/orders/"+btn.dataset.id+"/status",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:sel.value})});
       btn.textContent=res.ok?"Saved ✓":"Save";
+      btn.textContent=res.ok?"Saved ✓":"Save";
       setTimeout(()=>{btn.textContent="Save";load();},900);
       };
     });
