@@ -692,7 +692,7 @@ $("checkoutBtn").onclick = async () => {
           const menu = document.querySelector(".page-menu");
           if (menu) { link.before(av); av.after(nameLink); }
           else link.before(av);
-          link.textContent = "My account";
+          link.remove();
         }
       if (user && link && !$("logoutLink") && !location.pathname.startsWith("/admin")) {
         const out = document.createElement("a");
