@@ -615,7 +615,7 @@ $("checkoutBtn").onclick = async () => {
     if ($(id)) $(id).value = "";
   renderCart();
   openCart(false);
-  toast("Order #" + String(data._id).slice(-6).toUpperCase() + " placed — " + fmt(data.total) + " · " + (data.paymentMethod||"Cash on delivery")); sessionStorage.setItem("lastOrder", JSON.stringify({id:String(data._id).slice(-6).toUpperCase(), total:data.total}));
+  toast("Order #" + String(data._id).slice(-6).toUpperCase() + " placed — " + fmt(data.total) + " · " + (data.paymentMethod||"Cash on delivery")); sessionStorage.setItem("lastOrder", JSON.stringify({id:String(data._id), total:data.total, paymentMethod:(data.paymentMethod||"Cash on delivery")})); setTimeout(()=>location.href=(location.pathname.includes("/admin/")?"../payment.html":"payment.html"),700);
   showRatingCard();
   refresh();
 };
@@ -1041,3 +1041,22 @@ if (!document.querySelector('meta[name="description"]')) {
   const og=document.createElement("meta"); og.setAttribute("property","og:title"); og.content=document.title; document.head.appendChild(og);
 }
 document.querySelectorAll('a[href="trousers.html"],a[href="/trousers.html"]').forEach(a=>a.href="casual.html");
+
+const drawerEl = document.querySelector(".cart-drawer, #cartDrawer");
+if (drawerEl && !document.getElementById("clearCartBtn")) {
+  const b = document.createElement("button");
+  b.id = "clearCartBtn"; b.textContent = "Clear cart";
+  b.style.cssText = "width:100%;padding:12px;border:1px solid #d8cbb8;border-radius:12px;background:#fffaf2;font-weight:700;cursor:pointer;margin-top:10px";
+  b.onclick = () => {
+    cart = [];
+    try { Object.keys(localStorage).filter(k=>k.startsWith("atelier-cart")).forEach(k=>localStorage.removeItem(k)); } catch {}
+    if (typeof renderCart === "function") renderCart();
+    toast("Cart cleared");
+  };
+  drawerEl.appendChild(b);
+}
+
+const rtlBtn=document.createElement("button"); rtlBtn.textContent="عربي";
+rtlBtn.style.cssText="position:fixed;left:22px;bottom:22px;z-index:999;padding:10px 14px;border-radius:999px;border:1px solid #d8cbb8;background:#fffaf2;font-weight:700;cursor:pointer";
+rtlBtn.onclick=()=>{const ar=document.documentElement.dir!=="rtl";document.documentElement.dir=ar?"rtl":"ltr";document.documentElement.lang=ar?"ar":"en";rtlBtn.textContent=ar?"English":"عربي";};
+document.body.appendChild(rtlBtn);
