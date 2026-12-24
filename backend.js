@@ -49,6 +49,20 @@ const cookies = (req) =>
       .filter((x) => x[0]),
   );
 const isAdmin = (req) => validToken(cookies(req).admin_session);
+const sha256 = (v) => crypto.createHash("sha256").update(String(v)).digest();
+const safeEqual = (a, b) => crypto.timingSafeEqual(sha256(a), sha256(b));
+// Simple in-memory login throttle: 10 failed tries per IP per 15 minutes
+const loginFails = new Map();
+const loginBlocked = (ip) => {
+  const rec = loginFails.get(ip);
+  return rec && rec.count >= 10 && Date.now() - rec.first < 15 * 60 * 1000;
+};
+const noteLoginFail = (ip) => {
+  const rec = loginFails.get(ip);
+  if (!rec || Date.now() - rec.first >= 15 * 60 * 1000)
+    loginFails.set(ip, { count: 1, first: Date.now() });
+  else rec.count++;
+};
 const requireAdmin = (req, res, next) =>
   isAdmin(req) ? next() : res.status(401).json({ error: "Unauthorized" });
 app.get("/admin/login", (req, res) => {
@@ -63,20 +77,23 @@ app.post(
   (req, res) => {
     if (!ADMIN_PASSWORD)
       return res.status(500).send("ADMIN_PASSWORD is not set on the server.");
-    const userOk = String(req.body.username || "") === ADMIN_USERNAME;
+    if (loginBlocked(req.ip))
+      return res.status(429).send("Too many attempts. Try again later.");
     const ok =
-      userOk &&
-      crypto.timingSafeEqual(
-        Buffer.from(String(req.body.password || "").padEnd(64)),
-        Buffer.from(ADMIN_PASSWORD.padEnd(64)),
-      );
-    if (!ok)
+      safeEqual(req.body.username || "", ADMIN_USERNAME) &&
+      safeEqual(req.body.password || "", ADMIN_PASSWORD);
+    if (!ok) {
+      noteLoginFail(req.ip);
       return res
         .status(401)
         .send("Wrong password. <a href='/admin/login'>Try again</a>");
+    }
+    loginFails.delete(req.ip);
+    const secure =
+      req.headers["x-forwarded-proto"] === "https" ? "; Secure" : "";
     res.setHeader(
       "Set-Cookie",
-      `admin_session=${makeToken()}; HttpOnly; SameSite=Lax; Path=/; Max-Age=43200`,
+      `admin_session=${makeToken()}; HttpOnly; SameSite=Lax; Path=/; Max-Age=43200${secure}`,
     );
     res.redirect("/admin");
   },
@@ -95,10 +112,12 @@ app.get("/api/products", async (req, res) => {
   const { search = "", category = "All", sort = "newest" } = req.query;
   const filter = {};
   if (category !== "All") filter.category = category;
-  if (search)
+  if (search) {
+    const safe = String(search).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     filter.$or = ["name", "description", "category"].map((f) => ({
-      [f]: { $regex: search, $options: "i" },
+      [f]: { $regex: safe, $options: "i" },
     }));
+  }
   const sorts = {
     newest: { createdAt: -1 },
     "price-low": { price: 1 },
@@ -106,14 +125,29 @@ app.get("/api/products", async (req, res) => {
     rating: { rating: -1 },
     stock: { stock: -1 },
   };
-  res.json(await Product.find(filter).sort(sorts[sort] || sorts.newest));
+  const limit = Math.min(Math.max(Number(req.query.limit) || 500, 1), 500);
+  const skip = Math.max(Number(req.query.skip) || 0, 0);
+  res.json(
+    await Product.find(filter)
+      .sort(sorts[sort] || sorts.newest)
+      .skip(skip)
+      .limit(limit),
+  );
 });
+
+// Only these fields may be written from the dashboard (no rating/reviewsCount)
+const productFields = (body) => {
+  const out = {};
+  for (const f of ["name", "category", "description", "image"])
+    if (body[f] !== undefined) out[f] = String(body[f]);
+  for (const f of ["price", "stock"])
+    if (body[f] !== undefined) out[f] = Number(body[f]);
+  return out;
+};
 
 app.post("/api/products", requireAdmin, async (req, res) => {
   try {
-    // The dashboard never sets the rating; customers do, through reviews
-    delete req.body.rating;
-    res.status(201).json(await Product.create(req.body));
+    res.status(201).json(await Product.create(productFields(req.body)));
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
@@ -121,10 +155,10 @@ app.post("/api/products", requireAdmin, async (req, res) => {
 
 app.put("/api/products/:id", requireAdmin, async (req, res) => {
   try {
-    delete req.body.rating;
+    const data = productFields(req.body);
     // An empty image field means "keep the current photo"
-    if (!req.body.image) delete req.body.image;
-    const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
+    if (!data.image) delete data.image;
+    const product = await Product.findByIdAndUpdate(req.params.id, data, {
       returnDocument: "after",
       runValidators: true,
     });
@@ -141,7 +175,7 @@ app.delete("/api/products/:id", requireAdmin, async (req, res) => {
 });
 
 // ---------- Stats API ----------
-app.get("/api/stats", async (req, res) => {
+app.get("/api/stats", requireAdmin, async (req, res) => {
   const products = await Product.find();
   const orders = await Order.find();
   const byCategory = {};
@@ -161,31 +195,45 @@ app.get("/api/stats", async (req, res) => {
 // ---------- Orders API (Checkout) ----------
 app.post("/api/orders", async (req, res) => {
   const { items } = req.body;
-  if (!items || !items.length)
+  if (!Array.isArray(items) || !items.length)
     return res.status(400).json({ error: "Cart is empty" });
-  let total = 0;
-  const orderItems = [];
+  // Merge duplicates and validate quantities before touching stock
+  const wanted = new Map();
   for (const item of items) {
-    const product = await Product.findById(item.productId);
-    if (!product || product.stock < item.quantity)
-      return res
-        .status(400)
-        .json({
-          error:
-            "Not enough stock for " + (product ? product.name : "a product"),
-        });
-    product.stock -= item.quantity;
-    await product.save();
-    total += product.price * item.quantity;
-    orderItems.push({
-      product: product._id,
-      name: product.name,
-      price: product.price,
-      quantity: item.quantity,
-    });
+    const qty = Number(item && item.quantity);
+    if (!item || !item.productId || !Number.isInteger(qty) || qty < 1 || qty > 99)
+      return res.status(400).json({ error: "Invalid quantity" });
+    wanted.set(String(item.productId), (wanted.get(String(item.productId)) || 0) + qty);
   }
-  const order = await Order.create({ items: orderItems, total });
-  res.status(201).json(order);
+  const taken = [];
+  try {
+    let total = 0;
+    const orderItems = [];
+    for (const [productId, quantity] of wanted) {
+      // Atomic: only decrement when enough stock exists (no overselling)
+      const product = await Product.findOneAndUpdate(
+        { _id: productId, stock: { $gte: quantity } },
+        { $inc: { stock: -quantity } },
+        { returnDocument: "after" },
+      );
+      if (!product) throw new Error("Not enough stock for a product");
+      taken.push({ productId, quantity });
+      total += product.price * quantity;
+      orderItems.push({
+        product: product._id,
+        name: product.name,
+        price: product.price,
+        quantity,
+      });
+    }
+    const order = await Order.create({ items: orderItems, total });
+    res.status(201).json(order);
+  } catch (err) {
+    // Roll back any stock already taken
+    for (const { productId, quantity } of taken)
+      await Product.findByIdAndUpdate(productId, { $inc: { stock: quantity } });
+    res.status(400).json({ error: err.message });
+  }
 });
 
 app.get("/api/orders", requireAdmin, async (req, res) => {
@@ -196,68 +244,17 @@ app.get("/api/orders", requireAdmin, async (req, res) => {
 app.post("/api/seed", requireAdmin, async (req, res) => {
   const count = await Product.countDocuments();
   if (count > 0) return res.json({ message: "Products already exist", count });
-  const sample = require("./mens-catalog.json"); const _unused = [
-    {
-      name: "Wireless Headphones",
-      price: 1499,
-      category: "Electronics",
-      stock: 24,
-      description: "Bluetooth 5.3, noise cancelling, 40h battery",
-    },
-    {
-      name: "Smart Watch Series 9",
-      price: 3999,
-      category: "Electronics",
-      stock: 12,
-      description: "Heart rate, GPS and sleep tracking",
-    },
-    {
-      name: "Mechanical Keyboard",
-      price: 1899,
-      category: "Electronics",
-      stock: 4,
-      description: "RGB backlight, hot-swappable switches",
-    },
-    {
-      name: "Oversized Hoodie",
-      price: 649,
-      category: "Clothes",
-      stock: 40,
-      description: "Heavy cotton, relaxed fit",
-    },
-    {
-      name: "Running Shoes",
-      price: 2299,
-      category: "Clothes",
-      stock: 18,
-      description: "Lightweight mesh, foam sole",
-    },
-    {
-      name: "Organic Honey 500g",
-      price: 285,
-      category: "Food",
-      stock: 60,
-      description: "Raw natural honey",
-    },
-    {
-      name: "Ceramic Dinner Set",
-      price: 1199,
-      category: "Home",
-      stock: 9,
-      description: "16 pieces, matte finish",
-    },
-    {
-      name: "Desk Lamp",
-      price: 459,
-      category: "Home",
-      stock: 3,
-      description: "Warm/cool light, USB powered",
-    },
-  ];
+  const sample = require("./mens-catalog.json");
   await Product.deleteMany({}); await Product.insertMany(sample);
   res
     .status(201)
     .json({ message: "Sample products added", count: sample.length });
+});
+
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(err.status || 500).json({ error: "Server error" });
 });
 
 async function main() {
