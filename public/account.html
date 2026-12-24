@@ -65,7 +65,7 @@
     <h1 id="accountHello">My account</h1>
     <p class="auth-sub" id="accountEmail"></p>
     <p class="auth-sub" id="accountDelivery"></p>
-    <h2 style="font-family:Fraunces,Georgia,serif">My orders</h2>
+    <h2 style="font-family:Fraunces,Georgia,serif">Track my orders</h2>
     <div id="myOrders"><p class="muted">No orders yet.</p></div>
     <button class="btn btn-solid" id="logoutBtn" style="margin-top:20px">Log out</button>
   </div>
@@ -109,9 +109,25 @@ async function showAccount() {
     user.address ? "Delivery: " + user.address + ", " + user.city : "No delivery address saved yet.";
   const orders = await (await fetch("/api/my-orders")).json();
   if (orders.length)
-    $id("myOrders").innerHTML = orders.map((o) =>
-      `<div class="order-line"><span>${new Date(o.createdAt).toLocaleDateString()} · ${o.items.reduce((a,i)=>a+i.quantity,0)} items · ${o.status}<br><small>${o.customer.address}, ${o.customer.city} · shipping ${o.shippingFee} EGP</small></span><strong>${o.total.toLocaleString()} EGP</strong></div>`
-    ).join("");
+    $id("myOrders").innerHTML = orders.map((o) => {
+      const steps = ["pending","shipped","delivered"];
+      const labels = {pending:"Order placed", shipped:"Shipped", delivered:"Delivered"};
+      const idx = steps.indexOf(o.status);
+      const track = o.status === "cancelled"
+        ? `<div style="color:#b4552d;font-weight:600;margin-top:8px">Cancelled</div>`
+        : `<div style="display:flex;gap:6px;margin-top:10px">${steps.map((s,i)=>`
+            <div style="flex:1;text-align:center">
+              <div style="height:6px;border-radius:99px;background:${i<=idx?"#b4552d":"#e4d8c4"}"></div>
+              <small style="color:${i<=idx?"#2b211a":"#8a7a68"};font-weight:${i===idx?"700":"400"}">${labels[s]}</small>
+            </div>`).join("")}</div>`;
+      return `<div style="border:1px solid #e4d8c4;border-radius:14px;padding:16px;margin-bottom:12px;background:#fff">
+        <div style="display:flex;justify-content:space-between;gap:12px">
+          <span><strong>Order #${String(o._id).slice(-6).toUpperCase()}</strong><br>
+          <small>${new Date(o.createdAt).toLocaleDateString()} · ${o.items.map(i=>i.quantity+" × "+i.name).join(", ")}</small><br>
+          <small>${o.customer.address}, ${o.customer.city} · shipping ${o.shippingFee} EGP</small></span>
+          <strong>${o.total.toLocaleString()} EGP</strong>
+        </div>${track}</div>`;
+    }).join("");
 }
 async function authPost(url, body) {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });

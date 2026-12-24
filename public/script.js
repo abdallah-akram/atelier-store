@@ -351,13 +351,25 @@ async function loadStats() {
   const orders = await (await fetch("/api/orders")).json();
   $("recentOrders").innerHTML = orders.length
     ? orders
-        .slice(0, 5)
         .map(
           (o) =>
-            `<div class="order-line"><span>Order · ${o.items.reduce((a, i) => a + i.quantity, 0)} items</span><strong>${fmt(o.total)}</strong></div>`,
+            `<div class="order-line"><span><strong>#${String(o._id).slice(-6).toUpperCase()}</strong> · ${new Date(o.createdAt).toLocaleString()}<br>${esc(o.customer?.name || "Customer")} · ${esc(o.customer?.phone || "")} · ${esc(o.customer?.email || "")}<br><small>${esc(o.customer?.address || "")}, ${esc(o.customer?.city || "")}${o.customer?.notes ? " · Note: " + esc(o.customer.notes) : ""}</small><br><small>${o.items.map((i) => i.quantity + " × " + esc(i.name) + " (" + fmt(i.price) + ")").join(", ")} · shipping ${fmt(o.shippingFee || 0)}</small></span><strong>${fmt(o.total)}</strong>
+            <select class="order-status" data-id="${o._id}">
+              ${["pending","shipped","delivered","cancelled"].map((s)=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}
+            </select></div>`,
         )
         .join("")
     : '<p class="muted">No orders yet.</p>';
+  document.querySelectorAll(".order-status").forEach((sel) => {
+    sel.onchange = async () => {
+      const res = await fetch("/api/orders/" + sel.dataset.id + "/status", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: sel.value }),
+      });
+      toast(res.ok ? "Order status updated" : "Could not update status");
+    };
+  });
 }
 
 async function refresh() {
