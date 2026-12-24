@@ -130,7 +130,9 @@ async function showAccount() {
   $id("accountPanel").style.display = "flex";
   document.querySelector(".auth-shell")?.classList.add("wide");
   $id("accountHello").textContent = "Hi, " + user.name;
-  $id("accountEmail").textContent = user.email + (user.phone ? " · " + user.phone : "");
+  $id("accountEmail").innerHTML =
+    "<strong>Email:</strong> " + user.email +
+    (user.phone ? "<br><strong>Phone:</strong> " + user.phone : "");
   $id("profileAvatar").innerHTML = user.avatar
     ? `<img src="${user.avatar}" style="width:100%;height:100%;object-fit:cover">`
     : (user.name || "?").trim()[0].toUpperCase();
@@ -140,7 +142,7 @@ async function showAccount() {
   $id("profileAddress").value = user.address || "";
   if (user.city) $id("profileCity").value = user.city;
   $id("accountDelivery").textContent =
-    user.address ? "Delivery: " + user.address + ", " + user.city : "No delivery address saved yet.";
+    user.address ? "Address: " + user.address + ", " + user.city : "No delivery address saved yet.";
   const orders = await (await fetch("/api/my-orders")).json();
   const orderCard = (o) => {
       const steps = ["pending","shipped","delivered"];
