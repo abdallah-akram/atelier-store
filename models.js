@@ -54,6 +54,7 @@ const orderSchema = new mongoose.Schema(
         // "ref" links the order item to a document in the products collection
         product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
         name: String, // name at the time of the order
+        image: String, // product image at the time of the order
         price: { type: Number, required: true }, // price at the time of the order
         quantity: { type: Number, required: true, min: 1 },
       },

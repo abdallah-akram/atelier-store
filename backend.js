@@ -392,6 +392,7 @@ app.post("/api/orders", async (req, res) => {
       orderItems.push({
         product: product._id,
         name: product.name,
+        image: product.image,
         price: product.price,
         quantity,
       });
@@ -428,7 +429,14 @@ app.get("/api/my-orders", async (req, res) => {
 });
 
 app.get("/api/orders", requireAdmin, async (req, res) => {
-  res.json(await Order.find().sort({ createdAt: -1 }).limit(50));
+  const orders = await Order.find().sort({ createdAt: -1 }).limit(50).lean();
+  // Fill product images for orders placed before images were stored
+  const ids = orders.flatMap((o) => o.items.map((i) => i.product)).filter(Boolean);
+  const products = await Product.find({ _id: { $in: ids } }, "image").lean();
+  const img = new Map(products.map((p) => [String(p._id), p.image]));
+  for (const o of orders)
+    for (const i of o.items) if (!i.image) i.image = img.get(String(i.product)) || "";
+  res.json(orders);
 });
 
 // Admin updates order status; customers follow it in My orders
