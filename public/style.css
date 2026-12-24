@@ -1613,3 +1613,4 @@ body[data-page="Home"] .hero-photo {
 .footer-bottom{font-size:13px}
 .footer-bottom p,.footer-bottom span{font-size:13px;font-weight:400}
 .footer-bottom,.footer-bottom p,.footer-bottom span{font-family:Inter,Arial,sans-serif;font-size:13px;font-weight:400;color:#8a7a68;letter-spacing:0}
+footer .footer-bottom span:first-child,footer .footer-bottom p:first-child{font-family:Inter,Arial,sans-serif!important;font-size:13px!important;font-weight:400!important;color:#8a7a68!important;letter-spacing:0!important}
