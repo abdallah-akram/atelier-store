@@ -70,6 +70,10 @@ const noteLoginFail = (ip) => {
 };
 const requireAdmin = (req, res, next) =>
   isAdmin(req) ? next() : res.status(401).json({ error: "Unauthorized" });
+// Clean login/register paths for the storefront
+app.get("/login", (req, res) => res.redirect("/account.html"));
+app.get("/register", (req, res) => res.redirect("/account.html#register"));
+
 app.get("/admin/login", (req, res) => {
   if (isAdmin(req)) return res.redirect("/admin");
   res.send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Login — Atelier Store</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
