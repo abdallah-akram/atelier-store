@@ -1001,3 +1001,7 @@ nodes.forEach((n) => {
   if (n.nodeValue.includes("support@atelierstore.example")) n.nodeValue = n.nodeValue.replace(/support@atelierstore\.example/g, "support@elliot.example");
 });
 document.querySelectorAll('a[href^="mailto:support@"]').forEach((a) => { a.href = "mailto:support@elliot.example"; });
+
+document.querySelectorAll("footer .brand, .footer-brand").forEach((el) => {
+  el.innerHTML = `<svg class="logo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M31 14H18v20h13M18 24h10" fill="none" stroke="currentColor" stroke-width="2.8"/></svg><span style="letter-spacing:.3em">ELLIOT STORE</span>`;
+});
