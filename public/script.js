@@ -1,16 +1,21 @@
 let editingId = null;
 let allProducts = [];
-// Cart survives moving between section pages
-let cart = [];
-try {
-  cart = JSON.parse(localStorage.getItem("atelier-cart") || "[]");
-  if (!Array.isArray(cart)) cart = [];
-} catch {
-  cart = [];
-}
+// Cart survives moving between section pages, and each account
+// keeps its own cart (guests get a separate one)
+let currentUser = null;
+let cartKey = "atelier-cart-guest";
+const readCart = (key) => {
+  try {
+    const v = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+};
+let cart = readCart(cartKey);
 const saveCart = () => {
   try {
-    localStorage.setItem("atelier-cart", JSON.stringify(cart));
+    localStorage.setItem(cartKey, JSON.stringify(cart));
   } catch {}
 };
 let activeCategory = ["Home", "Dashboard"].includes(document.body.dataset.page)
@@ -477,12 +482,31 @@ $("modalConfirm").onclick = async () => {
 };
 
 // ---------- Cart ----------
+const SHIPPING = {
+  "Cairo & Giza": 60,
+  Alexandria: 75,
+  Delta: 85,
+  "Upper Egypt": 110,
+  "Sinai & Red Sea": 130,
+  Other: 100,
+};
+const cartSubtotal = () => cart.reduce((a, i) => a + i.price * i.quantity, 0);
+const cartShipping = () => {
+  const subtotal = cartSubtotal();
+  if (!subtotal || subtotal >= 5000) return 0;
+  const city = $("deliveryCity") ? $("deliveryCity").value : "Cairo & Giza";
+  return SHIPPING[city] ?? SHIPPING.Other;
+};
 function renderCart() {
   saveCart();
   $("cartCount").textContent = cart.reduce((a, i) => a + i.quantity, 0);
-  $("cartTotal").textContent = fmt(
-    cart.reduce((a, i) => a + i.price * i.quantity, 0),
-  );
+  const subtotal = cartSubtotal();
+  const fee = cartShipping();
+  if ($("cartSubtotal")) $("cartSubtotal").textContent = fmt(subtotal);
+  if ($("cartShipping"))
+    $("cartShipping").textContent =
+      subtotal && fee === 0 ? "Free" : fmt(fee);
+  $("cartTotal").textContent = fmt(subtotal + fee);
   $("cartItems").innerHTML = cart.length
     ? cart
         .map(
@@ -519,11 +543,26 @@ $("drawerOverlay").onclick = () => openCart(false);
 
 $("checkoutBtn").onclick = async () => {
   if (!cart.length) return toast("Your cart is empty");
+  if (!currentUser) {
+    toast("Log in or create an account to place your order");
+    location.href = imgPrefix + "account.html";
+    return;
+  }
+  const delivery = {
+    name: $("deliveryName").value.trim(),
+    phone: $("deliveryPhone").value.trim(),
+    address: $("deliveryAddress").value.trim(),
+    city: $("deliveryCity").value,
+    notes: $("deliveryNotes").value.trim(),
+  };
+  if (!delivery.name || !delivery.phone || !delivery.address)
+    return toast("Enter your name, phone and delivery address");
   const res = await fetch("/api/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       items: cart.map((i) => ({ productId: i._id, quantity: i.quantity })),
+      delivery,
     }),
   });
   const data = await res.json();
@@ -534,6 +573,63 @@ $("checkoutBtn").onclick = async () => {
   toast("Order placed — " + fmt(data.total));
   refresh();
 };
+
+// ---------- Account link + delivery form (injected, all pages) ----------
+(function setupAccount() {
+  const cartBtn = $("cartBtn");
+  if (cartBtn && !$("accountLink")) {
+    const a = document.createElement("a");
+    a.id = "accountLink";
+    a.className = "account-link";
+    a.href = imgPrefix + "account.html";
+    a.textContent = "Account";
+    cartBtn.parentNode.insertBefore(a, cartBtn);
+  }
+  const drawer = $("cartDrawer");
+  if (drawer && $("checkoutBtn") && !$("deliveryForm")) {
+    const form = document.createElement("div");
+    form.id = "deliveryForm";
+    form.className = "delivery-form";
+    form.innerHTML = `
+      <h3>Delivery details</h3>
+      <input id="deliveryName" placeholder="Full name" autocomplete="name" />
+      <input id="deliveryPhone" placeholder="Phone number" autocomplete="tel" />
+      <input id="deliveryAddress" placeholder="Address (street, building, apartment)" autocomplete="street-address" />
+      <select id="deliveryCity">
+        ${Object.keys(SHIPPING)
+          .map((c) => `<option>${c}</option>`)
+          .join("")}
+      </select>
+      <input id="deliveryNotes" placeholder="Notes (optional)" />
+      <div class="cart-line"><span>Subtotal</span><strong id="cartSubtotal">0 EGP</strong></div>
+      <div class="cart-line"><span>Shipping</span><strong id="cartShipping">0 EGP</strong></div>
+      <p class="muted ship-note">Free shipping on orders over 5,000 EGP.</p>`;
+    const total = drawer.querySelector(".cart-total");
+    drawer.insertBefore(form, total);
+    $("deliveryCity").addEventListener("change", renderCart);
+  }
+  fetch("/api/auth/me")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((user) => {
+      currentUser = user;
+      const link = $("accountLink");
+      if (link)
+        link.textContent = user ? "Hi, " + user.name.split(" ")[0] : "Account";
+      if (user) {
+        cartKey = "atelier-cart-" + user.id;
+        const own = readCart(cartKey);
+        // First login with a guest cart: keep what they picked
+        cart = own.length ? own : cart;
+        if ($("deliveryName")) $("deliveryName").value = user.name || "";
+        if ($("deliveryPhone")) $("deliveryPhone").value = user.phone || "";
+        if ($("deliveryAddress"))
+          $("deliveryAddress").value = user.address || "";
+        if ($("deliveryCity") && user.city) $("deliveryCity").value = user.city;
+        renderCart();
+      }
+    })
+    .catch(() => {});
+})();
 
 // ---------- Seed ----------
 if ($("seedBtn"))
