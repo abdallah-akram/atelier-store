@@ -1018,3 +1018,5 @@ if (cartBtnEl) {
 }
 
 document.querySelectorAll('a[href^="mailto:"]').forEach((a) => { a.href = (location.pathname.startsWith("/admin") ? "../" : "") + "support.html"; });
+
+document.querySelectorAll('a[href^="tel:"]').forEach((a) => { a.href = "https://wa.me/201024890864"; a.target = "_blank"; a.rel = "noopener"; });
