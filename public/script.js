@@ -971,7 +971,7 @@ async function loadSiteRating() {
 loadSiteRating();
 
 // Footer support links + real phone on every page
-document.querySelectorAll('a[href^="mailto:support@"]').forEach((a) => { a.href = "mailto:support@atelierstore.example"; a.textContent = "support@atelierstore.example"; });
+document.querySelectorAll('a[href^="mailto:support@"]').forEach((a) => { a.href = "mailto:support@elliotstore.com"; a.textContent = "support@elliotstore.com"; });
 document.querySelectorAll('a[href^="tel:"]').forEach((a) => { a.href = "tel:+201024890864"; a.textContent = "01024890864"; });
 const footerInner = document.querySelector(".footer-inner, footer");
 if (footerInner && !footerInner.querySelector('a[href="support.html"]')) {
@@ -998,7 +998,7 @@ const nodes = [];
 while (walker.nextNode()) nodes.push(walker.currentNode);
 nodes.forEach((n) => {
   if (n.nodeValue.includes("Atelier")) n.nodeValue = n.nodeValue.replace(/Atelier ?Store/g, "ELLIOT STORE").replace(/AtelierStore/g, "ELLIOT STORE");
-  if (n.nodeValue.includes("support@atelierstore.example")) n.nodeValue = n.nodeValue.replace(/support@atelierstore\.example/g, "support@elliotstore.com");
+  if (n.nodeValue.includes("support@elliotstore.com")) n.nodeValue = n.nodeValue.replace(/support@atelierstore\.example/g, "support@elliotstore.com");
 });
 document.querySelectorAll('a[href^="mailto:support@"]').forEach((a) => { a.href = "mailto:support@elliotstore.com"; });
 
@@ -1065,9 +1065,9 @@ const drawer2=document.getElementById("cartDrawer"), coBtn=document.getElementBy
 if(drawer2&&coBtn) drawer2.appendChild(coBtn);
 const menu=document.querySelector(".page-menu");
 if(menu&&!document.getElementById("hamburger")){const h=document.createElement("button");h.id="hamburger";h.textContent="☰";h.setAttribute("aria-label","Menu");h.style.cssText="display:none;background:none;border:0;font-size:24px;cursor:pointer;padding:8px";menu.parentNode.insertBefore(h,menu);h.onclick=()=>menu.classList.toggle("open");
-const st=document.createElement("style");st.textContent="@media(max-width:768px){#hamburger{display:block!important}.page-menu{display:none!important}.page-menu.open{display:flex!important;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#fffaf2;padding:16px;z-index:50}}";document.head.appendChild(st);}
+const st=document.createElement("style");st.textContent="@media(max-width:768px){#hamburger{display:block!important}.page-menu{display:none!important}.page-menu.open{display:flex!important;flex-direction:column;position:absolute;top:var(--header-h,72px);left:0;right:0;background:#fffaf2;padding:16px;z-index:50}}";document.head.appendChild(st);}
 let shownCount=24;
-function paginate(){const cards=[...document.querySelectorAll(".product-card,.card")];if(cards.length<=24)return;cards.forEach((c,i)=>c.style.display=i<shownCount?"":"none");
+function paginate(){const cards=[...document.querySelectorAll(".product")];if(cards.length<=24)return;cards.forEach((c,i)=>c.style.display=i<shownCount?"":"none");
 let btn=document.getElementById("loadMore");if(!btn){btn=document.createElement("button");btn.id="loadMore";btn.textContent="Load more";btn.style.cssText="display:block;margin:24px auto;padding:13px 30px;border-radius:12px;border:1px solid #d8cbb8;background:#fffaf2;font-weight:700;cursor:pointer";btn.onclick=()=>{shownCount+=24;paginate();};document.querySelector("main")?.appendChild(btn);}
 btn.style.display=shownCount>=cards.length?"none":"block";}
 setTimeout(paginate,800);
@@ -1076,7 +1076,7 @@ const og=document.createElement("meta");og.setAttribute("property","og:image");o
 const sortEl=document.querySelector("select");
 if(sortEl&&!document.getElementById("priceFilter")){const f=document.createElement("select");f.id="priceFilter";
 f.innerHTML='<option value="">All prices</option><option value="1000">Under 1,000 EGP</option><option value="3000">Under 3,000 EGP</option><option value="999999">3,000+ EGP</option>';
-f.onchange=()=>{document.querySelectorAll(".product-card,.card").forEach(c=>{const m=c.textContent.replace(/,/g,"").match(/(\d+)\s*EGP/);const price=m?+m[1]:0;
+f.onchange=()=>{document.querySelectorAll(".product").forEach(c=>{const m=c.textContent.replace(/,/g,"").match(/(\d+)\s*EGP/);const price=m?+m[1]:0;
 c.style.display=!f.value||(f.value==="999999"?price>=3000:price<=+f.value)?"":"none";});};
 sortEl.parentNode.insertBefore(f,sortEl.nextSibling);}
 
