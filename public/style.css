@@ -1614,3 +1614,5 @@ body[data-page="Home"] .hero-photo {
 .footer-bottom p,.footer-bottom span{font-size:13px;font-weight:400}
 .footer-bottom,.footer-bottom p,.footer-bottom span{font-family:Inter,Arial,sans-serif;font-size:13px;font-weight:400;color:#8a7a68;letter-spacing:0}
 footer .footer-bottom span:first-child,footer .footer-bottom p:first-child{font-family:Inter,Arial,sans-serif!important;font-size:13px!important;font-weight:400!important;color:#8a7a68!important;letter-spacing:0!important}
+.cart-btn{position:fixed;right:22px;bottom:22px;z-index:90;box-shadow:0 16px 36px rgba(24,16,10,.35)}
+@media(max-width:640px){.cart-btn{right:14px;bottom:14px}}
