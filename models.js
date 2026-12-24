@@ -30,6 +30,7 @@ const userSchema = new mongoose.Schema(
     phone: { type: String, default: "", trim: true },
     address: { type: String, default: "", trim: true },
     city: { type: String, default: "", trim: true },
+    avatar: { type: String, default: "" },
   },
   { timestamps: true },
 );
@@ -44,7 +45,6 @@ const orderSchema = new mongoose.Schema(
       phone: { type: String, default: "" },
       address: { type: String, default: "" },
       city: { type: String, default: "" },
-    avatar: { type: String, default: "" },
       notes: { type: String, default: "" },
     },
     subtotal: { type: Number, default: 0 },
