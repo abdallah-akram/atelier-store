@@ -3,20 +3,29 @@
 <title>Orders — Atelier Store Admin</title>
 <link rel="stylesheet" href="../style.css">
 <style>
-body{background:#f7f1e6}.orders-wrap{max-width:1100px;margin:0 auto;padding:36px 24px 70px}
+body{background:#f7f1e6}.orders-wrap{max-width:1150px;margin:0 auto;padding:36px 24px 70px}
 .orders-wrap h1{font-family:Fraunces,Georgia,serif;font-size:40px;margin:8px 0}
-.order-card{background:#fffaf2;border:1px solid #e4d8c4;border-radius:16px;padding:20px;margin:16px 0}
-.order-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.order-card{background:#fffaf2;border:1px solid #e4d8c4;border-radius:16px;padding:20px;margin:18px 0}
+.order-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
 .order-status{height:auto;padding:9px 12px;border:1px solid #d8cbb8;border-radius:9px;background:#fff;font:inherit}
 .muted{color:#7d7466}.back{color:#b4552d;font-weight:600;text-decoration:none}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e4d8c4;border-radius:12px;overflow:hidden}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid #efe6d6;vertical-align:middle}
+th{background:#f3ead9;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6f6152}
+tr:last-child td{border-bottom:0}
+.prod{display:flex;align-items:center;gap:14px}
+.prod img{width:74px;height:56px;object-fit:cover;border-radius:9px;background:#efe7da}
+.totals{display:flex;gap:28px;justify-content:flex-end;padding-top:12px;font-weight:600;flex-wrap:wrap}
+.customer{line-height:1.55}
 </style></head><body>
 <div class="orders-wrap">
 <a class="back" href="/admin">← Back to dashboard</a>
-<h1>Orders</h1><p class="muted">Every customer order with delivery details. Change the status and the customer sees it in Track my orders.</p>
+<h1>Orders</h1><p class="muted">Each customer order in its own table. Change the status and the customer sees it in Track my orders.</p>
 <div id="orders"><p class="muted">Loading orders…</p></div>
 </div>
 <script>
 const esc=(s)=>String(s??"").replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const egp=(n)=>Number(n||0).toLocaleString()+" EGP";
 async function load(){
   const res=await fetch("/api/orders");
   if(!res.ok){location.href="/admin/login";return;}
@@ -24,15 +33,25 @@ async function load(){
   document.getElementById("orders").innerHTML=orders.length?orders.map(o=>`
    <div class="order-card">
     <div class="order-head">
-      <span><strong>#${String(o._id).slice(-6).toUpperCase()}</strong> · ${new Date(o.createdAt).toLocaleString()}<br>
-      ${esc(o.customer?.name)} · ${esc(o.customer?.phone)} · ${esc(o.customer?.email)}<br>
-      <span class="muted">${esc(o.customer?.address)}, ${esc(o.customer?.city)}${o.customer?.notes?" · Note: "+esc(o.customer.notes):""}</span><br>
-      <span class="muted">${o.items.map(i=>i.quantity+" × "+esc(i.name)+" ("+i.price.toLocaleString()+" EGP)").join(", ")} · shipping ${(o.shippingFee||0).toLocaleString()} EGP</span></span>
-      <span><strong>${o.total.toLocaleString()} EGP</strong><br>
+      <div class="customer">
+        <strong>#${String(o._id).slice(-6).toUpperCase()}</strong> · ${new Date(o.createdAt).toLocaleString()}<br>
+        <strong>${esc(o.customer?.name)}</strong> · ${esc(o.customer?.phone)} · ${esc(o.customer?.email)}<br>
+        <span class="muted">${esc(o.customer?.address)}, ${esc(o.customer?.city)}${o.customer?.notes?" · Note: "+esc(o.customer.notes):""}</span>
+      </div>
       <select class="order-status" data-id="${o._id}">
         ${["pending","shipped","delivered","cancelled"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}
-      </select></span>
+      </select>
     </div>
+    <table>
+      <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Line total</th></tr></thead>
+      <tbody>
+      ${o.items.map(i=>`<tr>
+        <td><div class="prod">${i.image?`<img src="../${esc(i.image)}" alt="">`:""}<span>${esc(i.name)}</span></div></td>
+        <td>${egp(i.price)}</td><td>${i.quantity}</td><td>${egp(i.price*i.quantity)}</td>
+      </tr>`).join("")}
+      </tbody>
+    </table>
+    <div class="totals"><span>Subtotal ${egp(o.subtotal)}</span><span>Shipping ${egp(o.shippingFee)}</span><span>Total ${egp(o.total)}</span></div>
    </div>`).join(""):'<p class="muted">No orders yet.</p>';
   document.querySelectorAll(".order-status").forEach(sel=>{
     sel.onchange=async()=>{
