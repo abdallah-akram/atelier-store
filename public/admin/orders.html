@@ -39,7 +39,7 @@ async function load(){
         ${esc(o.customer?.email)}<br>
         <strong>${esc(o.customer?.name)}</strong><br>
         ${esc(o.customer?.phone)}<br>
-        <span class="muted">${esc(o.customer?.address)}, ${esc(o.customer?.city)}${o.customer?.notes?" · Note: "+esc(o.customer.notes):""}${o.status==="cancelled"?"<br><strong style=\"color:#b4552d\">Cancelled</strong>"+(o.cancelReason?" · Reason: "+esc(o.cancelReason):""):""}</span>
+        <span class="muted">${esc(o.customer?.address)}, ${esc(o.customer?.city)}${o.customer?.notes?" · Note: "+esc(o.customer.notes):""}<br><strong style="color:${{pending:"#b8860b",shipped:"#2563eb",delivered:"#2e7d32",cancelled:"#b4552d"}[o.status]};text-transform:capitalize">${esc(o.status)}</strong>${o.status==="cancelled"&&o.cancelReason?" · Reason: "+esc(o.cancelReason):""}</span>
       </div>
       <span style="display:flex;gap:10px;align-items:flex-start">
       <select class="order-status" data-id="${o._id}">
