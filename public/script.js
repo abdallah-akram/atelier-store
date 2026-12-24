@@ -605,6 +605,7 @@ $("checkoutBtn").onclick = async () => {
   renderCart();
   openCart(false);
   toast("Order placed — " + fmt(data.total));
+  showRatingCard();
   refresh();
 };
 
@@ -874,3 +875,56 @@ if (!["/", "/index.html"].includes(location.pathname)) {
   back.onclick = () => (history.length > 1 ? history.back() : (location.href = "/"));
   document.body.appendChild(back);
 }
+
+// Rating card after confirming an order + average badge at the top
+function showRatingCard() {
+  const overlay = document.createElement("div");
+  overlay.style.cssText = "position:fixed;inset:0;background:rgba(24,16,10,.55);z-index:200;display:grid;place-items:center;padding:20px";
+  overlay.innerHTML = `
+    <div style="background:#fffaf2;border-radius:20px;padding:32px;max-width:420px;width:100%;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.35)">
+      <h2 style="font-family:Fraunces,Georgia,serif;margin:0 0 8px">Order confirmed</h2>
+      <p style="color:#6f6152;margin:0 0 18px">How was your shopping experience?</p>
+      <div id="ratingStars" style="font-size:38px;letter-spacing:6px;cursor:pointer;color:#d8cbb8">
+        ${[1,2,3,4,5].map((n)=>`<span data-star="${n}">★</span>`).join("")}
+      </div>
+      <input id="ratingComment" placeholder="Comment (optional)" style="width:100%;box-sizing:border-box;margin:18px 0;padding:12px;border:1px solid #d8cbb8;border-radius:10px;font:inherit" />
+      <button id="ratingSubmit" style="width:100%;padding:13px;border:0;border-radius:10px;background:#b4552d;color:#fff;font:inherit;font-weight:700;cursor:pointer">Submit rating</button>
+      <button id="ratingSkip" style="margin-top:10px;border:0;background:none;color:#7d7466;cursor:pointer;font:inherit">Skip</button>
+    </div>`;
+  document.body.appendChild(overlay);
+  let stars = 0;
+  overlay.querySelectorAll("[data-star]").forEach((el) => {
+    el.onclick = () => {
+      stars = Number(el.dataset.star);
+      overlay.querySelectorAll("[data-star]").forEach((s) =>
+        (s.style.color = Number(s.dataset.star) <= stars ? "#e8a33d" : "#d8cbb8"));
+    };
+  });
+  overlay.querySelector("#ratingSkip").onclick = () => overlay.remove();
+  overlay.querySelector("#ratingSubmit").onclick = async () => {
+    if (!stars) return toast("Choose a star rating first");
+    const res = await fetch("/api/site-rating", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ stars, comment: overlay.querySelector("#ratingComment").value }),
+    });
+    overlay.remove();
+    toast(res.ok ? "Thanks for your rating" : "Could not save rating");
+    loadSiteRating();
+  };
+}
+async function loadSiteRating() {
+  try {
+    const r = await (await fetch("/api/site-rating")).json();
+    if (!r.count) return;
+    let badge = document.getElementById("siteRatingBadge");
+    if (!badge) {
+      badge = document.createElement("span");
+      badge.id = "siteRatingBadge";
+      badge.style.cssText = "font-size:13px;font-weight:600;color:#b4552d;white-space:nowrap";
+      document.querySelector(".brand")?.after(badge);
+    }
+    badge.textContent = "★ " + r.average + " (" + r.count + ")";
+  } catch {}
+}
+loadSiteRating();
