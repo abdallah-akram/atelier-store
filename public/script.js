@@ -577,13 +577,15 @@ $("checkoutBtn").onclick = async () => {
 // ---------- Account link + delivery form (injected, all pages) ----------
 (function setupAccount() {
   const cartBtn = $("cartBtn");
+  // Move cart out of the blurred nav so position:fixed floats over the page
+  if (cartBtn) document.body.appendChild(cartBtn);
   if (cartBtn && !$("accountLink")) {
     const a = document.createElement("a");
     a.id = "accountLink";
     a.className = "account-link";
     a.href = imgPrefix + "account.html";
     a.textContent = "Account";
-    cartBtn.parentNode.insertBefore(a, cartBtn);
+    document.querySelector(".nav-actions")?.appendChild(a);
   }
   const drawer = $("cartDrawer");
   if (drawer && $("checkoutBtn") && !$("deliveryForm")) {
