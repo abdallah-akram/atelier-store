@@ -1787,3 +1787,5 @@ table.size td{padding:13px 14px;border-top:1px solid #e4d8c4}
 .cta{text-align:center;background:#26221d;color:#f3ead9;border-radius:20px;padding:42px 24px;margin-top:44px}
 .cta h2{font-family:Fraunces,Georgia,serif;font-size:32px;margin:0 0 12px}
 .cta a{display:inline-block;background:#b4552d;color:#fff;padding:13px 28px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:10px}
+
+.promise-bar{background:var(--walnut);color:var(--paper);text-align:center;padding:8px 16px;font-size:13px}
