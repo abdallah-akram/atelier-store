@@ -1675,3 +1675,5 @@ img{max-width:100%}
 
 .brand{display:inline-flex!important;align-items:center!important;gap:12px}
 .brand span{display:inline-flex;align-items:center;line-height:1}
+
+.brand{gap:8px!important}.brand .logo{width:40px;height:40px;flex:none}.brand span{line-height:1!important;transform:translateY(1px)}
