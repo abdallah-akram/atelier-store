@@ -967,3 +967,21 @@ async function loadSiteRating() {
   } catch {}
 }
 loadSiteRating();
+
+// Footer support links + real phone on every page
+document.querySelectorAll('a[href^="mailto:support@"]').forEach((a) => { a.href = "mailto:support@atelierstore.example"; a.textContent = "support@atelierstore.example"; });
+document.querySelectorAll('a[href^="tel:"]').forEach((a) => { a.href = "tel:+201024890864"; a.textContent = "01024890864"; });
+const footerInner = document.querySelector(".footer-inner, footer");
+if (footerInner && !footerInner.querySelector('a[href="support.html"]')) {
+  const sup = document.createElement("a");
+  sup.href = location.pathname.includes("/admin/") ? "../support.html" : "support.html";
+  sup.textContent = "Support";
+  footerInner.appendChild(sup);
+}
+
+// Footer About links -> real pages
+const FOOTER_PAGES = { "Our story": "about.html", "Quality & fabrics": "quality.html", "Size guide": "size-guide.html", "Careers": "careers.html" };
+document.querySelectorAll("footer a").forEach((a) => {
+  const page = FOOTER_PAGES[a.textContent.trim()];
+  if (page) a.href = (location.pathname.includes("/admin/") ? "../" : "") + page;
+});
