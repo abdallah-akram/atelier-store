@@ -1683,3 +1683,7 @@ img{max-width:100%}
 .custom-select-option{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:9px;font:inherit;cursor:pointer}
 .custom-select-option:hover{background:#f3ead9}
 .custom-select-option.active{background:#b4552d;color:#fff}
+
+.brand{display:flex!important;align-items:center!important;gap:8px!important}
+.brand svg.logo{display:block!important;width:40px!important;height:40px!important}
+.brand span{display:flex!important;align-items:center!important;height:40px!important;line-height:40px!important;transform:none!important}
