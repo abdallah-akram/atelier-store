@@ -34,7 +34,7 @@ tr:last-child td{border-bottom:0}
 </style></head><body>
 <div class="orders-wrap">
 <a class="back" href="/admin">← Back to dashboard</a>
-<h1>Orders</h1><p class="muted">Each customer order in its own table. Change the status and the customer sees it in Track my orders.</p>
+<h1>Orders</h1><input id="orderSearch" placeholder="Search phone or order number" oninput="render()"><button onclick="exportCsv()">Export CSV</button><p class="muted">Each customer order in its own table. Change the status and the customer sees it in Track my orders.</p>
 <div id="orders"><p class="muted">Loading orders…</p></div>
 </div>
 <script>
@@ -81,10 +81,10 @@ async function load(){
   const tabs=[["all","All orders"],["pending","Pending"],["shipped","Shipped"],["delivered","Delivered"],["cancelled","Cancelled"]];
   let current="all";
   const render=()=>{
-    const shown=current==="all"?orders.filter(o=>o.status!=="cancelled"):byStatus(current);
+    const q=(document.getElementById("orderSearch")?.value||"").toLowerCase();const shown=(current==="all"?orders:byStatus(current)).filter(o=>!q||JSON.stringify(o).toLowerCase().includes(q));
     document.getElementById("orders").innerHTML=
       `<div class="tabs">${tabs.map(([key,label])=>{
-        const n=key==="all"?orders.filter(o=>o.status!=="cancelled").length:byStatus(key).length;
+        const n=key==="all"?orders.length:byStatus(key).length;
         return `<button class="tab ${key===current?"active":""}" data-tab="${key}">${label}<span class="count">${n}</span></button>`;
       }).join("")}</div>` +
       (current==="cancelled"
@@ -167,5 +167,5 @@ document.addEventListener("click", () =>
   document.querySelectorAll(".custom-select.open").forEach((w) => w.classList.remove("open")),
 );
 });
-</script></body></html>
+function exportCsv(){const rows=[["id","date","customer","phone","total","status"],...orders.map(o=>[o._id,o.createdAt,o.customer?.name,o.customer?.phone,o.total,o.status])];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));a.download="orders.csv";a.click();}</script></body></html>
 <style>@media(max-width:820px){.orders-wrap{padding:24px 14px 50px}.order-head{flex-direction:column}table{display:block;overflow-x:auto;white-space:nowrap}.tabs{gap:6px}.tab{padding:9px 13px;font-size:14px}}</style>
