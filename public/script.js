@@ -659,7 +659,7 @@ $("checkoutBtn").onclick = async () => {
           av.id = "avatarCircle";
           av.href = "/account.html";
           av.title = "My profile";
-          av.style.cssText = "width:34px;height:34px;border-radius:50%;background:#b4552d;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;overflow:hidden;flex:none;text-decoration:none";
+          av.style.cssText = "margin-left:-14px;margin-right:-18px;width:34px;height:34px;border-radius:50%;background:#b4552d;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;overflow:hidden;flex:none;text-decoration:none";
           av.innerHTML = user.avatar
             ? `<img src="${user.avatar}" style="width:100%;height:100%;object-fit:cover">`
             : esc(user.name.trim()[0].toUpperCase());
@@ -667,7 +667,7 @@ $("checkoutBtn").onclick = async () => {
           const nameLink = document.createElement("a");
           nameLink.href = "/account.html";
           nameLink.textContent = user.name.split(" ")[0];
-          nameLink.style.cssText = "font-weight:700;color:inherit;text-decoration:none;white-space:nowrap";
+          nameLink.style.cssText = "margin-right:-10px;font-weight:700;color:inherit;text-decoration:none;white-space:nowrap";
           if (brand) { brand.before(av); av.after(nameLink); }
           else link.before(av);
           link.textContent = "My account";
