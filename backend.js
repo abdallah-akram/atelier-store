@@ -28,8 +28,13 @@ app.use(express.static(path.join(__dirname, "public")));
 const crypto = require("crypto");
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || "admin";
+// Stable across serverless instances/restarts so logins survive refresh
 const SESSION_SECRET =
-  process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex");
+  process.env.SESSION_SECRET ||
+  crypto
+    .createHash("sha256")
+    .update(ADMIN_PASSWORD + "|" + (process.env.MONGO_URI || "atelier"))
+    .digest("hex");
 const sign = (v) =>
   crypto.createHmac("sha256", SESSION_SECRET).update(v).digest("hex");
 const makeToken = () => {
@@ -67,9 +72,40 @@ const requireAdmin = (req, res, next) =>
   isAdmin(req) ? next() : res.status(401).json({ error: "Unauthorized" });
 app.get("/admin/login", (req, res) => {
   if (isAdmin(req)) return res.redirect("/admin");
-  res.send(
-    `<!doctype html><html><head><meta charset="utf-8"><title>Admin Login</title><style>body{font-family:Inter,Arial;background:#efe7da;display:grid;place-items:center;height:100vh;margin:0}form{background:#fffaf2;padding:32px;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.12);width:320px}h1{font-family:Georgia;margin:0 0 16px}input,button{width:100%;padding:12px;border-radius:8px;border:1px solid #d8cbb8;box-sizing:border-box;margin:8px 0}button{background:#2b211a;color:#fff;cursor:pointer}</style></head><body><form method="post" action="/admin/login"><h1>Admin Login</h1><input name="username" placeholder="Username" required autofocus><input type="password" name="password" placeholder="Password" required><button>Login</button></form></body></html>`,
-  );
+  res.send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Login — Atelier Store</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{font-family:Inter,Arial,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;padding:40px 20px;background:url("/images/hero-formal.jpg") center/cover no-repeat;position:relative}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(24,16,10,.78),rgba(24,16,10,.45) 55%,rgba(24,16,10,.25))}
+.shell{position:relative;width:min(1020px,100%);display:grid;grid-template-columns:1.05fr .95fr;background:#fffaf2;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.photo{position:relative;min-height:540px;background:url("/images/hero-semi-formal.jpg") center 12%/cover no-repeat}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(24,16,10,.82))}
+.photo-copy{position:absolute;left:34px;right:34px;bottom:32px;z-index:1;color:#fff}
+.photo-copy h2{font-family:Fraunces,Georgia,serif;font-size:38px;line-height:1.1;margin:0 0 10px}
+.photo-copy p{margin:0;opacity:.88;line-height:1.6}
+.panel{padding:42px 40px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{color:#b4552d;letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700;margin:0 0 8px}
+h1{font-family:Fraunces,Georgia,serif;font-size:36px;margin:0 0 8px}
+.sub{color:#6f6152;margin:0 0 24px;line-height:1.6}
+form{display:grid;gap:12px}
+input{width:100%;padding:13px 14px;border:1px solid #d8cbb8;border-radius:10px;background:#fff;font:inherit}
+input:focus{outline:2px solid rgba(180,85,45,.2);border-color:#b4552d}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#b4552d;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:#9c4825}
+.perks{display:grid;gap:8px;margin-top:26px;padding-top:20px;border-top:1px solid #e4d8c4;color:#6f6152;font-size:14px}
+@media(max-width:820px){.shell{grid-template-columns:1fr}.photo{min-height:220px}.panel{padding:30px 24px}}
+</style></head><body>
+<div class="shell">
+<div class="photo"><div class="photo-copy"><h2>Store dashboard,<br/>under your control.</h2><p>Manage products, prices, stock and customer orders from one place.</p></div></div>
+<div class="panel">
+<p class="eyebrow">Atelier Store · Admin</p>
+<h1>Welcome back</h1>
+<p class="sub">Log in to the admin dashboard to manage the store.</p>
+<form method="post" action="/admin/login">
+<input name="username" placeholder="Username" required autofocus autocomplete="username">
+<input type="password" name="password" placeholder="Password" required autocomplete="current-password">
+<button>Log in</button>
+</form>
+<div class="perks"><span>332 products in the catalogue</span><span>Orders with customer and delivery details</span><span>Stock updates instantly on the storefront</span></div>
+</div></div></body></html>`);
 });
 app.post(
   "/admin/login",
