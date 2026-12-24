@@ -793,7 +793,7 @@ if (location.pathname.startsWith("/admin")) {
 
 // ---------- Custom dropdowns (site design, every select) ----------
 function enhanceSelect(sel) {
-  if (sel.classList.contains("enhanced")) return;
+  if (sel.classList.contains("enhanced") || sel.id === "sort") return;
   sel.classList.add("enhanced");
   const wrap = document.createElement("div");
   wrap.className = "custom-select";
@@ -855,4 +855,14 @@ if (location.pathname.startsWith("/admin")) {
     };
     menu.appendChild(a);
   }
+}
+
+// Floating back arrow (hidden on the homepage)
+if (!["/", "/index.html"].includes(location.pathname)) {
+  const back = document.createElement("button");
+  back.className = "back-arrow";
+  back.textContent = "←";
+  back.title = "Back";
+  back.onclick = () => (history.length > 1 ? history.back() : (location.href = "/"));
+  document.body.appendChild(back);
 }
