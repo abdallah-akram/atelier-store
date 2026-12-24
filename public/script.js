@@ -615,6 +615,18 @@ $("checkoutBtn").onclick = async () => {
     const total = drawer.querySelector(".cart-total");
     drawer.insertBefore(form, total);
     $("deliveryCity").addEventListener("change", renderCart);
+    // Keep delivery details across refresh and drawer close/open
+    const ids = ["deliveryName","deliveryPhone","deliveryAddress","deliveryCity","deliveryNotes"];
+    try {
+      const saved = JSON.parse(localStorage.getItem("atelier-delivery") || "{}");
+      for (const id of ids) if (saved[id]) $(id).value = saved[id];
+    } catch {}
+    for (const id of ids)
+      $(id).addEventListener("input", () => {
+        const data = {};
+        for (const i of ids) data[i] = $(i).value;
+        try { localStorage.setItem("atelier-delivery", JSON.stringify(data)); } catch {}
+      });
   }
   fetch("/api/auth/me")
     .then((r) => (r.ok ? r.json() : null))
@@ -636,11 +648,14 @@ $("checkoutBtn").onclick = async () => {
         try {
           localStorage.removeItem("atelier-cart-guest");
         } catch {}
-        if ($("deliveryName")) $("deliveryName").value = user.name || "";
-        if ($("deliveryPhone")) $("deliveryPhone").value = user.phone || "";
-        if ($("deliveryAddress"))
+        if ($("deliveryName") && !$("deliveryName").value)
+          $("deliveryName").value = user.name || "";
+        if ($("deliveryPhone") && !$("deliveryPhone").value)
+          $("deliveryPhone").value = user.phone || "";
+        if ($("deliveryAddress") && !$("deliveryAddress").value)
           $("deliveryAddress").value = user.address || "";
-        if ($("deliveryCity") && user.city) $("deliveryCity").value = user.city;
+        if ($("deliveryCity") && user.city && !$("deliveryAddress").value)
+          $("deliveryCity").value = user.city;
         renderCart();
       }
     })
