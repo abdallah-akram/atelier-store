@@ -22,8 +22,7 @@ function addCurrent(){const size=(document.getElementById("pSize")||{}).value||"
  const item=cart.find(x=>x._id===current._id&&(x.size||"")===size);
  if(item)item.quantity++;else cart.push({...current,size,quantity:1});
  localStorage.setItem(key,JSON.stringify(cart));location.reload();}
-fetch("/api/products?limit=500").then(r=>r.json()).then(list=>{
- const p=list.find(x=>x._id===id)||list[0]; if(!p)return; current=p;
+fetch("/api/products/"+encodeURIComponent(id)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(p=>{ current=p;
  document.title=p.name+" — ELLIOT STORE"; const sizes=sizesFor(p);
  document.getElementById("productDetail").innerHTML=`
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px">
@@ -40,5 +39,5 @@ fetch("/api/products?limit=500").then(r=>r.json()).then(list=>{
  </div></div>`;
  if(sizes.length&&sizes[0]==="S")document.getElementById("sizeGuide").innerHTML=`<h2>Size guide</h2><table style="width:100%;border-collapse:collapse;background:#fffaf2"><tr><th style="padding:12px;text-align:left">Size</th><th style="padding:12px;text-align:left">Chest (cm)</th><th style="padding:12px;text-align:left">Waist (cm)</th></tr>${[["S","88-92","76"],["M","96-100","81"],["L","104-108","86"],["XL","112-116","91"]].map(r=>`<tr>${r.map(c=>`<td style="padding:12px">${c}</td>`).join("")}</tr>`).join("")}</table>`;
  else if(sizes.length&&sizes[0]===40)document.getElementById("sizeGuide").innerHTML=`<h2>Shoe sizes</h2><p>EU 40–45. If between sizes, choose the larger size.</p>`;
-});
+}).catch(()=>{document.getElementById("productDetail").innerHTML="<h1>Product not found</h1><p><a href=\"index.html\">Back to store</a></p>";});
 </script><script src="script.js"></script></body></html>

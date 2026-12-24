@@ -1077,3 +1077,5 @@ f.innerHTML='<option value="">All prices</option><option value="1000">Under 1,00
 f.onchange=()=>{document.querySelectorAll(".product-card,.card").forEach(c=>{const m=c.textContent.replace(/,/g,"").match(/(\d+)\s*EGP/);const price=m?+m[1]:0;
 c.style.display=!f.value||(f.value==="999999"?price>=3000:price<=+f.value)?"":"none";});};
 sortEl.parentNode.insertBefore(f,sortEl.nextSibling);}
+
+document.title=document.title.replace(/Atelier Store/gi,'ELLIOT STORE');
