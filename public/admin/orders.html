@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orders — Atelier Store Admin</title>
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg?v=2">
 <link rel="stylesheet" href="../style.css">
 <style>
-body{background:#f7f1e6}.orders-wrap{max-width:1150px;margin:0 auto;padding:36px 24px 70px}
+body{background:#f7f1e6}.orders-wrap{max-width:none;margin:0;padding:36px 40px 70px}
 .orders-wrap h1{font-family:Fraunces,Georgia,serif;font-size:40px;margin:8px 0}
 .order-card{background:#fffaf2;border:1px solid #e4d8c4;border-radius:16px;padding:20px;margin:18px 0}
 .order-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
@@ -16,7 +17,7 @@ tr:last-child td{border-bottom:0}
 .prod{display:flex;align-items:center;gap:14px}
 .prod img{width:74px;height:56px;object-fit:cover;border-radius:9px;background:#efe7da}
 .totals{display:flex;gap:28px;justify-content:flex-end;padding-top:12px;font-weight:600;flex-wrap:wrap}
-.customer{line-height:1.55}
+.customer{line-height:1.55}.custom-select{width:220px}
 </style></head><body>
 <div class="orders-wrap">
 <a class="back" href="/admin">← Back to dashboard</a>
@@ -38,9 +39,12 @@ async function load(){
         <strong>${esc(o.customer?.name)}</strong> · ${esc(o.customer?.phone)} · ${esc(o.customer?.email)}<br>
         <span class="muted">${esc(o.customer?.address)}, ${esc(o.customer?.city)}${o.customer?.notes?" · Note: "+esc(o.customer.notes):""}${o.status==="cancelled"?"<br><strong style=\"color:#b4552d\">Cancelled</strong>"+(o.cancelReason?" · Reason: "+esc(o.cancelReason):""):""}</span>
       </div>
+      <span style="display:flex;gap:10px;align-items:flex-start">
       <select class="order-status" data-id="${o._id}">
         ${["pending","shipped","delivered","cancelled"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}
       </select>
+      <button class="save-status" data-id="${o._id}" style="padding:11px 18px;border:0;border-radius:9px;background:#b4552d;color:#fff;font:inherit;font-weight:700;cursor:pointer">Save</button>
+      </span>
     </div>
     <table>
       <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Line total</th></tr></thead>
@@ -53,9 +57,13 @@ async function load(){
     </table>
     <div class="totals"><span>Subtotal ${egp(o.subtotal)}</span><span>Shipping ${egp(o.shippingFee)}</span><span>Total ${egp(o.total)}</span></div>
    </div>`).join(""):'<p class="muted">No orders yet.</p>';
-  document.querySelectorAll(".order-status").forEach(sel=>{
-    sel.onchange=async()=>{
-      await fetch("/api/orders/"+sel.dataset.id+"/status",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:sel.value})});
+  document.querySelectorAll(".save-status").forEach(btn=>{
+    btn.onclick=async()=>{
+      const sel=document.querySelector('.order-status[data-id="'+btn.dataset.id+'"]');
+      btn.textContent="Saving…";
+      const res=await fetch("/api/orders/"+btn.dataset.id+"/status",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:sel.value})});
+      btn.textContent=res.ok?"Saved ✓":"Save";
+      setTimeout(()=>btn.textContent="Save",1800);
     };
   });
 }
