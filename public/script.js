@@ -358,26 +358,15 @@ async function loadStats() {
     : '<p class="muted">No data yet — add products to see the chart.</p>';
   const orders = await (await fetch("/api/orders")).json();
   $("recentOrders").innerHTML = orders.length
-    ? orders
-        .map(
-          (o) =>
-            `<div class="order-line"><span><strong>#${String(o._id).slice(-6).toUpperCase()}</strong> · ${new Date(o.createdAt).toLocaleString()}<br>${esc(o.customer?.email || "")}<br><strong>${esc(o.customer?.name || "Customer")}</strong><br>${esc(o.customer?.phone || "")}<br><small>${esc(o.customer?.address || "")}, ${esc(o.customer?.city || "")}${o.customer?.notes ? " · Note: " + esc(o.customer.notes) : ""}</small><br><small>${o.items.map((i) => i.quantity + " × " + esc(i.name) + " (" + fmt(i.price) + ")").join(", ")} · shipping ${fmt(o.shippingFee || 0)}</small></span><strong>${fmt(o.total)}</strong>
-            <select class="order-status" data-id="${o._id}">
-              ${["pending","shipped","delivered","cancelled"].map((s)=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}
-            </select></div>`,
-        )
-        .join("")
+    ? orders.slice(0, 5).map((o) =>
+        `<a class="order-line" href="/admin/orders.html" style="text-decoration:none;color:inherit;cursor:pointer">
+          <span><strong>#${String(o._id).slice(-6).toUpperCase()}</strong> · ${esc(o.customer?.name || "Customer")}<br>
+          <small>${o.items.reduce((a, i) => a + i.quantity, 0)} item(s) · ${new Date(o.createdAt).toLocaleDateString()}</small></span>
+          <span style="text-align:right"><strong>${fmt(o.total)}</strong><br>
+          <small style="text-transform:capitalize;font-weight:700;color:${{pending:"#b8860b",shipped:"#2563eb",delivered:"#2e7d32",cancelled:"#b4552d"}[o.status]}">${esc(o.status)}</small></span>
+        </a>`).join("") +
+      `<a href="/admin/orders.html" style="display:block;text-align:center;margin-top:14px;font-weight:700;color:#b4552d;text-decoration:none">View all orders →</a>`
     : '<p class="muted">No orders yet.</p>';
-  document.querySelectorAll(".order-status").forEach((sel) => {
-    sel.onchange = async () => {
-      const res = await fetch("/api/orders/" + sel.dataset.id + "/status", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: sel.value }),
-      });
-      toast(res.ok ? "Order status updated" : "Could not update status");
-    };
-  });
 }
 
 async function refresh() {
