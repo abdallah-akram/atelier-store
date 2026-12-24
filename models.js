@@ -85,14 +85,6 @@ const reviewSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-module.exports = {
-  SiteRating,
-  User: mongoose.model("User", userSchema),
-  Product: mongoose.model("Product", productSchema),
-  Order: mongoose.model("Order", orderSchema),
-  Review: mongoose.model("Review", reviewSchema),
-};
-
 const siteRatingSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
@@ -102,3 +94,11 @@ const siteRatingSchema = new mongoose.Schema(
   { timestamps: true },
 );
 const SiteRating = mongoose.model("SiteRating", siteRatingSchema);
+
+module.exports = {
+  SiteRating,
+  User: mongoose.model("User", userSchema),
+  Product: mongoose.model("Product", productSchema),
+  Order: mongoose.model("Order", orderSchema),
+  Review: mongoose.model("Review", reviewSchema),
+};
