@@ -240,6 +240,29 @@ app.get("/api/auth/me", async (req, res) => {
   res.json(publicUser(user));
 });
 
+// Customer profile: edit details + change password
+app.patch("/api/auth/profile", async (req, res) => {
+  const userId = currentUserId(req);
+  if (!userId) return res.status(401).json({ error: "Not logged in" });
+  const user = await User.findById(userId);
+  if (!user) return res.status(401).json({ error: "Not logged in" });
+  const name = String(req.body.name || "").trim();
+  if (!name) return res.status(400).json({ error: "Name is required" });
+  user.name = name;
+  user.phone = String(req.body.phone || "").trim();
+  user.address = String(req.body.address || "").trim();
+  user.city = String(req.body.city || "").trim();
+  if (req.body.newPassword) {
+    if (!checkPassword(req.body.currentPassword || "", user.passwordHash))
+      return res.status(401).json({ error: "Current password is wrong" });
+    if (String(req.body.newPassword).length < 6)
+      return res.status(400).json({ error: "Password must be at least 6 characters" });
+    user.passwordHash = hashPassword(String(req.body.newPassword));
+  }
+  await user.save();
+  res.json(publicUser(user));
+});
+
 // Shipping fee by delivery zone (EGP); free above 5,000 EGP
 const SHIPPING = {
   "Cairo & Giza": 60,
@@ -444,6 +467,55 @@ app.post("/api/my-orders/:id/cancel", async (req, res) => {
   for (const i of order.items)
     await Product.findByIdAndUpdate(i.product, { $inc: { stock: i.quantity } });
   res.json(order);
+});
+
+// Customer can edit quantities/remove items within 2 hours
+app.post("/api/my-orders/:id/edit", async (req, res) => {
+  const userId = currentUserId(req);
+  if (!userId) return res.status(401).json({ error: "Not logged in" });
+  const order = await Order.findOne({ _id: req.params.id, user: userId });
+  if (!order) return res.status(404).json({ error: "Order not found" });
+  if (order.status !== "pending" || Date.now() - new Date(order.createdAt).getTime() > 2 * 60 * 60 * 1000)
+    return res.status(400).json({ error: "Editing window (2 hours) has passed. Please contact support." });
+  const wanted = new Map();
+  for (const item of req.body.items || []) {
+    const qty = Number(item.quantity);
+    if (!Number.isInteger(qty) || qty < 0 || qty > 99)
+      return res.status(400).json({ error: "Invalid quantity" });
+    if (qty > 0) wanted.set(String(item.productId), qty);
+  }
+  if (!wanted.size) return res.status(400).json({ error: "Order cannot be empty — cancel it instead" });
+  // Return old stock, then take new stock
+  for (const i of order.items)
+    await Product.findByIdAndUpdate(i.product, { $inc: { stock: i.quantity } });
+  const taken = [];
+  try {
+    let total = 0;
+    const items = [];
+    for (const [productId, quantity] of wanted) {
+      const product = await Product.findOneAndUpdate(
+        { _id: productId, stock: { $gte: quantity } },
+        { $inc: { stock: -quantity } },
+        { returnDocument: "after" },
+      );
+      if (!product) throw new Error("Not enough stock for a product");
+      taken.push({ productId, quantity });
+      total += product.price * quantity;
+      items.push({ product: product._id, name: product.name, image: product.image, price: product.price, quantity });
+    }
+    order.items = items;
+    order.subtotal = total;
+    order.shippingFee = shippingFee(order.customer.city, total);
+    order.total = total + order.shippingFee;
+    await order.save();
+    res.json(order);
+  } catch (err) {
+    for (const { productId, quantity } of taken)
+      await Product.findByIdAndUpdate(productId, { $inc: { stock: quantity } });
+    for (const i of order.items)
+      await Product.findByIdAndUpdate(i.product, { $inc: { stock: -i.quantity } });
+    res.status(400).json({ error: err.message });
+  }
 });
 
 app.get("/api/orders", requireAdmin, async (req, res) => {
