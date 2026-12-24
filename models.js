@@ -60,6 +60,7 @@ const orderSchema = new mongoose.Schema(
         image: String, // product image at the time of the order
         price: { type: Number, required: true }, // price at the time of the order
         quantity: { type: Number, required: true, min: 1 },
+        size: { type: String, default: "" },
       },
     ],
     total: { type: Number, required: true },

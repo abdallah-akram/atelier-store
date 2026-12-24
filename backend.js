@@ -29,12 +29,8 @@ const crypto = require("crypto");
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || "admin";
 // Stable across serverless instances/restarts so logins survive refresh
-const SESSION_SECRET =
-  process.env.SESSION_SECRET ||
-  crypto
-    .createHash("sha256")
-    .update(ADMIN_PASSWORD + "|" + (process.env.MONGO_URI || "atelier"))
-    .digest("hex");
+const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex");
+if (!process.env.SESSION_SECRET) console.warn("SESSION_SECRET not set");
 const sign = (v) =>
   crypto.createHmac("sha256", SESSION_SECRET).update(v).digest("hex");
 const makeToken = () => {
@@ -331,6 +327,10 @@ app.get("/api/products", async (req, res) => {
   );
 });
 
+app.get("/api/products/:id", async (req, res) => {
+  try { const p = await Product.findById(req.params.id); if (!p) return res.status(404).json({error:"Product not found"}); res.json(p); }
+  catch { res.status(404).json({error:"Product not found"}); }
+});
 // Only these fields may be written from the dashboard (no rating/reviewsCount)
 const productFields = (body) => {
   const out = {};
@@ -590,13 +590,13 @@ app.patch("/api/orders/:id/status", requireAdmin, async (req, res) => {
   const allowed = ["pending", "shipped", "delivered", "cancelled"];
   if (!allowed.includes(req.body.status))
     return res.status(400).json({ error: "Invalid status" });
-  const order = await Order.findByIdAndUpdate(
-    req.params.id,
-    { status: req.body.status },
-    { new: true },
-  );
-  if (!order) return res.status(404).json({ error: "Order not found" });
-  res.json(order);
+  const existing = await Order.findById(req.params.id);
+  if (!existing) return res.status(404).json({ error: "Order not found" });
+  if (req.body.status === "cancelled" && existing.status !== "cancelled")
+    for (const i of existing.items) await Product.updateOne({_id:i.product},{$inc:{stock:i.quantity}});
+  if (req.body.status !== "cancelled" && existing.status === "cancelled")
+    for (const i of existing.items) await Product.updateOne({_id:i.product},{$inc:{stock:-i.quantity}});
+  existing.status = req.body.status; await existing.save(); res.json(existing);
 });
 
 // ---------- Seed sample products ----------
