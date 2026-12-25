@@ -45,6 +45,23 @@ const TRANSITIONS={pending:["pending","preparing","shipped","cancelled"],prepari
 const COLORS={pending:"#b8860b",preparing:"#7c5cbf",shipped:"#2563eb",delivered:"#2e7d32",cancelled:"#b4552d"};
 const BGS={pending:"#fdf3d7",preparing:"#eee9fb",shipped:"#e3ecfd",delivered:"#e2f2e4",cancelled:"#fbe9e0"};
 function queueSearch(){clearTimeout(searchTimer);searchTimer=setTimeout(()=>{page=1;load();},300);}
+// CSV export is generated server-side behind admin auth (formula-injection
+// safe); this button just downloads it with the current filter/search.
+async function exportCsv(){
+  const q=new URLSearchParams();
+  if(current!=="all")q.set("status",current);
+  const search=document.getElementById("orderSearch")?.value.trim();
+  if(search)q.set("search",search);
+  const res=await fetch("/api/orders/export.csv?"+q);
+  if(res.status===401){location.href="/admin/login";return;}
+  if(!res.ok){alert("Could not export orders");return;}
+  const blob=await res.blob();
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="elliot-orders.csv";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
 async function load(){
   const q=new URLSearchParams({page,limit:20});
   if(current!=="all")q.set("status",current);
@@ -123,5 +140,6 @@ function bindSave(){
     };
   });
 }
+load();
 </script></body></html>
 <style>@media(max-width:820px){.orders-wrap{padding:24px 14px 50px}.order-head{flex-direction:column}table{display:block;overflow-x:auto;white-space:nowrap}.tabs{gap:6px}.tab{padding:9px 13px;font-size:14px}}</style>
