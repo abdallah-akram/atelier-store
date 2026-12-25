@@ -987,7 +987,7 @@ const csvCell = (value) => {
 };
 const buildOrdersCsv = (orders) => {
   const header = ["Order", "Date", "Customer", "Email", "Phone", "Address", "City",
-    "Payment", "Status", "Item", "Size", "Qty", "Price", "Line total",
+    "Payment", "Payment status", "Status", "Item", "Size", "Qty", "Price", "Line total",
     "Subtotal", "Shipping", "Total"];
   const rows = [header.map(csvCell).join(",")];
   for (const o of orders)
@@ -997,7 +997,7 @@ const buildOrdersCsv = (orders) => {
         o.createdAt ? new Date(o.createdAt).toISOString() : "",
         o.customer?.name || "", o.customer?.email || "", o.customer?.phone || "",
         o.customer?.address || "", o.customer?.city || "",
-        o.paymentMethod || "Cash on delivery", o.status || "",
+        o.paymentMethod || "Cash on delivery", o.paymentStatus || "unpaid", o.status || "",
         i.name || "", i.size || "One size", i.quantity, i.price,
         (Number(i.price) || 0) * (Number(i.quantity) || 0),
         o.subtotal, o.shippingFee, o.total,
@@ -1008,6 +1008,35 @@ const validatePaymentMethod = (value) => {
   const method = String(value || "Cash on delivery");
   if (!PAYMENT_METHODS.includes(method)) throw new Error("Choose a payment method");
   return method;
+};
+// Manual-payment receipt: a base64 image data URL, capped at 2.8 MB of
+// decoded bytes (same cap as product images, so the JSON body stays
+// under Vercel's limit). Type is checked by magic bytes, not just the
+// declared MIME, so a renamed non-image cannot pass.
+const PAYMENT_PROOF_MAX_BYTES = Math.floor(2.8 * 1024 * 1024);
+const validatePaymentProof = (value) => {
+  const raw = String(value || "");
+  const match = raw.match(/^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/);
+  if (!match) throw new Error("Upload a PNG, JPG or WebP screenshot of the receipt");
+  const bytes = Buffer.from(match[2], "base64");
+  if (!bytes.length || bytes.length > PAYMENT_PROOF_MAX_BYTES)
+    throw new Error("Receipt image is too large. Please choose an image under 2.8 MB.");
+  const isPng = bytes.length > 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+  const isJpeg = bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  const isWebp = bytes.length > 12 && bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP";
+  const ok = (match[1] === "png" && isPng) || (match[1] === "jpeg" && isJpeg) || (match[1] === "webp" && isWebp);
+  if (!ok) throw new Error("Upload a PNG, JPG or WebP screenshot of the receipt");
+  return raw;
+};
+// Order shape safe to send to its owner or admin lists: never the
+// receipt image itself (select:false already excludes it; this also
+// covers documents loaded with the proof selected).
+const publicOrder = (order) => {
+  const o = order && order.toObject ? order.toObject() : { ...(order || {}) };
+  o.hasPaymentProof = Boolean(o.paymentProofUploadedAt);
+  delete o.paymentProof;
+  if (!o.paymentStatus) o.paymentStatus = "unpaid";
+  return o;
 };
 // Merge duplicate checkout lines; validate quantity + size label shape.
 // Category-level size validation happens against the product document.
@@ -1349,10 +1378,9 @@ app.post("/api/orders", async (req, res) => {
 app.get("/api/my-orders", async (req, res) => {
   const userId = currentUserId(req);
   if (!userId) return res.status(401).json({ error: "Not logged in" });
-  res.json(
-    await Order.find({ user: userId, checkoutState: { $in: ["", null] } })
-      .sort({ createdAt: -1 }).limit(20),
-  );
+  const orders = await Order.find({ user: userId, checkoutState: { $in: ["", null] } })
+    .sort({ createdAt: -1 }).limit(20).lean();
+  res.json(orders.map(publicOrder));
 });
 
 // Customer can cancel within 2 hours of ordering; after that, support.
@@ -1480,6 +1508,83 @@ app.post("/api/my-orders/:id/edit", async (req, res) => {
   }
 });
 
+// ---------- Manual payment confirmation (Vodafone Cash / InstaPay) ----------
+// Customer uploads the receipt screenshot for their own order; admin
+// then verifies or rejects it. That is how the store knows they paid.
+app.post("/api/orders/:id/payment-proof", rateLimit("payment-proof", 20, 15 * 60 * 1000), async (req, res) => {
+  const userId = currentUserId(req);
+  if (!userId) return res.status(401).json({ error: "Please log in to upload your receipt", code: "LOGIN_REQUIRED" });
+  if (!mongoose.isValidObjectId(req.params.id))
+    return res.status(404).json({ error: "Order not found" });
+  let proof;
+  try {
+    proof = validatePaymentProof(req.body && req.body.proof);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
+  }
+  const reference = cleanText(req.body && req.body.reference, 80);
+  const order = await Order.findOne({ _id: req.params.id, user: userId });
+  if (!order) return res.status(404).json({ error: "Order not found" });
+  if (!["Vodafone Cash", "InstaPay"].includes(order.paymentMethod))
+    return res.status(400).json({ error: "This order is cash on delivery; no receipt is needed" });
+  if (order.status === "cancelled")
+    return res.status(400).json({ error: "This order is cancelled" });
+  if (order.paymentStatus === "verified")
+    return res.status(409).json({ error: "Payment is already verified" });
+  const updated = await Order.findOneAndUpdate(
+    { _id: order._id, user: userId, paymentStatus: { $ne: "verified" } },
+    { $set: {
+      paymentProof: proof,
+      paymentReference: reference,
+      paymentStatus: "receipt_uploaded",
+      paymentProofUploadedAt: new Date(),
+      paymentReviewedAt: null,
+    } },
+    { returnDocument: "after" },
+  );
+  if (!updated) return res.status(409).json({ error: "Payment is already verified" });
+  res.json({
+    paymentStatus: updated.paymentStatus,
+    paymentReference: updated.paymentReference,
+    paymentProofUploadedAt: updated.paymentProofUploadedAt,
+  });
+});
+// Receipt image itself: only the order owner or admin may see it.
+app.get("/api/orders/:id/payment-proof", async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id))
+    return res.status(404).json({ error: "Order not found" });
+  const order = await Order.findById(req.params.id).select("+paymentProof").lean();
+  if (!order || !order.paymentProof)
+    return res.status(404).json({ error: "No receipt uploaded for this order" });
+  const userId = currentUserId(req);
+  const isOwner = userId && order.user && String(order.user) === String(userId);
+  if (!isAdmin(req) && !isOwner)
+    return res.status(403).json({ error: "Forbidden" });
+  res.setHeader("Cache-Control", "no-store");
+  res.json({
+    proof: order.paymentProof,
+    paymentStatus: order.paymentStatus || "unpaid",
+    paymentReference: order.paymentReference || "",
+    paymentProofUploadedAt: order.paymentProofUploadedAt || null,
+  });
+});
+// Admin marks a receipt verified or rejected; customer sees it in Track.
+app.patch("/api/orders/:id/payment-status", requireAdmin, async (req, res) => {
+  const next = String((req.body && req.body.paymentStatus) || "");
+  if (!["verified", "rejected"].includes(next))
+    return res.status(400).json({ error: "Choose verified or rejected" });
+  if (!mongoose.isValidObjectId(req.params.id))
+    return res.status(404).json({ error: "Order not found" });
+  const updated = await Order.findOneAndUpdate(
+    { _id: req.params.id, paymentStatus: "receipt_uploaded" },
+    { $set: { paymentStatus: next, paymentReviewedAt: new Date() } },
+    { returnDocument: "after" },
+  ).lean();
+  if (!updated)
+    return res.status(409).json({ error: "No receipt is waiting for review on this order" });
+  res.json(publicOrder(updated));
+});
+
 // Site rating after checkout; average shown at the top of the store
 app.post("/api/site-rating", async (req, res) => {
   const userId = currentUserId(req);
@@ -1565,7 +1670,7 @@ app.get("/api/orders", requireAdmin, async (req, res) => {
     for (const i of o.items) if (!i.image) i.image = img.get(String(i.product)) || "";
   const counts = { all: 0, pending: 0, preparing: 0, shipped: 0, delivered: 0, cancelled: 0 };
   for (const row of statusCounts) { counts[row._id] = row.count; counts.all += row.count; }
-  res.json({ orders, total, page, pages: Math.max(1, Math.ceil(total / limit)), limit, counts });
+  res.json({ orders: orders.map(publicOrder), total, page, pages: Math.max(1, Math.ceil(total / limit)), limit, counts });
 });
 
 // Admin updates order status; only agreed transitions are allowed and
@@ -1687,7 +1792,7 @@ async function main() {
 
 if (require.main === module) main();
 module.exports = app;
-module.exports.helpers = { SIZE_LABELS, PAYMENT_METHODS, ORDER_TRANSITIONS, suggestedSizeLabels, distributeStock, normalizeSizes, totalStock, publicProduct, productFields, buildNewProduct, cleanText, safeNextPath, parsePagination, csvCell, buildOrdersCsv, validatePaymentMethod, parseCheckoutItems, planOrderEdit, makeStockOps, runStockOps, insufficientStock, stockOpToken, noStockClaimInFlight, noStockOpsInFlight, planCompensationOps, recoverCheckoutOrders, mongoStockAdapter, applyOrderStockOps, compensateCheckoutOrder, sealCompensationJournal, stockOpAlreadyApplied,
+module.exports.helpers = { SIZE_LABELS, PAYMENT_METHODS, ORDER_TRANSITIONS, suggestedSizeLabels, distributeStock, normalizeSizes, totalStock, publicProduct, productFields, buildNewProduct, cleanText, safeNextPath, parsePagination, csvCell, buildOrdersCsv, validatePaymentMethod, validatePaymentProof, publicOrder, parseCheckoutItems, planOrderEdit, makeStockOps, runStockOps, insufficientStock, stockOpToken, noStockClaimInFlight, noStockOpsInFlight, planCompensationOps, recoverCheckoutOrders, mongoStockAdapter, applyOrderStockOps, compensateCheckoutOrder, sealCompensationJournal, stockOpAlreadyApplied,
   // Test-only: pause points inside applyOp for the MongoDB fencing
   // integration test. Pass null to clear.
   __setStockOpTestHooks: (hooks) => { stockOpTestHooks = hooks; } };

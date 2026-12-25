@@ -122,6 +122,19 @@ const orderSchema = new mongoose.Schema(
     },
     total: { type: Number, required: true },
     paymentMethod: { type: String, default: "Cash on delivery" },
+    // Manual Vodafone Cash / InstaPay confirmation: the customer uploads
+    // a receipt screenshot, then admin verifies or rejects it. The image
+    // itself is select:false so order lists/public APIs never carry it;
+    // only the owner-or-admin proof endpoint selects it explicitly.
+    paymentStatus: {
+      type: String,
+      enum: ["unpaid", "receipt_uploaded", "verified", "rejected"],
+      default: "unpaid",
+    },
+    paymentProof: { type: String, default: "", select: false },
+    paymentReference: { type: String, default: "", trim: true },
+    paymentProofUploadedAt: { type: Date, default: null },
+    paymentReviewedAt: { type: Date, default: null },
     cancelReason: { type: String, default: "" },
     status: {
       type: String,
