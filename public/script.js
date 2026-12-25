@@ -667,6 +667,14 @@ if($("checkoutBtn"))$("checkoutBtn").onclick = async () => {
   const paymentSelect = document.getElementById("paymentMethod");
   if (!paymentSelect || !["Cash on delivery", "InstaPay", "Vodafone Cash"].includes(paymentSelect.value))
     return toast("Choose a payment method");
+  // One idempotency key per checkout attempt, kept across retries so a
+  // lost response resumes the same order instead of ordering twice.
+  let checkoutKey = sessionStorage.getItem("checkoutKey");
+  if (!checkoutKey) {
+    checkoutKey = (crypto.randomUUID ? crypto.randomUUID()
+      : "ck-" + Date.now() + "-" + Math.random().toString(36).slice(2));
+    sessionStorage.setItem("checkoutKey", checkoutKey);
+  }
   const res = await fetch("/api/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -674,10 +682,12 @@ if($("checkoutBtn"))$("checkoutBtn").onclick = async () => {
       items: cart.map((i) => ({ productId: i._id, quantity: i.quantity, size: i.size || "" })),
       paymentMethod: paymentSelect.value,
       delivery,
+      checkoutKey,
     }),
   });
   const data = await res.json();
   if (!res.ok) return toast(data.error);
+  sessionStorage.removeItem("checkoutKey");
   cart = [];
   // Clear delivery details after the order is placed
   try {
@@ -849,7 +859,7 @@ if ($("imageFile"))
   $("imageFile").addEventListener("change", () => {
     const f = $("imageFile").files[0];
     if (!f) return;
-    if (f.size > 3 * 1024 * 1024) return toast("Image is too large. Please choose an image under 3 MB.");
+    if (f.size > 2.8 * 1024 * 1024) return toast("Image is too large. Please choose an image under 2.8 MB.");
     const r = new FileReader();
     r.onload = () => {
       $("image").value = r.result;
