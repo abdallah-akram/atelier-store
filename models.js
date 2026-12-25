@@ -15,13 +15,12 @@ const productSchema = new mongoose.Schema(
       },
     ],
     stock: { type: Number, default: 0, min: 0 },
-    // Idempotency markers for journalled stock movements: an op's token
-    // is added in the SAME atomic update that moves stock, so replaying
-    // an op after a crash (stock moved, journal not yet marked done)
-    // is a no-op instead of a second movement.
-    // Growth note: one short token per stock movement, kept (not pruned)
-    // because pruning could let a still-journalled op replay; revisit
-    // with timestamped tokens + a retention window if volume grows.
+    // LEGACY idempotency markers (pre-ledger journals): tokens written
+    // by the old code in the same atomic update that moved stock. New
+    // ops record their token in StockOpLedger instead, so this array no
+    // longer grows; it is only read so an op journalled before the
+    // ledger existed can never replay. Safe to clear once no journal
+    // from that era can still be in flight.
     appliedStockOps: { type: [String], default: [] },
     description: { type: String, default: "" },
     image: { type: String, default: "" },
@@ -70,8 +69,8 @@ const orderItemSchema = new mongoose.Schema(
 const stockOpSchema = new mongoose.Schema(
   {
     key: { type: String, required: true },
-    // Unique per journal instance; recorded on the product when the
-    // movement lands (see appliedStockOps) so replays never double-move.
+    // Unique per journal instance; recorded in StockOpLedger in the
+    // same transaction as the movement so replays never double-move.
     opId: { type: String, default: "" },
     kind: { type: String, enum: ["deduct", "restore"], required: true },
     product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
@@ -163,7 +162,31 @@ const siteRatingSchema = new mongoose.Schema(
 );
 const SiteRating = mongoose.model("SiteRating", siteRatingSchema);
 
+// Idempotency ledger for journalled stock movements, kept OUT of the
+// product document so it cannot grow unbounded there. One row per
+// applied op token, inserted in the same MongoDB transaction as the
+// stock movement and the journal mark-done. TTL retention is 90 days:
+// a journal is settled (done/compensated and cleared) within minutes
+// of creation, so a token only has to outlive its journal, and 90 days
+// is far beyond any resumable journal's lifetime.
+const STOCK_OP_LEDGER_TTL_SECONDS = 90 * 24 * 60 * 60;
+const stockOpLedgerSchema = new mongoose.Schema({
+  token: { type: String, required: true, unique: true },
+  order: { type: mongoose.Schema.Types.ObjectId, ref: "Order" },
+  product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
+  kind: { type: String, enum: ["deduct", "restore"], required: true },
+  size: { type: String, default: "One size" },
+  quantity: { type: Number, required: true, min: 1 },
+  createdAt: { type: Date, default: Date.now },
+});
+stockOpLedgerSchema.index(
+  { createdAt: 1 },
+  { expireAfterSeconds: STOCK_OP_LEDGER_TTL_SECONDS },
+);
+
 module.exports = {
+  STOCK_OP_LEDGER_TTL_SECONDS,
+  StockOpLedger: mongoose.model("StockOpLedger", stockOpLedgerSchema),
   SiteRating,
   User: mongoose.model("User", userSchema),
   Product: mongoose.model("Product", productSchema),

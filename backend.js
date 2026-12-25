@@ -2,8 +2,9 @@
 require("dotenv").config({ quiet: true });
 const express = require("express");
 const path = require("path");
+const mongoose = require("mongoose");
 const connectDB = require("./db");
-const { User, Product, Order, SiteRating } = require("./models");
+const { User, Product, Order, SiteRating, StockOpLedger } = require("./models");
 
 const app = express();
 app.use((req, res, next) => {
@@ -33,7 +34,7 @@ app.use("/api", async (req, res, next) => {
         // before serving traffic: on a fresh database, concurrent
         // checkouts with the same key could otherwise both insert
         // before the unique index exists.
-        Promise.all([User.init(), Product.init(), Order.init(), SiteRating.init()]),
+        Promise.all([User.init(), Product.init(), Order.init(), SiteRating.init(), StockOpLedger.init()]),
       );
     await dbReady;
     // Opportunistic recovery sweep (throttled): serverless instances may
@@ -413,59 +414,68 @@ const publicProduct = (product, admin) => {
   delete p.appliedStockOps; // internal idempotency tokens, never exposed
   return p;
 };
-async function ensureProductSizes(productId) {
-  const product = await Product.findById(productId).lean();
+async function ensureProductSizes(productId, session) {
+  const product = await Product.findById(productId).session(session || null).lean();
   if (!product) return null;
   if (!Array.isArray(product.sizes) || !product.sizes.length) {
     const sizes = distributeStock(suggestedSizeLabels(product.category, product.name), product.stock);
     await Product.updateOne(
       { _id: productId, $or: [{ sizes: { $exists: false } }, { sizes: { $size: 0 } }] },
       { $set: { sizes, stock: totalStock({ sizes }) } },
+      { session },
     );
   }
   return product;
 }
-// Atomic per-size deduction: succeeds only if that size has enough stock.
-// With a journal token, the token is recorded on the product in the same
-// atomic update and the filter refuses a token that already landed, so
-// replaying the op after a crash cannot deduct twice.
-async function deductSize(productId, size, quantity, token) {
-  await ensureProductSizes(productId);
-  const filter = { _id: productId, sizes: { $elemMatch: { label: size, stock: { $gte: quantity } } } };
-  const update = { $inc: { "sizes.$.stock": -quantity, stock: -quantity } };
-  if (token) {
-    filter.appliedStockOps = { $ne: token };
-    update.$addToSet = { appliedStockOps: token };
-  }
-  return Product.findOneAndUpdate(filter, update, { returnDocument: "after" });
+// Has this journal op already landed? Proof is the StockOpLedger row
+// (new ops) or the legacy appliedStockOps token on the product (ops
+// journalled before the ledger existed). Checked inside the caller's
+// transaction when a session is given, so the answer and the writes
+// that follow it commit or abort together.
+async function stockOpAppliedState(productId, token, session) {
+  if (!token) return { ledger: false, legacy: false };
+  const [ledgerRow, product] = await Promise.all([
+    StockOpLedger.findOne({ token }, "_id").session(session || null).lean(),
+    productId
+      ? Product.findById(productId, "appliedStockOps").session(session || null).lean()
+      : null,
+  ]);
+  return {
+    ledger: !!ledgerRow,
+    legacy: !!product && (product.appliedStockOps || []).includes(token),
+  };
 }
-async function stockOpAlreadyApplied(productId, token) {
-  if (!productId || !token) return false;
-  const product = await Product.findById(productId, "appliedStockOps").lean();
-  return !!product && (product.appliedStockOps || []).includes(token);
+async function stockOpAlreadyApplied(productId, token, session) {
+  const state = await stockOpAppliedState(productId, token, session);
+  return state.ledger || state.legacy;
 }
-async function restoreSize(productId, size, quantity, token) {
+// Per-size deduction inside the caller's transaction: succeeds only if
+// that size has enough stock. The ledger row and journal mark-done are
+// written by the caller in the same transaction (see mongoStockAdapter).
+async function deductSize(productId, size, quantity, session) {
+  await ensureProductSizes(productId, session);
+  return Product.findOneAndUpdate(
+    { _id: productId, sizes: { $elemMatch: { label: size, stock: { $gte: quantity } } } },
+    { $inc: { "sizes.$.stock": -quantity, stock: -quantity } },
+    { returnDocument: "after", session },
+  );
+}
+async function restoreSize(productId, size, quantity, session) {
   if (!productId || !quantity) return;
   const label = SIZE_LABELS.includes(String(size)) ? String(size) : "One size";
-  const filter = { _id: productId, "sizes.label": label };
-  const update = { $inc: { "sizes.$.stock": quantity, stock: quantity } };
-  if (token) {
-    filter.appliedStockOps = { $ne: token };
-    update.$addToSet = { appliedStockOps: token };
-  }
-  const r = await Product.updateOne(filter, update);
+  const r = await Product.updateOne(
+    { _id: productId, "sizes.label": label },
+    { $inc: { "sizes.$.stock": quantity, stock: quantity } },
+    { session },
+  );
   if (r.matchedCount) return;
-  // No match: either this op already landed (crash replay) or the size
-  // row is missing and has to be created with the restored quantity.
-  if (await stockOpAlreadyApplied(productId, token)) return;
-  const pushFilter = { _id: productId, "sizes.label": { $ne: label } };
-  const pushUpdate = { $push: { sizes: { label, stock: quantity } }, $inc: { stock: quantity } };
-  if (token) {
-    pushFilter.appliedStockOps = { $ne: token };
-    pushUpdate.$addToSet = { appliedStockOps: token };
-  }
-  const pushed = await Product.updateOne(pushFilter, pushUpdate);
-  if (!pushed.matchedCount && !(await stockOpAlreadyApplied(productId, token)))
+  // Size row missing: create it with the restored quantity.
+  const pushed = await Product.updateOne(
+    { _id: productId, "sizes.label": { $ne: label } },
+    { $push: { sizes: { label, stock: quantity } }, $inc: { stock: quantity } },
+    { session },
+  );
+  if (!pushed.matchedCount)
     throw new Error("Product not found for stock restore");
 }
 const restoreItems = async (items) => {
@@ -476,19 +486,37 @@ const PAYMENT_METHODS = ["Cash on delivery", "InstaPay", "Vodafone Cash"];
 // ---------- Stock journal: idempotent, retry-safe stock movements ----------
 // Checkout/edit/cancel first persist the intended stock movements as ops
 // on the order document, then apply them one by one. Each op is claimed
-// with a conditional atomic update (pending -> applying) before stock
-// moves and marked done afterwards. The movement itself is idempotent:
-// the op's unique token is written to the product's appliedStockOps in
-// the same atomic update as the stock $inc, and that update refuses a
-// token that already landed. So:
+// with a conditional atomic update (pending -> applying, claimedAt =
+// claim ownership) before stock moves.
+//
+// FENCING: applying an op is ONE MongoDB transaction that (1) re-reads
+// the order and verifies this worker still owns the claim (same
+// claimedAt, state "applying"), (2) moves the product stock, (3)
+// inserts the op token into StockOpLedger (unique index), and (4)
+// marks the journal op done on the order — all committed or all
+// aborted together. A worker paused between claim check and product
+// update therefore cannot land stock after losing its claim: reclaim,
+// compensation sealing, or settlement all write the order document, so
+// the paused worker's transaction hits a write conflict on that same
+// document and aborts (or, if it starts after settlement, its claim
+// check simply finds no matching claim). Token absence after a
+// compensation seal is definitive for the same reason: sealing is also
+// a transaction that re-reads the ledger and writes the order, so a
+// movement either committed before the seal (token present, included
+// in compensation) or can never commit after it.
 //  - a failure mid-way leaves pending ops that a retry resumes,
-//  - two concurrent retries cannot apply the same op twice,
-//  - a crash after stock moved but before markDone replays as a no-op
-//    (token already on the product), never as a second movement,
-//  - the order document itself is only finalised after its ops are done,
-//    and finalising is conditional on the checkout/edit/cancel claim.
+//  - two concurrent retries cannot apply the same op twice (claim +
+//    unique ledger token),
+//  - a crash anywhere replays as a no-op (ledger/legacy token check
+//    inside the transaction), never as a second movement,
+//  - the order document itself is only finalised after its ops are
+//    done, and finalising is conditional on the claim and on no op
+//    still being pending/applying.
 // An op stuck in "applying" (worker died after claiming) becomes
-// reclaimable after STOCK_OP_STALE_MS; the token makes that safe.
+// reclaimable after STOCK_OP_STALE_MS; fencing makes that safe.
+// Transactions need a replica set (Atlas) or mongos. On a standalone
+// MongoDB the journal fails safe with TRANSACTIONS_UNAVAILABLE instead
+// of falling back to unfenced writes.
 const STOCK_OP_STALE_MS = 60 * 1000;
 const stockOpKey = (kind, product, size, quantity, index) =>
   [kind, String(product), size, quantity, index].join("|");
@@ -523,6 +551,57 @@ const noStockClaimInFlight = {
   editState: { $in: ["", null] },
   checkoutState: { $in: ["", null] },
 };
+// No journal settlement (finalise/cancel-complete/delete) while any op
+// is still pending or applying.
+const noStockOpsInFlight = {
+  stockOps: { $not: { $elemMatch: { state: { $in: ["pending", "applying"] } } } },
+};
+const transactionsUnavailable = () => {
+  const err = new Error(
+    "Stock journal requires MongoDB transactions (replica set); refusing unfenced stock writes");
+  err.code = "TRANSACTIONS_UNAVAILABLE";
+  return err;
+};
+let transactionsSupported = null;
+async function assertTransactionsSupported() {
+  if (transactionsSupported !== null) {
+    if (!transactionsSupported) throw transactionsUnavailable();
+    return;
+  }
+  const hello = await mongoose.connection.db.admin().command({ hello: 1 });
+  transactionsSupported = !!(hello.setName || hello.msg === "isdbgrid");
+  if (!transactionsSupported) throw transactionsUnavailable();
+}
+// Run fn(session) in a snapshot transaction. Write conflicts that
+// survive the driver's own retries mean another worker settled first:
+// surface them as STOCK_OPS_INCOMPLETE so callers retry/resume against
+// the settled state instead of guessing.
+async function withStockTransaction(fn) {
+  await assertTransactionsSupported();
+  const session = await mongoose.startSession();
+  try {
+    return await session.withTransaction(() => fn(session), {
+      readConcern: { level: "snapshot" },
+      writeConcern: { w: "majority" },
+    });
+  } catch (err) {
+    if (err && (err.code === 112 ||
+        (err.errorLabels || []).includes("TransientTransactionError") ||
+        (err.errorLabels || []).includes("UnknownTransactionCommitResult")))
+      throw stockOpsIncomplete();
+    throw err;
+  } finally {
+    await session.endSession().catch(() => {});
+  }
+}
+// Test-only pause points for the MongoDB integration test (paused
+// worker between claim check and product update). Never set in
+// production; hooks are awaited and their errors abort the operation.
+let stockOpTestHooks = null;
+const runStockOpTestHook = async (phase, info) => {
+  const hook = stockOpTestHooks && stockOpTestHooks[phase];
+  if (hook) await hook(info);
+};
 // Generic runner; persistence is injected so tests can drive it with an
 // in-memory store and failure injection. Adapter contract:
 //  claim(op) -> true if this caller won the pending->applying transition
@@ -546,10 +625,14 @@ async function runStockOps(ops, adapter) {
   return current;
 }
 // Mongo adapter bound to one order document. Claim ownership is the
-// claimedAt timestamp this caller wrote: markDone/markPending only
-// touch an op still carrying it, and applyOp re-checks it before moving
-// stock, so a worker whose claim was reclaimed (or whose journal was
-// sealed for compensation) cannot move stock afterwards.
+// claimedAt timestamp this caller wrote. applyOp is the fenced
+// transaction described above: claim check, stock movement, ledger
+// insert and journal mark-done commit or abort as one unit, so a
+// worker whose claim was reclaimed (or whose journal was sealed for
+// compensation, or settled and cleared) cannot move stock afterwards,
+// even if it was paused between the claim check and the product
+// update. markDone after a committed applyOp is a no-op (the op is
+// already done); markPending only releases a claim still owned here.
 const mongoStockAdapter = (orderId) => {
   const claims = new Map();
   const ownClaim = (op) => {
@@ -590,29 +673,55 @@ const mongoStockAdapter = (orderId) => {
       return order ? order.stockOps || [] : [];
     },
     async applyOp(op) {
-      const stillMine = await Order.findOne(
-        { _id: orderId, stockOps: { $elemMatch: ownClaim(op) } }, "_id",
-      ).lean();
-      if (!stillMine) throw stockOpsIncomplete();
       const token = stockOpToken(orderId, op);
-      if (op.kind === "deduct") {
-        const product = await deductSize(op.product, op.size, op.quantity, token);
-        // No match + token already on the product = this op landed
-        // before a crash; that is success, not insufficient stock.
-        if (!product && !(await stockOpAlreadyApplied(op.product, token)))
-          throw insufficientStock();
-      } else {
-        await restoreSize(op.product, op.size, op.quantity, token);
-      }
+      await runStockOpTestHook("beforeTransaction", { orderId, op, token });
+      await withStockTransaction(async (session) => {
+        // (1) Fencing: this worker must still own the claim, read in
+        // the same snapshot that will write the order below. Any
+        // reclaim/seal/settlement that commits after this snapshot
+        // makes our order write conflict and aborts the transaction.
+        const stillMine = await Order.findOne(
+          { _id: orderId, stockOps: { $elemMatch: ownClaim(op) } }, "_id",
+        ).session(session).lean();
+        if (!stillMine) throw stockOpsIncomplete();
+        await runStockOpTestHook("afterClaimCheck", { orderId, op, token });
+        const applied = await stockOpAppliedState(op.product, token, session);
+        if (!applied.ledger && !applied.legacy) {
+          // (2) Move stock. No match on deduct = insufficient stock
+          // (an already-landed op was excluded by the check above).
+          if (op.kind === "deduct") {
+            const product = await deductSize(op.product, op.size, op.quantity, session);
+            if (!product) throw insufficientStock();
+          } else {
+            await restoreSize(op.product, op.size, op.quantity, session);
+          }
+        }
+        if (!applied.ledger) {
+          // (3) Ledger token (also migrates a legacy-token op into the
+          // ledger). Unique index: a concurrent landing aborts us.
+          await StockOpLedger.create([{
+            token, order: orderId, product: op.product,
+            kind: op.kind, size: op.size, quantity: op.quantity,
+          }], { session });
+        }
+        // (4) Mark the journal op done, still conditional on owning
+        // the claim, in the same transaction.
+        const marked = await Order.updateOne(
+          { _id: orderId, stockOps: { $elemMatch: ownClaim(op) } },
+          { $set: { "stockOps.$.state": "done", "stockOps.$.claimedAt": null } },
+          { session },
+        );
+        if (!marked.matchedCount) throw stockOpsIncomplete();
+        await runStockOpTestHook("afterWrites", { orderId, op, token });
+      });
     },
   };
 };
 // Build the compensation journal for a failed checkout/edit: reverse
-// every op that actually landed. "Landed" is proven by the product
-// token, not just the journal state, so an op that moved stock and
-// then crashed before markDone is still compensated. Refuses while
-// another worker holds a fresh claim, so compensation never races an
-// in-flight movement; the caller retries once claims settle.
+// every op that actually landed. "Landed" is proven by the ledger /
+// legacy token, not just the journal state. Refuses while another
+// worker holds a fresh claim; a stale claim may be sealed over because
+// fencing (see applyOp) guarantees that worker can no longer land.
 // Pure compensation planner: reverse each landed op once, tagging the
 // compensation with the source op token so a later sweep can tell which
 // landed ops are already compensated and append only the missing ones.
@@ -629,7 +738,7 @@ function planCompensationOps(orderId, landed, existingOps) {
       state: "pending", claimedAt: null,
     }));
 }
-async function buildCompensationOps(order) {
+async function buildCompensationOps(order, session) {
   const ops = order.stockOps || [];
   const now = Date.now();
   if (ops.some((o) => o.state === "applying" && o.claimedAt &&
@@ -639,7 +748,7 @@ async function buildCompensationOps(order) {
   for (const op of ops) {
     if (op.state === "skipped") continue;
     if (op.state === "done" ||
-        await stockOpAlreadyApplied(op.product, stockOpToken(order._id, op)))
+        await stockOpAlreadyApplied(op.product, stockOpToken(order._id, op), session))
       landed.push(op);
   }
   const kept = ops.map((o) =>
@@ -647,15 +756,39 @@ async function buildCompensationOps(order) {
       ? { ...o, state: "skipped", claimedAt: null } : o);
   return [...kept, ...planCompensationOps(order._id, landed, ops)];
 }
+// Seal a journal into compensation in ONE transaction: re-read the
+// order under the caller's state filter, prove which ops landed from
+// the ledger, and write the sealed journal + new state atomically.
+// A paused worker either committed before this snapshot (its token is
+// present and compensated) or its transaction write-conflicts on the
+// order document and aborts — token absence at seal time is therefore
+// definitive, and the journal can never be deleted under a worker
+// that could still land. Returns the sealed order, or null if the
+// state filter no longer matches (another worker settled first).
+async function sealCompensationJournal(orderId, filter, set) {
+  return withStockTransaction(async (session) => {
+    const current = await Order.findOne({ _id: orderId, ...filter })
+      .session(session).lean();
+    if (!current) return null;
+    const stockOps = await buildCompensationOps(current, session);
+    const sealed = await Order.findOneAndUpdate(
+      { _id: orderId, ...filter },
+      { $set: { ...set, stockOps } },
+      { returnDocument: "after", session },
+    ).lean();
+    if (!sealed) throw stockOpsIncomplete();
+    return sealed;
+  });
+}
 const applyOrderStockOps = async (orderId) => {
   const order = await Order.findById(orderId, "stockOps").lean();
   if (!order) throw new Error("Order not found");
   return runStockOps(order.stockOps || [], mongoStockAdapter(orderId));
 };
-// Apply a compensating journal, then re-check the product tokens: an op
-// that landed after the compensation was built (stale-claim worker) gets
-// its missing compensation appended (conditionally, once per token) and
-// applied too, instead of being stranded by the seal.
+// Apply a compensating journal, then re-check the ledger tokens as a
+// belt-and-braces sweep: with transactional sealing no op can land
+// after the seal, but any landed op somehow missing compensation gets
+// it appended (conditionally, once per token) and applied too.
 async function runCompensationJournal(orderId) {
   for (let round = 0; round < 5; round++) {
     await applyOrderStockOps(orderId);
@@ -722,7 +855,8 @@ async function cancelOrderWithStock(order, fromStatuses, extraSet = {}) {
   }
   await applyOrderStockOps(claimed._id);
   const done = await Order.findOneAndUpdate(
-    { _id: claimed._id, status: "cancelled", stockRestorePending: true },
+    { _id: claimed._id, status: "cancelled", stockRestorePending: true,
+      ...noStockOpsInFlight },
     { $set: { stockRestored: true, stockRestorePending: false, stockOps: [] } },
     { returnDocument: "after" },
   );
@@ -734,7 +868,7 @@ async function cancelOrderWithStock(order, fromStatuses, extraSet = {}) {
 async function finaliseCheckoutOrder(orderId) {
   await applyOrderStockOps(orderId);
   const done = await Order.findOneAndUpdate(
-    { _id: orderId, checkoutState: "applying" },
+    { _id: orderId, checkoutState: "applying", ...noStockOpsInFlight },
     { $set: { checkoutState: "", stockOps: [] } },
     { returnDocument: "after" },
   );
@@ -751,17 +885,20 @@ async function compensateCheckoutOrder(orderId) {
   let current = await Order.findById(orderId).lean();
   if (!current) return true;
   if (current.checkoutState === "applying") {
-    const stockOps = await buildCompensationOps(current);
-    current = await Order.findOneAndUpdate(
-      { _id: orderId, checkoutState: "applying" },
-      { $set: { checkoutState: "compensating", stockOps } },
-      { returnDocument: "after" },
-    ).lean() || await Order.findById(orderId).lean();
+    current = await sealCompensationJournal(
+      orderId, { checkoutState: "applying" }, { checkoutState: "compensating" },
+    ) || await Order.findById(orderId).lean();
   }
   if (!current) return true;
   if (current.checkoutState !== "compensating") return false;
   await runCompensationJournal(orderId);
-  await Order.deleteOne({ _id: orderId, checkoutState: "compensating" });
+  // Delete only once no op is pending/applying: with fencing a paused
+  // worker cannot land after this, and the guard proves the journal
+  // being removed is fully settled.
+  const deleted = await Order.deleteOne(
+    { _id: orderId, checkoutState: "compensating", ...noStockOpsInFlight });
+  if (!deleted.deletedCount && await Order.exists({ _id: orderId }))
+    throw stockOpsIncomplete();
   return true;
 }
 // Resume checkouts interrupted by a crash/restart: finish applying, or
@@ -1122,7 +1259,17 @@ app.post("/api/orders", async (req, res) => {
       }
       throw err;
     }
-    res.status(201).json(await finaliseCheckoutOrder(order._id));
+    // A concurrent duplicate (same checkoutKey) may own the op claim
+    // right now; wait briefly for it to settle instead of failing the
+    // creator with 503 while the duplicates succeed.
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return res.status(201).json(await finaliseCheckoutOrder(order._id));
+      } catch (err) {
+        if (err.code !== "STOCK_OPS_INCOMPLETE" || attempt >= 40) throw err;
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+    }
   } catch (err) {
     if (err.code === "INSUFFICIENT_STOCK" && order) {
       // Durable rollback through the journal; if returning stock fails,
@@ -1244,25 +1391,25 @@ app.post("/api/my-orders/:id/edit", async (req, res) => {
         // Compensate: skip unapplied ops, reverse every op that landed
         // (proven by product token, incl. crash-before-markDone ones)
         // through the journal, then clear the edit claim.
-        const current = await Order.findById(order._id).lean();
-        const stockOps = await buildCompensationOps(current);
-        order = await Order.findOneAndUpdate(
-          { _id: order._id, editKey: order.editKey, editState: "applying", status: "pending" },
-          { $set: { editState: "compensating", stockOps } },
-          { returnDocument: "after" },
+        order = await sealCompensationJournal(
+          order._id,
+          { editKey: order.editKey, editState: "applying", status: "pending" },
+          { editState: "compensating" },
         ) || await Order.findById(order._id);
       }
     }
     if (order.editState === "compensating") {
       await runCompensationJournal(order._id);
       await Order.findOneAndUpdate(
-        { _id: order._id, editKey: order.editKey, editState: "compensating", status: "pending" },
+        { _id: order._id, editKey: order.editKey, editState: "compensating",
+          status: "pending", ...noStockOpsInFlight },
         { $set: { editState: "", editKey: "", pendingItems: [], stockOps: [] } },
       );
       return res.status(400).json({ error: "Not enough stock for a product" });
     }
     const finalised = await Order.findOneAndUpdate(
-      { _id: order._id, editKey: order.editKey, editState: "applying", status: "pending" },
+      { _id: order._id, editKey: order.editKey, editState: "applying",
+        status: "pending", ...noStockOpsInFlight },
       { $set: { items: order.pendingItems,
         subtotal: order.pendingTotals.subtotal,
         shippingFee: order.pendingTotals.shippingFee,
@@ -1465,6 +1612,8 @@ app.use((err, req, res, next) => {
 async function main() {
   try {
     await connectDB();
+    await Promise.all([User.init(), Product.init(), Order.init(),
+      SiteRating.init(), StockOpLedger.init()]);
     // Resume any checkout journal interrupted by a crash/restart, then
     // keep sweeping; claims + tokens make this safe beside live traffic.
     recoverCheckoutOrders().catch((err) =>
@@ -1484,4 +1633,7 @@ async function main() {
 
 if (require.main === module) main();
 module.exports = app;
-module.exports.helpers = { SIZE_LABELS, PAYMENT_METHODS, ORDER_TRANSITIONS, suggestedSizeLabels, distributeStock, normalizeSizes, totalStock, publicProduct, productFields, buildNewProduct, cleanText, parsePagination, csvCell, buildOrdersCsv, validatePaymentMethod, parseCheckoutItems, planOrderEdit, makeStockOps, runStockOps, insufficientStock, stockOpToken, noStockClaimInFlight, planCompensationOps, recoverCheckoutOrders };
+module.exports.helpers = { SIZE_LABELS, PAYMENT_METHODS, ORDER_TRANSITIONS, suggestedSizeLabels, distributeStock, normalizeSizes, totalStock, publicProduct, productFields, buildNewProduct, cleanText, parsePagination, csvCell, buildOrdersCsv, validatePaymentMethod, parseCheckoutItems, planOrderEdit, makeStockOps, runStockOps, insufficientStock, stockOpToken, noStockClaimInFlight, noStockOpsInFlight, planCompensationOps, recoverCheckoutOrders, mongoStockAdapter, applyOrderStockOps, compensateCheckoutOrder, sealCompensationJournal, stockOpAlreadyApplied,
+  // Test-only: pause points inside applyOp for the MongoDB fencing
+  // integration test. Pass null to clear.
+  __setStockOpTestHooks: (hooks) => { stockOpTestHooks = hooks; } };
