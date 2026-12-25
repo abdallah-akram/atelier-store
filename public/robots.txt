@@ -1,3 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /account.html
+Disallow: /payment.html
 Sitemap: https://elliot-store-eg.vercel.app/sitemap.xml

@@ -27,7 +27,7 @@
 @media(max-width:820px){.auth-shell{grid-template-columns:1fr}.auth-photo{min-height:220px}.auth-panel{padding:30px 24px}}
 .profile-meta p{margin:10px 0!important;line-height:1.65}.order-card{margin-bottom:18px}.auth-shell{padding-top:34px}</style></head>
 <body data-page="Account"><nav class="nav"><div class="nav-inner">
-<a class="brand" href="index.html"><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="ELLIOT STORE logo"><circle cx="24" cy="24" r="21" fill="none" stroke="#26221d" stroke-width="1.8"/><path d="M31 14H18v20h13M18 24h10" fill="none" stroke="#26221d" stroke-width="2.8"/></svg><span style="letter-spacing:.18em;font-size:.82em;display:inline-flex;align-items:center">ELLIOT&nbsp;STORE</span></a>
+<a class="brand" href="index.html"><svg class="logo" viewBox="3 1 42 44" role="img" aria-label="ELLIOT STORE logo"><path d="M11 42V25a13 13 0 0 1 26 0v17" fill="none" stroke="#b4552d" stroke-width="3" stroke-linecap="round"/><path d="M18 42V28a6 6 0 0 1 12 0v14" fill="none" stroke="#4a382a" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="17" r="3.4" fill="#b08d57"/><path d="M6 42h36" stroke="#26221d" stroke-width="3" stroke-linecap="round"/></svg><span>ELLIOT STORE</span></a>
 <div class="nav-search" id="navSearch" title="Search">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <input id="search" placeholder="Search the collection" /></div>
@@ -120,6 +120,7 @@
 <script src="script.js"></script>
 <script>
 const $id = (id) => document.getElementById(id);
+const escA = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function showAccount() {
   const res = await fetch("/api/auth/me");
   if (!res.ok) return;
@@ -129,10 +130,10 @@ async function showAccount() {
   document.querySelector(".auth-shell")?.classList.add("wide");
   $id("accountHello").textContent = "Hi, " + user.name;
   $id("accountEmail").innerHTML =
-    "<strong>Email:</strong> " + user.email +
-    (user.phone ? "<br><strong>Phone:</strong> " + user.phone : "");
+    "<strong>Email:</strong> " + escA(user.email) +
+    (user.phone ? "<br><strong>Phone:</strong> " + escA(user.phone) : "");
   $id("profileAvatar").innerHTML = user.avatar
-    ? `<img src="${user.avatar}" style="width:100%;height:100%;object-fit:cover">`
+    ? `<img src="${escA(user.avatar)}" alt="" style="width:100%;height:100%;object-fit:cover">`
     : (user.name || "?").trim()[0].toUpperCase();
   $id("profileName").value = user.name || "";
   $id("profileEmail").value = user.email || "";
@@ -141,11 +142,11 @@ async function showAccount() {
   $id("profileAddress").value = user.address || "";
   if (user.city) $id("profileCity").value = user.city;
   $id("accountDelivery").innerHTML =
-    user.address ? "<strong>Address:</strong> " + user.address + ", " + user.city : "No delivery address saved yet.";
+    user.address ? "<strong>Address:</strong> " + escA(user.address) + ", " + escA(user.city) : "No delivery address saved yet.";
   const orders = await (await fetch("/api/my-orders")).json();
   const orderCard = (o) => {
-      const steps = ["pending","shipped","delivered"];
-      const labels = {pending:"Order placed", shipped:"Shipped", delivered:"Delivered"};
+      const steps = ["pending","preparing","shipped","delivered"];
+      const labels = {pending:"Order placed", preparing:"Preparing", shipped:"Shipped", delivered:"Delivered"};
       const idx = steps.indexOf(o.status);
       const track = o.status === "cancelled"
         ? `<div style="color:#b4552d;font-weight:600;margin-top:8px">Cancelled</div>`
@@ -157,8 +158,8 @@ async function showAccount() {
       return `<div style="border:1px solid #e4d8c4;border-radius:14px;padding:16px;margin-bottom:12px;background:#fff">
         <div style="display:flex;justify-content:space-between;gap:12px">
           <span><strong>Order #${String(o._id).slice(-6).toUpperCase()}</strong><br>
-          <small>${new Date(o.createdAt).toLocaleDateString()} · ${o.items.map(i=>i.quantity+" × "+i.name).join(", ")}</small><br>
-          <small>${o.customer.address}, ${o.customer.city} · shipping ${o.shippingFee} EGP</small></span>
+          <small>${new Date(o.createdAt).toLocaleDateString()} · ${o.items.map(i=>i.quantity+" × "+escA(i.name)+" ("+escA(i.size||"One size")+")").join(", ")}</small><br>
+          <small>${escA(o.customer.address)}, ${escA(o.customer.city)} · shipping ${escA(o.shippingFee)} EGP · ${escA(o.paymentMethod||"Cash on delivery")}</small></span>
           <strong>${o.total.toLocaleString()} EGP</strong>
         </div>${track}
         ${o.status==="pending" && Date.now()-new Date(o.createdAt).getTime() < 2*60*60*1000
@@ -166,11 +167,11 @@ async function showAccount() {
              <small style="display:block;margin-top:6px;color:#7d7466">You can edit or cancel within 2 hours of ordering. After that, contact support.</small>
              <div style="margin-top:10px;display:grid;gap:8px">
                ${o.items.map(i=>`<div style="display:flex;align-items:center;gap:10px">
-                 ${i.image?`<img src="${i.image}" style="width:56px;height:42px;object-fit:cover;border-radius:8px">`:""}
-                 <span style="flex:1">${i.name}</span>
-                 <button onclick="editQty('${o._id}','${i.product}',-1)" style="width:30px;height:30px;border-radius:8px;border:1px solid #d8cbb8;background:#fff;cursor:pointer">−</button>
-                 <strong id="qty-${o._id}-${i.product}">${i.quantity}</strong>
-                 <button onclick="editQty('${o._id}','${i.product}',1)" style="width:30px;height:30px;border-radius:8px;border:1px solid #d8cbb8;background:#fff;cursor:pointer">+</button>
+                 ${i.image?`<img src="${escA(i.image)}" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:8px">`:""}
+                 <span style="flex:1">${escA(i.name)} · Size ${escA(i.size||"One size")}</span>
+                 <button onclick="editQty('${o._id}','${i.product}','${escA(i.size||"One size")}',-1)" style="width:30px;height:30px;border-radius:8px;border:1px solid #d8cbb8;background:#fff;cursor:pointer">−</button>
+                 <strong id="qty-${o._id}-${i.product}-${escA(i.size||"One size")}">${i.quantity}</strong>
+                 <button onclick="editQty('${o._id}','${i.product}','${escA(i.size||"One size")}',1)" style="width:30px;height:30px;border-radius:8px;border:1px solid #d8cbb8;background:#fff;cursor:pointer">+</button>
                </div>`).join("")}
                <button class="btn btn-solid" style="padding:11px;border-radius:9px" onclick="saveEdit('${o._id}')">Save changes</button>
              </div>`
@@ -181,26 +182,30 @@ async function showAccount() {
     `<h3 style="font-family:Fraunces,Georgia,serif;margin:26px 0 4px">${title} (${list.length})</h3>` +
     (list.length ? list.map(orderCard).join("") : '<p class="muted">Nothing here yet.</p>');
   $id("myOrders").innerHTML =
-    section("Current orders — on the way", orders.filter((o) => ["pending", "shipped"].includes(o.status))) +
+    section("Current orders — on the way", orders.filter((o) => ["pending", "preparing", "shipped"].includes(o.status))) +
     section("Delivered orders", orders.filter((o) => o.status === "delivered")) +
     section("Cancelled orders", orders.filter((o) => o.status === "cancelled"));
 }
 const editState = {};
-function editQty(orderId, productId, delta) {
-  const el = document.getElementById("qty-" + orderId + "-" + productId);
+function editQty(orderId, productId, size, delta) {
+  const el = document.getElementById("qty-" + orderId + "-" + productId + "-" + size);
   const next = Math.max(0, Number(el.textContent) + delta);
   el.textContent = next;
-  (editState[orderId] ||= {})[productId] = next;
+  (editState[orderId] ||= {})[productId + "|" + size] = next;
 }
 async function saveEdit(orderId) {
   const changes = editState[orderId] || {};
   if (!Object.keys(changes).length) return toast("No changes yet");
   const orders = await (await fetch("/api/my-orders")).json();
   const order = orders.find((o) => o._id === orderId);
-  const items = order.items.map((i) => ({
-    productId: i.product,
-    quantity: changes[i.product] !== undefined ? changes[i.product] : i.quantity,
-  }));
+  const items = order.items.map((i) => {
+    const key = i.product + "|" + (i.size || "One size");
+    return {
+      productId: i.product,
+      size: i.size || "One size",
+      quantity: changes[key] !== undefined ? changes[key] : i.quantity,
+    };
+  });
   const res = await fetch("/api/my-orders/" + orderId + "/edit", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

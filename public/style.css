@@ -1,4 +1,4 @@
-/* Atelier Store v3 — retail editorial: warm plaster, walnut, terracotta, olive, brass.
+/* ELLIOT STORE — retail editorial: warm plaster, walnut, terracotta, olive, brass.
    Direction from Behance retail store design (boho / velvet concept stores);
    craft rules from Uxcel product design: hierarchy, consistent iconography, grid, contrast. */
 * {
@@ -1789,3 +1789,13 @@ table.size td{padding:13px 14px;border-top:1px solid #e4d8c4}
 .cta a{display:inline-block;background:#b4552d;color:#fff;padding:13px 28px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:10px}
 
 .promise-bar{background:var(--walnut);color:var(--paper);text-align:center;padding:8px 16px;font-size:13px}
+
+/* Agreed size selection: circles always visible, never hover-only */
+.size-circles{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.size-circle{min-width:42px;height:42px;padding:0 10px;border-radius:999px;border:1px solid #4a382a;background:#fff;color:#26221d;font:inherit;font-weight:700;cursor:pointer}
+.size-circle.one-size{padding:0 16px}
+.size-circle.selected{background:#26221d;color:#fff}
+.size-circle:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.size-circle:focus-visible{outline:3px solid rgba(180,85,45,.35);outline-offset:2px}
+.size-hint{font-size:12px;color:#6b6255;margin-top:8px}
+.ci-size{font-size:13px;color:#6b6255;margin:2px 0}
