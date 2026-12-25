@@ -2140,3 +2140,10 @@ input[type=file]::file-selector-button:hover{background:var(--terra)}
 .cart-drawer,.cart-panel,.drawer,.cart-sidebar{overflow-x:hidden!important;max-width:100vw;box-sizing:border-box}
 .cart-drawer *, .cart-panel *{max-width:100%;box-sizing:border-box}
 html,body{overflow-x:hidden!important}
+/* Account layout fix: profile + orders grid, no clipping */
+body .auth-shell.wide{width:min(1400px,96vw)!important;max-width:min(1400px,96vw)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box;overflow:hidden}
+body .auth-shell.wide #accountPanel{display:grid!important;grid-template-columns:minmax(280px,380px) minmax(0,1fr)!important;gap:24px 40px!important;align-items:start;width:100%!important;max-width:100%!important;box-sizing:border-box;margin:0!important;transform:none!important}
+body .auth-shell.wide #accountPanel>*{grid-column:1;min-width:0!important;max-width:100%!important;box-sizing:border-box;margin-left:0!important;margin-right:0!important;transform:none!important}
+body .auth-shell.wide #accountPanel>#ordersBlock{grid-column:2!important;grid-row:1/span 30;min-width:0!important;max-width:100%!important;overflow:hidden}
+body .auth-shell.wide #accountPanel .track-card,body .auth-shell.wide #accountPanel .track-band{max-width:100%!important;box-sizing:border-box}
+@media(max-width:900px){body .auth-shell.wide #accountPanel{grid-template-columns:minmax(0,1fr)!important}body .auth-shell.wide #accountPanel>#ordersBlock{grid-column:1!important;grid-row:auto}}
