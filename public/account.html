@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><title>Account — ELLIOT STORE</title><meta name="description" content="ELLIOT STORE menswear, delivered across Egypt."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"/><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=cream1"><title>Account — ELLIOT STORE</title><meta name="description" content="ELLIOT STORE menswear, delivered across Egypt."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"/><style>
 .auth-hero{position:relative;min-height:calc(100vh - 72px);display:grid;place-items:center;padding:48px 20px;background:url("images/hero-formal.jpg") center/cover no-repeat}
 .auth-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,16,10,.78),rgba(24,16,10,.45) 55%,rgba(24,16,10,.25))}
 .auth-shell{position:relative;width:min(1020px,100%);display:grid;grid-template-columns:1.05fr .95fr;background:#fffaf2;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
@@ -153,10 +153,28 @@
 <script>
 const $id = (id) => document.getElementById(id);
 const escA = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Same-site return paths only: never honour an absolute or
+// protocol-relative ?next= (open-redirect protection).
+function safeNextPath(value, fallback = "index.html") {
+  const raw = String(value || "").trim();
+  if (!raw || raw.length > 2048 || raw[0] !== "/" || raw.startsWith("//") || raw.includes("\\") || /[\u0000-\u001f\u007f]/.test(raw)) return fallback;
+  try {
+    const url = new URL(raw, location.origin);
+    if (url.origin !== location.origin || url.pathname === "/login" || url.pathname === "/register") return fallback;
+    return url.pathname + url.search + url.hash;
+  } catch { return fallback; }
+}
+const nextAfterLogin = safeNextPath(new URLSearchParams(location.search).get("next"), "");
 async function showAccount() {
   const res = await fetch("/api/auth/me");
   if (!res.ok) return;
   const user = await res.json();
+  // Already signed in and checkout sent us here: go straight back.
+  // A return to account.html itself stays here (cart drawer reopens).
+  if (nextAfterLogin && !nextAfterLogin.startsWith("/account.html")) {
+    location.href = nextAfterLogin;
+    return;
+  }
   $id("authForms").style.display = "none";
   $id("accountPanel").style.display = "flex";
   document.querySelector(".auth-shell")?.classList.add("wide");
@@ -286,8 +304,16 @@ async function authPost(url, body) {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const data = await res.json();
   if (!res.ok) return toast(data.error || "Something went wrong");
+  // Display-only cache (name/avatar, no token) so the next page
+  // renders the signed-in header instantly without a LOG IN flash.
+  try {
+    localStorage.setItem("atelier-auth-display-v1", JSON.stringify({
+      name: String(data.name || "").trim().slice(0, 80),
+      avatar: typeof data.avatar === "string" && data.avatar.length <= 100000 ? data.avatar : "",
+    }));
+  } catch {}
   try { sessionStorage.setItem("atelier-toast", "Signed in successfully"); } catch {}
-  location.href = "index.html";
+  location.href = nextAfterLogin || "index.html";
 }
 $id("registerForm").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -313,6 +339,9 @@ $id("showLogin").addEventListener("click", () => {
   $id("authTitle").textContent = "Welcome back";
   $id("authSub").textContent = "Log in to your account to continue shopping and track your orders.";
 });
+if (nextAfterLogin.includes("cart=open"))
+  $id("authSub").textContent = "Log in to place your order. Your cart will be waiting for you.";
+if (location.hash === "#register") $id("showRegister").click();
 showAccount();
 </script>
 <script>
