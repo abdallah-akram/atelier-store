@@ -496,20 +496,17 @@ if ($("productForm"))
       sizes: parseSizesInput(),
       image: $("image").value,
     };
-    if (editingId) {
-      await fetch("/api/products/" + editingId, {
-        method: "PUT",
+    try {
+      const res = await fetch(editingId ? "/api/products/" + editingId : "/api/products", {
+        method: editingId ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      toast("Product updated");
-    } else {
-      await fetch("/api/products", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      toast("Product added to the store");
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) return toast(result.error || "Could not save the product");
+      toast(editingId ? "Product updated" : "Product added to the store");
+    } catch {
+      return toast("Could not save the product. Check your connection and try again.");
     }
     stopEditing();
     refresh();
@@ -692,8 +689,7 @@ if($("checkoutBtn"))$("checkoutBtn").onclick = async () => {
     if ($(id)) $(id).value = "";
   renderCart();
   openCart(false);
-  toast("Order #" + String(data._id).slice(-6).toUpperCase() + " placed — " + fmt(data.total) + " · " + (data.paymentMethod||"Cash on delivery")); sessionStorage.setItem("lastOrder", JSON.stringify({id:String(data._id), total:data.total, paymentMethod:(data.paymentMethod||"Cash on delivery")})); setTimeout(()=>location.href=(location.pathname.includes("/admin/")?"../payment.html":"payment.html"),700);
-  showRatingCard();
+  toast("Order #" + String(data._id).slice(-6).toUpperCase() + " placed — " + fmt(data.total) + " · " + (data.paymentMethod||"Cash on delivery")); sessionStorage.setItem("lastOrder", JSON.stringify({id:String(data._id), total:data.total, paymentMethod:(data.paymentMethod||"Cash on delivery")})); sessionStorage.setItem("pendingRating", "1"); setTimeout(()=>location.href=(location.pathname.includes("/admin/")?"../payment.html":"payment.html"),700);
   refresh();
 };
 
@@ -853,6 +849,7 @@ if ($("imageFile"))
   $("imageFile").addEventListener("change", () => {
     const f = $("imageFile").files[0];
     if (!f) return;
+    if (f.size > 3 * 1024 * 1024) return toast("Image is too large. Please choose an image under 3 MB.");
     const r = new FileReader();
     r.onload = () => {
       $("image").value = r.result;
@@ -1060,6 +1057,10 @@ async function loadSiteRating() {
   } catch {}
 }
 loadSiteRating();
+if (location.pathname.endsWith("/payment.html") && sessionStorage.getItem("pendingRating")) {
+  sessionStorage.removeItem("pendingRating");
+  showRatingCard();
+}
 
 // Footer support links + real phone on every page
 document.querySelectorAll('a[href^="mailto:support@"]').forEach((a) => { a.href = "mailto:support@elliotstore.com"; a.textContent = "support@elliotstore.com"; });
