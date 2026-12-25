@@ -5,6 +5,15 @@ const productSchema = new mongoose.Schema(
     name: { type: String, required: true, trim: true },
     category: { type: String, required: true },
     price: { type: Number, required: true, min: 0 }, // in EGP
+    // Per-size stock is the source of truth; `stock` is the derived total,
+    // kept in sync by the backend for existing dashboard/stats code.
+    sizes: [
+      {
+        _id: false,
+        label: { type: String, required: true, trim: true },
+        stock: { type: Number, default: 0, min: 0 },
+      },
+    ],
     stock: { type: Number, default: 0, min: 0 },
     description: { type: String, default: "" },
     image: { type: String, default: "" },
@@ -68,7 +77,7 @@ const orderSchema = new mongoose.Schema(
     cancelReason: { type: String, default: "" },
     status: {
       type: String,
-      enum: ["pending", "shipped", "delivered", "cancelled"],
+      enum: ["pending", "preparing", "shipped", "delivered", "cancelled"],
       default: "pending",
     },
   },

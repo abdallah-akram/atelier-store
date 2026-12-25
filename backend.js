@@ -6,7 +6,21 @@ const connectDB = require("./db");
 const { User, Product, Order, SiteRating } = require("./models");
 
 const app = express();
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.setHeader("Referrer-Policy", "no-referrer");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
+  if (process.env.NODE_ENV === "production" || req.headers["x-forwarded-proto"] === "https")
+    res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  next();
+});
 const PORT = process.env.PORT || 3000;
+// Parse JSON before the /api database gate so malformed JSON is rejected
+// by the global error handler instead of reaching the database first.
+// The 5mb limit lets the dashboard upload a product image from the device
+app.use(express.json({ limit: "5mb" }));
 let dbReady = null;
 app.use("/api", async (req, res, next) => {
   try {
@@ -18,11 +32,8 @@ app.use("/api", async (req, res, next) => {
     res.status(500).json({ error: "Database connection failed" });
   }
 });
-
-// The 5mb limit lets the dashboard upload a product image from the device
-app.use(express.json({ limit: "5mb" }));
-app.use(express.static(path.join(__dirname, "public")));
-// Admin dashboard is separate from the public store, same API and data
+// Public static files are mounted after the /admin guard below, so the
+// copy of the orders page under public/admin/ can never bypass admin login.
 
 // ===== Admin security: password + signed session cookie =====
 const crypto = require("crypto");
@@ -66,13 +77,26 @@ const noteLoginFail = (ip) => {
 };
 const requireAdmin = (req, res, next) =>
   isAdmin(req) ? next() : res.status(401).json({ error: "Unauthorized" });
+// Small in-memory limiter for credential endpoints (per IP + route).
+const rateBuckets = new Map();
+const rateLimit = (key, max, windowMs) => (req, res, next) => {
+  const id = key + ":" + req.ip;
+  const now = Date.now();
+  const rec = rateBuckets.get(id);
+  if (!rec || now - rec.first >= windowMs) rateBuckets.set(id, { count: 1, first: now });
+  else if (++rec.count > max)
+    return res.status(429).json({ error: "Too many attempts. Try again later." });
+  next();
+};
+const cleanText = (v, max = 500) =>
+  String(v ?? "").replace(/[<>"\\]/g, "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 // Clean login/register paths for the storefront
 app.get("/login", (req, res) => res.redirect("/account.html"));
 app.get("/register", (req, res) => res.redirect("/account.html#register"));
 
 app.get("/admin/login", (req, res) => {
   if (isAdmin(req)) return res.redirect("/admin");
-  res.send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Login — Atelier Store</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+  res.send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Login — ELLIOT STORE</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box}body{font-family:Inter,Arial,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;padding:40px 20px;background:url("/images/hero-formal.jpg") center/cover no-repeat;position:relative}
 body::before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(24,16,10,.78),rgba(24,16,10,.45) 55%,rgba(24,16,10,.25))}
 .shell{position:relative;width:min(1020px,100%);display:grid;grid-template-columns:1.05fr .95fr;background:#fffaf2;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
@@ -96,7 +120,7 @@ button:hover{background:#9c4825}
 <div class="shell">
 <div class="photo"><div class="photo-copy"><h2>Store dashboard,<br/>under your control.</h2><p>Manage products, prices, stock and customer orders from one place.</p></div></div>
 <div class="panel">
-<p class="eyebrow">Atelier Store · Admin</p>
+<p class="eyebrow">ELLIOT STORE · Admin</p>
 <h1>Welcome back</h1>
 <p class="sub">Log in to the admin dashboard to manage the store.</p>
 <form method="post" action="/admin/login">
@@ -115,9 +139,12 @@ app.post(
       return res.status(500).send("ADMIN_PASSWORD is not set on the server.");
     if (loginBlocked(req.ip))
       return res.status(429).send("Too many attempts. Try again later.");
+    const pass = String(req.body.password || "");
+    if (pass.length > 256)
+      return res.status(401).send("Wrong password. <a href='/admin/login'>Try again</a>");
     const ok =
       safeEqual(req.body.username || "", ADMIN_USERNAME) &&
-      safeEqual(req.body.password || "", ADMIN_PASSWORD);
+      safeEqual(pass, ADMIN_PASSWORD);
     if (!ok) {
       noteLoginFail(req.ip);
       return res
@@ -142,6 +169,15 @@ app.use("/admin", (req, res, next) =>
   isAdmin(req) ? next() : res.redirect("/admin/login"),
 );
 app.use("/admin", express.static(path.join(__dirname, "admin")));
+app.use(express.static(path.join(__dirname, "public"), {
+  maxAge: "1d",
+  setHeaders: (res, filePath) => {
+    if (/\.(?:jpg|jpeg|png|webp|gif|svg|ico)$/i.test(filePath))
+      res.setHeader("Cache-Control", "public, max-age=604800");
+    else if (/\.(?:css|js)$/i.test(filePath))
+      res.setHeader("Cache-Control", "public, max-age=86400");
+  },
+}));
 
 
 // ===== Customer accounts: register / login / logout =====
@@ -188,14 +224,14 @@ const publicUser = (u) => ({
   avatar: u.avatar || "",
 });
 
-app.post("/api/auth/register", async (req, res) => {
+app.post("/api/auth/register", rateLimit("register", 10, 60 * 60 * 1000), async (req, res) => {
   try {
     const name = String(req.body.name || "").trim();
     const email = String(req.body.email || "").trim().toLowerCase();
     const password = String(req.body.password || "");
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       return res.status(400).json({ error: "Enter a valid name and email" });
-    if (password.length < 6)
+    if (password.length < 6 || password.length > 256)
       return res
         .status(400)
         .json({ error: "Password must be at least 6 characters" });
@@ -216,10 +252,10 @@ app.post("/api/auth/register", async (req, res) => {
   }
 });
 
-app.post("/api/auth/login", async (req, res) => {
+app.post("/api/auth/login", rateLimit("customer-login", 20, 15 * 60 * 1000), async (req, res) => {
   const email = String(req.body.email || "").trim().toLowerCase();
   const user = await User.findOne({ email });
-  if (!user || !checkPassword(req.body.password || "", user.passwordHash))
+  if (String(req.body.password || "").length > 256 || !user || !checkPassword(req.body.password || "", user.passwordHash))
     return res.status(401).json({ error: "Wrong email or password" });
   setUserCookie(req, res, user._id);
   res.json(publicUser(user));
@@ -251,7 +287,8 @@ app.patch("/api/auth/profile", async (req, res) => {
   user.phone2 = String(req.body.phone2 || "").trim();
   user.address = String(req.body.address || "").trim();
   user.city = String(req.body.city || "").trim();
-  if (typeof req.body.avatar === "string" && req.body.avatar.length < 300000)
+  if (typeof req.body.avatar === "string" && req.body.avatar.length < 300000 &&
+      (req.body.avatar === "" || /^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(req.body.avatar) || /^https:\/\//i.test(req.body.avatar)))
     user.avatar = req.body.avatar;
   if (req.body.newPassword) {
     if (!checkPassword(req.body.currentPassword || "", user.passwordHash))
@@ -299,10 +336,98 @@ const SHIPPING = {
 const shippingFee = (city, subtotal) =>
   subtotal >= 5000 ? 0 : (SHIPPING[city] ?? SHIPPING.Other);
 
-app.get("/admin/orders.html", requireAdmin, (req, res) => res.sendFile(require("path").join(__dirname, "admin", "orders.html")));
+// ---------- Sizes: per-size stock is the source of truth ----------
+const SIZE_LABELS = ["S", "M", "L", "XL", "XXL", "30", "32", "34", "36", "38", "40", "41", "42", "43", "44", "45", "One size"];
+const suggestedSizeLabels = (category = "", name = "") => {
+  if (["Bags", "Accessories", "Watches", "Ties"].includes(category)) return ["One size"];
+  if (category === "Shoes") return ["40", "41", "42", "43", "44", "45"];
+  if (category === "Trousers") return ["30", "32", "34", "36", "38"];
+  if (["Shirts", "T-Shirts", "Hoodies", "Jackets", "Suits", "Sports", "Formal", "Semi Formal", "Casual"].includes(category))
+    return ["S", "M", "L", "XL", "XXL"];
+  const s = (category + " " + name).toLowerCase();
+  if (/watch|bag|\btie\b|\bbelt\b|sunglasses|\bcap\b|accessories/.test(s)) return ["One size"];
+  if (/shoe|running|loafer|oxford|derby|sneaker/.test(s)) return ["40", "41", "42", "43", "44", "45"];
+  if (/trouser|jeans|pants|shorts/.test(s)) return ["30", "32", "34", "36", "38"];
+  return ["S", "M", "L", "XL", "XXL"];
+};
+// Distribute a legacy total across suggested sizes, preserving the total.
+// Admin reviews/adjusts the split in the dashboard before publishing.
+const distributeStock = (labels, total) => {
+  const n = Math.max(0, Math.floor(Number(total) || 0));
+  const base = Math.floor(n / labels.length);
+  let rest = n - base * labels.length;
+  return labels.map((label) => ({ label, stock: base + (rest-- > 0 ? 1 : 0) }));
+};
+const normalizeSizes = (input, fallbackStock, category, name) => {
+  if (!Array.isArray(input) || !input.length)
+    return distributeStock(suggestedSizeLabels(category, name), fallbackStock);
+  const seen = new Set();
+  const sizes = input.map((entry) => {
+    const label = String(entry && entry.label || "").trim();
+    const stock = Number(entry && entry.stock);
+    if (!SIZE_LABELS.includes(label) || seen.has(label) || !Number.isInteger(stock) || stock < 0 || stock > 100000)
+      throw new Error("Invalid sizes");
+    seen.add(label);
+    return { label, stock };
+  });
+  return sizes;
+};
+const totalStock = (product) =>
+  Array.isArray(product.sizes) && product.sizes.length
+    ? product.sizes.reduce((sum, x) => sum + (Number(x.stock) || 0), 0)
+    : Number(product.stock) || 0;
+const publicProduct = (product, admin) => {
+  const p = product.toObject ? product.toObject() : { ...product };
+  const sizes = Array.isArray(p.sizes) && p.sizes.length
+    ? p.sizes
+    : distributeStock(suggestedSizeLabels(p.category, p.name), p.stock);
+  const total = sizes.reduce((sum, x) => sum + (Number(x.stock) || 0), 0);
+  p.sizes = sizes.map((x) => admin
+    ? { label: x.label, stock: Number(x.stock) || 0, available: Number(x.stock) > 0 }
+    : { label: x.label, available: Number(x.stock) > 0 });
+  p.inStock = total > 0;
+  p.lowStock = total > 0 && total <= 5;
+  if (admin) p.stock = total; else delete p.stock;
+  return p;
+};
+async function ensureProductSizes(productId) {
+  const product = await Product.findById(productId).lean();
+  if (!product) return null;
+  if (!Array.isArray(product.sizes) || !product.sizes.length) {
+    const sizes = distributeStock(suggestedSizeLabels(product.category, product.name), product.stock);
+    await Product.updateOne(
+      { _id: productId, $or: [{ sizes: { $exists: false } }, { sizes: { $size: 0 } }] },
+      { $set: { sizes, stock: totalStock({ sizes }) } },
+    );
+  }
+  return product;
+}
+// Atomic per-size deduction: succeeds only if that size has enough stock.
+async function deductSize(productId, size, quantity) {
+  await ensureProductSizes(productId);
+  return Product.findOneAndUpdate(
+    { _id: productId, sizes: { $elemMatch: { label: size, stock: { $gte: quantity } } } },
+    { $inc: { "sizes.$.stock": -quantity, stock: -quantity } },
+    { returnDocument: "after" },
+  );
+}
+async function restoreSize(productId, size, quantity) {
+  if (!productId || !quantity) return;
+  const label = SIZE_LABELS.includes(String(size)) ? String(size) : "One size";
+  const r = await Product.updateOne(
+    { _id: productId, "sizes.label": label },
+    { $inc: { "sizes.$.stock": quantity, stock: quantity } },
+  );
+  if (!r.matchedCount)
+    await Product.updateOne({ _id: productId }, { $push: { sizes: { label, stock: quantity } }, $inc: { stock: quantity } });
+}
+const restoreItems = async (items) => {
+  for (const i of items || []) await restoreSize(i.product, i.size, i.quantity);
+};
+const PAYMENT_METHODS = ["Cash on delivery", "InstaPay", "Vodafone Cash"];
 // ---------- Products API (Add / Update / Delete) ----------
 app.get("/api/products", async (req, res) => {
-  const search = String(req.query.search || ""); const category = String(req.query.category || "All"); const sort = String(req.query.sort || "newest");
+  const search = typeof req.query.search === "string" ? req.query.search : ""; const category = typeof req.query.category === "string" ? req.query.category : "All"; const sort = typeof req.query.sort === "string" ? req.query.sort : "newest";
   const filter = {};
   if (category !== "All") filter.category = category;
   if (search) {
@@ -320,31 +445,54 @@ app.get("/api/products", async (req, res) => {
   };
   const limit = Math.min(Math.max(Number(req.query.limit) || 500, 1), 500);
   const skip = Math.max(Number(req.query.skip) || 0, 0);
-  res.json(
-    await Product.find(filter)
-      .sort(sorts[sort] || sorts.newest)
-      .skip(skip)
-      .limit(limit),
-  );
+  const products = await Product.find(filter)
+    .sort(sorts[sort] || sorts.newest)
+    .skip(skip)
+    .limit(limit)
+    .lean();
+  res.json(products.map((p) => publicProduct(p, isAdmin(req))));
 });
 
 app.get("/api/products/:id", async (req, res) => {
-  try { const p = await Product.findById(req.params.id); if (!p) return res.status(404).json({error:"Product not found"}); res.json(p); }
+  try { const p = await Product.findById(req.params.id).lean(); if (!p) return res.status(404).json({error:"Product not found"}); res.json(publicProduct(p, isAdmin(req))); }
   catch { res.status(404).json({error:"Product not found"}); }
 });
 // Only these fields may be written from the dashboard (no rating/reviewsCount)
-const productFields = (body) => {
+const CATEGORIES = ["Formal", "Semi Formal", "Casual", "Sports", "Bags", "Accessories", "Shirts", "T-Shirts", "Hoodies", "Jackets", "Trousers", "Shoes", "Suits", "Ties", "Watches"];
+const productFields = (body, existing) => {
   const out = {};
-  for (const f of ["name", "category", "description", "image"])
-    if (body[f] !== undefined) out[f] = String(body[f]);
-  for (const f of ["price", "stock"])
-    if (body[f] !== undefined) out[f] = Number(body[f]);
+  if (body.name !== undefined) out.name = cleanText(body.name, 160);
+  if (body.description !== undefined) out.description = cleanText(body.description, 1200);
+  if (body.category !== undefined) {
+    if (!CATEGORIES.includes(String(body.category))) throw new Error("Invalid category");
+    out.category = String(body.category);
+  }
+  if (body.image !== undefined) {
+    const image = String(body.image).trim();
+    if (image && !(/^(?:data:image\/(?:png|jpeg|webp|gif);base64,|https:\/\/|images\/)/i.test(image)))
+      throw new Error("Invalid image");
+    out.image = image;
+  }
+  if (body.price !== undefined) {
+    out.price = Number(body.price);
+    if (!Number.isFinite(out.price) || out.price < 0) throw new Error("Invalid price");
+  }
+  if (body.sizes !== undefined || body.stock !== undefined) {
+    const category = out.category || (existing && existing.category) || "";
+    const name = out.name || (existing && existing.name) || "";
+    out.sizes = normalizeSizes(body.sizes, body.stock, category, name);
+    out.stock = totalStock(out);
+  }
   return out;
 };
 
 app.post("/api/products", requireAdmin, async (req, res) => {
   try {
-    res.status(201).json(await Product.create(productFields(req.body)));
+    const existing = await Product.findById(req.params.id).lean();
+    if (!existing) return res.status(404).json({ error: "Product not found" });
+    const data = productFields(req.body, existing);
+    if (!data.sizes) { data.sizes = normalizeSizes(null, 0, data.category, data.name); data.stock = 0; }
+    res.status(201).json(publicProduct(await Product.create(data), true));
   } catch (err) {
     res.status(400).json({ error: "Invalid request" });
   }
@@ -360,7 +508,7 @@ app.put("/api/products/:id", requireAdmin, async (req, res) => {
       runValidators: true,
     });
     if (!product) return res.status(404).json({ error: "Product not found" });
-    res.json(product);
+    res.json(publicProduct(product, true));
   } catch (err) {
     res.status(400).json({ error: "Invalid request" });
   }
@@ -382,12 +530,12 @@ app.get("/api/stats", requireAdmin, async (req, res) => {
   const orders = await Order.find();
   const byCategory = {};
   products.forEach((p) => {
-    byCategory[p.category] = (byCategory[p.category] || 0) + p.price * p.stock;
+    byCategory[p.category] = (byCategory[p.category] || 0) + p.price * totalStock(p);
   });
   res.json({
     totalProducts: products.length,
-    inventoryValue: products.reduce((s, p) => s + p.price * p.stock, 0),
-    lowStock: products.filter((p) => p.stock <= 5).length,
+    inventoryValue: products.reduce((s, p) => s + p.price * totalStock(p), 0),
+    lowStock: products.filter((p) => totalStock(p) <= 5).length,
     totalOrders: orders.length,
     revenue: orders.reduce((s, o) => s + o.total, 0),
     byCategory,
@@ -402,12 +550,12 @@ app.post("/api/orders", async (req, res) => {
   const delivery = req.body.delivery || {};
   const customer = {
     name: String(delivery.name || (user && user.name) || "").trim(),
-    email: user ? user.email : String(delivery.email || "").trim(),
-    phone: String(delivery.phone || "").trim(),
-    phone2: String(delivery.phone2 || "").trim(),
-    address: String(delivery.address || "").trim(),
-    city: String(delivery.city || "").trim(),
-    notes: String(delivery.notes || "").trim(),
+    email: user ? user.email : cleanText(delivery.email, 160),
+    phone: cleanText(delivery.phone, 300),
+    phone2: cleanText(delivery.phone2, 300),
+    address: cleanText(delivery.address, 300),
+    city: cleanText(delivery.city, 300),
+    notes: cleanText(delivery.notes, 300),
   };
   if (!customer.name || !customer.phone || !customer.address || !customer.city)
     return res
@@ -415,12 +563,17 @@ app.post("/api/orders", async (req, res) => {
       .json({ error: "Enter your name, phone, address and city" });
   if (!Array.isArray(items) || !items.length)
     return res.status(400).json({ error: "Cart is empty" });
+  const paymentMethod = String(req.body.paymentMethod || "Cash on delivery");
+  if (!PAYMENT_METHODS.includes(paymentMethod))
+    return res.status(400).json({ error: "Choose a payment method" });
   // Merge duplicates and validate quantities before touching stock
   const wanted = new Map();
   for (const item of items) {
-    const qty = Number(item && item.quantity);
+    const qty = item && item.quantity;
     if (!item || !item.productId || !Number.isInteger(qty) || qty < 1 || qty > 99)
       return res.status(400).json({ error: "Invalid quantity" });
+    if (!SIZE_LABELS.includes(String(item.size || "")))
+      return res.status(400).json({ error: "Choose a size for every item" });
     wanted.set(String(item.productId) + "|" + String(item.size || ""), { productId: String(item.productId), size: String(item.size || ""), quantity: ((wanted.get(String(item.productId) + "|" + String(item.size || "")) || {}).quantity || 0) + qty });
   }
   const taken = [];
@@ -428,14 +581,10 @@ app.post("/api/orders", async (req, res) => {
     let total = 0;
     const orderItems = [];
     for (const { productId, size, quantity } of wanted.values()) {
-      // Atomic: only decrement when enough stock exists (no overselling)
-      const product = await Product.findOneAndUpdate(
-        { _id: productId, stock: { $gte: quantity } },
-        { $inc: { stock: -quantity } },
-        { returnDocument: "after" },
-      );
+      // Atomic per-size deduction (no overselling, no default size)
+      const product = await deductSize(productId, size, quantity);
       if (!product) throw new Error("Not enough stock for a product");
-      taken.push({ productId, quantity });
+      taken.push({ productId, size, quantity });
       total += product.price * quantity;
       orderItems.push({
         product: product._id,
@@ -449,7 +598,7 @@ app.post("/api/orders", async (req, res) => {
     const fee = shippingFee(customer.city, total);
     const order = await Order.create({
       user: user ? user._id : undefined,
-      paymentMethod: String(req.body.paymentMethod || "Cash on delivery"),
+      paymentMethod,
       customer,
       items: orderItems,
       subtotal: total,
@@ -459,8 +608,7 @@ app.post("/api/orders", async (req, res) => {
     res.status(201).json(order);
   } catch (err) {
     // Roll back any stock already taken
-    for (const { productId, quantity } of taken)
-      await Product.findByIdAndUpdate(productId, { $inc: { stock: quantity } });
+    for (const t of taken) await restoreSize(t.productId, t.size, t.quantity);
     res.status(400).json({ error: "Invalid request" });
   }
 });
@@ -483,15 +631,19 @@ app.post("/api/my-orders/:id/cancel", async (req, res) => {
     return res.status(400).json({ error: "This order can no longer be cancelled online. Please contact support." });
   if (Date.now() - new Date(order.createdAt).getTime() > 2 * 60 * 60 * 1000)
     return res.status(400).json({ error: "Cancellation window (2 hours) has passed. Please contact support." });
-  order.status = "cancelled";
-  order.cancelReason = String(req.body.reason || "").slice(0, 300);
-  await order.save();
-  for (const i of order.items)
-    await Product.findByIdAndUpdate(i.product, { $inc: { stock: i.quantity } });
-  res.json(order);
+  const claimed = await Order.findOneAndUpdate(
+    { _id: order._id, user: userId, status: "pending" },
+    { $set: { status: "cancelled", cancelReason: cleanText(req.body.reason, 300) } },
+    { returnDocument: "after" },
+  );
+  if (!claimed) return res.status(400).json({ error: "This order can no longer be cancelled online. Please contact support." });
+  await restoreItems(claimed.items);
+  res.json(claimed);
 });
 
-// Customer can edit quantities/remove items within 2 hours
+// Customer can edit quantities/remove items within 2 hours.
+// Size is part of each line's identity and is preserved; only quantity
+// deltas move stock, atomically per size.
 app.post("/api/my-orders/:id/edit", async (req, res) => {
   const userId = currentUserId(req);
   if (!userId) return res.status(401).json({ error: "Not logged in" });
@@ -501,41 +653,42 @@ app.post("/api/my-orders/:id/edit", async (req, res) => {
     return res.status(400).json({ error: "Editing window (2 hours) has passed. Please contact support." });
   const wanted = new Map();
   for (const item of req.body.items || []) {
-    const qty = Number(item.quantity);
-    if (!Number.isInteger(qty) || qty < 0 || qty > 99)
-      return res.status(400).json({ error: "Invalid quantity" });
-    if (qty > 0) wanted.set(String(item.productId), qty);
+    const qty = item && item.quantity;
+    const size = String(item && item.size || "");
+    if (!item || !item.productId || !SIZE_LABELS.includes(size) || !Number.isInteger(qty) || qty < 0 || qty > 99)
+      return res.status(400).json({ error: "Invalid quantity or size" });
+    wanted.set(String(item.productId) + "|" + size, qty);
   }
-  if (!wanted.size) return res.status(400).json({ error: "Order cannot be empty — cancel it instead" });
-  // Return old stock, then take new stock
-  for (const i of order.items)
-    await Product.findByIdAndUpdate(i.product, { $inc: { stock: i.quantity } });
+  const lines = order.items.map((i) => {
+    const key = String(i.product) + "|" + String(i.size || "One size");
+    return { item: i, quantity: wanted.has(key) ? wanted.get(key) : i.quantity };
+  });
+  if (!lines.some((l) => l.quantity > 0))
+    return res.status(400).json({ error: "Order cannot be empty — cancel it instead" });
   const taken = [];
   try {
-    let total = 0;
-    const items = [];
-    for (const { productId, size, quantity } of wanted.values()) {
-      const product = await Product.findOneAndUpdate(
-        { _id: productId, stock: { $gte: quantity } },
-        { $inc: { stock: -quantity } },
-        { returnDocument: "after" },
-      );
-      if (!product) throw new Error("Not enough stock for a product");
-      taken.push({ productId, quantity });
-      total += product.price * quantity;
-      items.push({ product: product._id, name: product.name, image: product.image, price: product.price, quantity });
+    for (const { item, quantity } of lines) {
+      const delta = quantity - item.quantity;
+      if (delta > 0) {
+        const product = await deductSize(item.product, item.size || "One size", delta);
+        if (!product) throw new Error("Not enough stock for a product");
+        taken.push({ productId: item.product, size: item.size || "One size", quantity: delta });
+      }
     }
-    order.items = items;
-    order.subtotal = total;
-    order.shippingFee = shippingFee(order.customer.city, total);
-    order.total = total + order.shippingFee;
+    for (const { item, quantity } of lines)
+      if (quantity < item.quantity)
+        await restoreSize(item.product, item.size || "One size", item.quantity - quantity);
+    order.items = lines.filter((l) => l.quantity > 0).map(({ item, quantity }) => ({
+      product: item.product, name: item.name, image: item.image,
+      price: item.price, quantity, size: item.size || "One size",
+    }));
+    order.subtotal = order.items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+    order.shippingFee = shippingFee(order.customer.city, order.subtotal);
+    order.total = order.subtotal + order.shippingFee;
     await order.save();
     res.json(order);
   } catch (err) {
-    for (const { productId, quantity } of taken)
-      await Product.findByIdAndUpdate(productId, { $inc: { stock: quantity } });
-    for (const i of order.items)
-      await Product.findByIdAndUpdate(i.product, { $inc: { stock: -i.quantity } });
+    for (const t of taken) await restoreSize(t.productId, t.size, t.quantity);
     res.status(400).json({ error: "Invalid request" });
   }
 });
@@ -562,38 +715,68 @@ app.get("/api/site-rating", async (req, res) => {
 
 // Admin can delete an order entirely (stock restored if not delivered/cancelled)
 app.delete("/api/orders/:id", requireAdmin, async (req, res) => {
-  const order = await Order.findById(req.params.id);
+  const order = await Order.findByIdAndDelete(req.params.id);
   if (!order) return res.status(404).json({ error: "Order not found" });
-  if (["pending", "shipped"].includes(order.status))
-    for (const i of order.items)
-      await Product.findByIdAndUpdate(i.product, { $inc: { stock: i.quantity } });
-  await order.deleteOne();
+  if (["pending", "preparing", "shipped"].includes(order.status))
+    await restoreItems(order.items);
   res.json({ message: "Order deleted" });
 });
 
 app.get("/api/orders", requireAdmin, async (req, res) => {
-  const orders = await Order.find().sort({ createdAt: -1 }).limit(50).lean();
-  // Fill product images for orders placed before images were stored
+  const page = Math.max(1, Number(req.query.page) || 1);
+  const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 20));
+  const status = typeof req.query.status === "string" ? req.query.status : "";
+  const search = typeof req.query.search === "string" ? req.query.search.trim().slice(0, 80) : "";
+  const filter = {};
+  if (["pending", "preparing", "shipped", "delivered", "cancelled"].includes(status)) filter.status = status;
+  if (search) {
+    const safe = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    filter.$or = [
+      { "customer.phone": { $regex: safe, $options: "i" } },
+      { "customer.name": { $regex: safe, $options: "i" } },
+    ];
+    if (/^[a-f0-9]{6,24}$/i.test(search)) filter.$or.push({ _id: search.length === 24 ? search : undefined });
+    filter.$or = filter.$or.filter((x) => Object.values(x)[0] !== undefined);
+  }
+  const [total, orders, statusCounts] = await Promise.all([
+    Order.countDocuments(filter),
+    Order.find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+    Order.aggregate([{ $group: { _id: "$status", count: { $sum: 1 } } }]),
+  ]);
   const ids = orders.flatMap((o) => o.items.map((i) => i.product)).filter(Boolean);
   const products = await Product.find({ _id: { $in: ids } }, "image").lean();
   const img = new Map(products.map((p) => [String(p._id), p.image]));
   for (const o of orders)
     for (const i of o.items) if (!i.image) i.image = img.get(String(i.product)) || "";
-  res.json(orders);
+  const counts = { all: 0, pending: 0, preparing: 0, shipped: 0, delivered: 0, cancelled: 0 };
+  for (const row of statusCounts) { counts[row._id] = row.count; counts.all += row.count; }
+  res.json({ orders, total, page, pages: Math.max(1, Math.ceil(total / limit)), limit, counts });
 });
 
-// Admin updates order status; customers follow it in My orders
+// Admin updates order status; only agreed transitions are allowed and
+// cancellation restores per-size stock exactly once (atomic claim).
+const ORDER_TRANSITIONS = {
+  pending: ["preparing", "shipped", "cancelled"],
+  preparing: ["shipped", "cancelled"],
+  shipped: ["delivered"],
+  delivered: [],
+  cancelled: [],
+};
 app.patch("/api/orders/:id/status", requireAdmin, async (req, res) => {
-  const allowed = ["pending", "shipped", "delivered", "cancelled"];
-  if (!allowed.includes(req.body.status))
-    return res.status(400).json({ error: "Invalid status" });
-  const existing = await Order.findById(req.params.id);
+  const next = String(req.body.status || "");
+  const existing = await Order.findById(req.params.id).lean();
   if (!existing) return res.status(404).json({ error: "Order not found" });
-  if (req.body.status === "cancelled" && existing.status !== "cancelled")
-    for (const i of existing.items) await Product.updateOne({_id:i.product},{$inc:{stock:i.quantity}});
-  if (req.body.status !== "cancelled" && existing.status === "cancelled")
-    for (const i of existing.items) await Product.updateOne({_id:i.product},{$inc:{stock:-i.quantity}});
-  existing.status = req.body.status; await existing.save(); res.json(existing);
+  if (next === existing.status) return res.json(existing);
+  if (!(ORDER_TRANSITIONS[existing.status] || []).includes(next))
+    return res.status(400).json({ error: "That status change is not allowed" });
+  const updated = await Order.findOneAndUpdate(
+    { _id: existing._id, status: existing.status },
+    { $set: { status: next } },
+    { returnDocument: "after" },
+  );
+  if (!updated) return res.status(409).json({ error: "Order changed; refresh and try again" });
+  if (next === "cancelled") await restoreItems(updated.items);
+  res.json(updated);
 });
 
 // ---------- Seed sample products ----------
@@ -610,27 +793,41 @@ app.post("/api/seed", requireAdmin, async (req, res) => {
   const sample = require("./mens-catalog.json");
   const count = await Product.countDocuments();
   if (count > 0) {
-    // Refresh catalogue prices without touching stock or orders
+    // Refresh catalogue prices; add per-size stock only where missing,
+    // preserving each product's existing total for admin review.
     let updated = 0;
     for (const item of sample) {
-      const r = await Product.updateMany(
-        { name: item.name, category: item.category },
-        { $set: { price: item.price } },
-      );
-      updated += r.modifiedCount;
+      const matches = await Product.find({ name: item.name, category: item.category });
+      for (const product of matches) {
+        product.price = item.price;
+        if (!Array.isArray(product.sizes) || !product.sizes.length) {
+          product.sizes = normalizeSizes(item.sizes, product.stock, product.category, product.name);
+          product.stock = totalStock(product);
+        }
+        await product.save();
+        updated++;
+      }
     }
     return res.json({ message: "Prices updated", count, updated });
   }
-  await Product.deleteMany({}); await Product.insertMany(sample);
+  await Product.deleteMany({});
+  await Product.insertMany(sample.map((item) => {
+    const sizes = normalizeSizes(item.sizes, item.stock, item.category, item.name);
+    return { ...item, sizes, stock: totalStock({ sizes }) };
+  }));
   res
     .status(201)
     .json({ message: "Sample products added", count: sample.length });
 });
 
+app.use((req, res) => {
+  if (req.path.startsWith("/api/")) return res.status(404).json({ error: "Not found" });
+  res.status(404).sendFile(path.join(__dirname, "public", "404.html"));
+});
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
   console.error(err);
-  res.status(err.status || 500).json({ error: "Server error" });
+  res.status(err.status || 500).json({ error: "Something went wrong" });
 });
 
 async function main() {
@@ -647,3 +844,4 @@ async function main() {
 
 if (require.main === module) main();
 module.exports = app;
+module.exports.helpers = { SIZE_LABELS, PAYMENT_METHODS, ORDER_TRANSITIONS, suggestedSizeLabels, distributeStock, normalizeSizes, totalStock, publicProduct, productFields, cleanText };
