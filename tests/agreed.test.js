@@ -291,8 +291,8 @@ test("appliedOps idempotency: crash before markDone, retry moves stock once", as
   assert.equal(product.stock, 3); // not deducted twice
   assert.equal(store.ops[0].state, "done");
   const src = read("backend.js");
-  assert.match(src, /filter\.appliedStockOps = \{ \$ne: token \}/);
-  assert.match(src, /update\.\$addToSet = \{ appliedStockOps: token \}/);
+  // New ops no longer write tokens into the product document.
+  assert.doesNotMatch(src, /\$addToSet = \{ appliedStockOps/);
   assert.match(src, /delete p\.appliedStockOps/);
 });
 
@@ -348,4 +348,37 @@ test("image cap leaves base64 headroom under the 4mb JSON limit", () => {
   assert.match(read("public/script.js"), /f\.size > 2\.8 \* 1024 \* 1024/);
   assert.match(read("backend.js"), /under 2\.8 MB/);
   assert.ok(2.8 * 4 / 3 < 4); // base64 expansion stays under 4 MiB
+});
+
+// --- Manus final fencing NO-GO fixes (2026-12-25) ---
+test("applyOp is one fenced transaction: claim, stock, ledger, mark-done", () => {
+  const src = read("backend.js");
+  assert.match(src, /await withStockTransaction\(async \(session\) => \{/);
+  assert.match(src, /stockOps: \{ \$elemMatch: ownClaim\(op\) \}/);
+  assert.match(src, /StockOpLedger\.create\(\[\{/);
+  assert.match(src, /"stockOps\.\$\.state": "done"/);
+  assert.match(src, /readConcern: \{ level: "snapshot" \}/);
+  // Compensation sealing is transactional too.
+  assert.match(src, /async function sealCompensationJournal/);
+  assert.match(src, /sealCompensationJournal\(\s+orderId, \{ checkoutState: "applying" \}/);
+  // Settlement never clears/deletes a journal with ops in flight.
+  assert.ok((src.match(/\.\.\.noStockOpsInFlight/g) || []).length >= 5);
+});
+
+test("standalone MongoDB fails safe instead of unfenced writes", () => {
+  const src = read("backend.js");
+  assert.match(src, /TRANSACTIONS_UNAVAILABLE/);
+  assert.match(src, /hello\.setName \|\| hello\.msg === "isdbgrid"/);
+  assert.match(src, /refusing unfenced stock writes/);
+});
+
+test("ledger tokens live outside the product with TTL retention", () => {
+  const models = read("models.js");
+  assert.match(models, /stockOpLedgerSchema/);
+  assert.match(models, /token: \{ type: String, required: true, unique: true \}/);
+  assert.match(models, /expireAfterSeconds: STOCK_OP_LEDGER_TTL_SECONDS/);
+  assert.match(models, /STOCK_OP_LEDGER_TTL_SECONDS = 90 \* 24 \* 60 \* 60/);
+  // Legacy product tokens are still honoured for pre-ledger journals.
+  const src = read("backend.js");
+  assert.match(src, /appliedStockOps \|\| \[\]\)\.includes\(token\)/);
 });
