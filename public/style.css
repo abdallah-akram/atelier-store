@@ -1990,6 +1990,11 @@ html:not(.auth-ready) .nav-actions #accountLink::before{opacity:0}
 html:not(.auth-ready) #logoutLink{visibility:hidden}
 @media(max-width:900px){.nav-actions{min-width:118px}}
 
+/* Mute add-to-cart until size chosen (preserve b001451) */
+.pbtn.add:disabled{background:#e9dfd0;color:#8a7a68;border-color:#d8cbb8;opacity:1;cursor:not-allowed}
+.pbtn.add:disabled:hover{background:#e9dfd0;border-color:#d8cbb8}
+#addCurrent{background:#b4552d;color:#fff;cursor:pointer}
+#addCurrent:disabled{background:#e9dfd0;color:#8a7a68;cursor:not-allowed}
 /* Account group alignment fix */
 .nav-actions{align-items:center!important}
 #avatarCircle{transform:none!important;align-self:center}
@@ -2103,3 +2108,31 @@ body.confirm-page .confirm-card::after{width:180px!important;height:163px!import
 body.confirm-page .confirm-card>*{position:relative;z-index:1}
 body .track-card::after{width:140px!important;height:127px!important;max-width:140px;opacity:.05!important;z-index:0!important;pointer-events:none!important}
 body .track-card>*{position:relative;z-index:1}
+
+/* All pages full screen width (Abdallah 2026-12-25) */
+html,body{overflow-x:hidden}
+body .wrap,body .container,body main,body .page-wrap,body .account-wrap,
+body .hero-inner,body .home-sections,body .section-head,
+body .products,body .product-grid,body #productsGrid,
+body .confirm-wrap,body .auth-shell,body .track-section,
+body .site-footer .footer-grid,body .site-footer .footer-bottom,
+body .nav-inner{
+  width:min(1400px,96vw)!important;
+  max-width:min(1400px,96vw)!important;
+  margin-left:auto!important;margin-right:auto!important;
+  box-sizing:border-box;
+}
+body .nav-inner{width:100%!important;max-width:none!important;padding-left:2vw!important;padding-right:2vw!important}
+body .site-footer{width:100%!important;max-width:none!important}
+body .page-wrap{padding-left:0!important;padding-right:0!important}
+body .page-hero{width:100%!important;max-width:none!important}
+body .page-hero p,body .hero-sub{max-width:72ch}
+body .auth-hero{padding-left:2vw!important;padding-right:2vw!important}
+@media(max-width:700px){
+  body .wrap,body .container,body main,body .page-wrap,body .account-wrap,
+  body .hero-inner,body .home-sections,body .confirm-wrap,body .auth-shell,
+  body .track-section,body .site-footer .footer-grid,body .site-footer .footer-bottom{
+    width:calc(100vw - 28px)!important;max-width:calc(100vw - 28px)!important;
+  }
+  body .nav-inner{padding-left:14px!important;padding-right:14px!important}
+}
