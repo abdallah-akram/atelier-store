@@ -45,6 +45,33 @@ const userSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
+const orderItemSchema = new mongoose.Schema(
+  {
+    product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
+    name: String,
+    image: String,
+    price: { type: Number, required: true },
+    quantity: { type: Number, required: true, min: 1 },
+    size: { type: String, default: "" },
+  },
+  { _id: false },
+);
+// One journalled stock movement. An op is claimed (pending -> applying)
+// atomically before stock moves and marked done after, so a failed or
+// interrupted edit/cancel can be retried without moving stock twice.
+const stockOpSchema = new mongoose.Schema(
+  {
+    key: { type: String, required: true },
+    kind: { type: String, enum: ["deduct", "restore"], required: true },
+    product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
+    size: { type: String, default: "One size" },
+    quantity: { type: Number, required: true, min: 1 },
+    state: { type: String, enum: ["pending", "applying", "done", "skipped"], default: "pending" },
+    claimedAt: { type: Date, default: null },
+  },
+  { _id: false },
+);
+
 const orderSchema = new mongoose.Schema(
   {
     // Who ordered, plus the delivery details given at checkout
@@ -60,18 +87,19 @@ const orderSchema = new mongoose.Schema(
     },
     subtotal: { type: Number, default: 0 },
     shippingFee: { type: Number, default: 0 },
-    items: [
-      {
-        _id: false,
-        // "ref" links the order item to a document in the products collection
-        product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
-        name: String, // name at the time of the order
-        image: String, // product image at the time of the order
-        price: { type: Number, required: true }, // price at the time of the order
-        quantity: { type: Number, required: true, min: 1 },
-        size: { type: String, default: "" },
-      },
-    ],
+    items: [orderItemSchema],
+    // Stock journal / idempotency state for edit + cancel (see backend.js)
+    stockOps: [stockOpSchema],
+    stockRestored: { type: Boolean, default: false },
+    stockRestorePending: { type: Boolean, default: false },
+    editState: { type: String, enum: ["", "applying", "compensating"], default: "" },
+    editKey: { type: String, default: "" },
+    pendingItems: [orderItemSchema],
+    pendingTotals: {
+      subtotal: { type: Number, default: 0 },
+      shippingFee: { type: Number, default: 0 },
+      total: { type: Number, default: 0 },
+    },
     total: { type: Number, required: true },
     paymentMethod: { type: String, default: "Cash on delivery" },
     cancelReason: { type: String, default: "" },

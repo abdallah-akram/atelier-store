@@ -342,8 +342,10 @@ const suggestedSizeLabels = (category = "", name = "") => {
   if (["Bags", "Accessories", "Watches", "Ties"].includes(category)) return ["One size"];
   if (category === "Shoes") return ["40", "41", "42", "43", "44", "45"];
   if (category === "Trousers") return ["30", "32", "34", "36", "38"];
-  if (["Shirts", "T-Shirts", "Hoodies", "Jackets", "Suits", "Sports", "Formal", "Semi Formal", "Casual"].includes(category))
+  if (["Shirts", "T-Shirts", "Hoodies", "Jackets", "Suits"].includes(category))
     return ["S", "M", "L", "XL", "XXL"];
+  // Section categories (Formal / Semi Formal / Casual / Sports) hold mixed
+  // product types, so the size family comes from the product name.
   const s = (category + " " + name).toLowerCase();
   if (/watch|bag|\btie\b|\bbelt\b|sunglasses|\bcap\b|accessories/.test(s)) return ["One size"];
   if (/shoe|running|loafer|oxford|derby|sneaker/.test(s)) return ["40", "41", "42", "43", "44", "45"];
@@ -361,12 +363,13 @@ const distributeStock = (labels, total) => {
 const normalizeSizes = (input, fallbackStock, category, name) => {
   if (!Array.isArray(input) || !input.length)
     return distributeStock(suggestedSizeLabels(category, name), fallbackStock);
+  const allowed = suggestedSizeLabels(category, name);
   const seen = new Set();
   const sizes = input.map((entry) => {
     const label = String(entry && entry.label || "").trim();
     const stock = Number(entry && entry.stock);
-    if (!SIZE_LABELS.includes(label) || seen.has(label) || !Number.isInteger(stock) || stock < 0 || stock > 100000)
-      throw new Error("Invalid sizes");
+    if (!allowed.includes(label) || seen.has(label) || !Number.isInteger(stock) || stock < 0 || stock > 100000)
+      throw new Error("Invalid sizes for this product category");
     seen.add(label);
     return { label, stock };
   });
@@ -418,13 +421,232 @@ async function restoreSize(productId, size, quantity) {
     { _id: productId, "sizes.label": label },
     { $inc: { "sizes.$.stock": quantity, stock: quantity } },
   );
-  if (!r.matchedCount)
-    await Product.updateOne({ _id: productId }, { $push: { sizes: { label, stock: quantity } }, $inc: { stock: quantity } });
+  if (!r.matchedCount) {
+    const pushed = await Product.updateOne({ _id: productId }, { $push: { sizes: { label, stock: quantity } }, $inc: { stock: quantity } });
+    if (!pushed.matchedCount) throw new Error("Product not found for stock restore");
+  }
 }
 const restoreItems = async (items) => {
   for (const i of items || []) await restoreSize(i.product, i.size, i.quantity);
 };
 const PAYMENT_METHODS = ["Cash on delivery", "InstaPay", "Vodafone Cash"];
+
+// ---------- Stock journal: idempotent, retry-safe stock movements ----------
+// Order edit/cancel first persist the intended stock movements as ops on
+// the order document, then apply them one by one. Each op is claimed with
+// a conditional atomic update (pending -> applying) before stock moves and
+// marked done afterwards, so:
+//  - a failure mid-way leaves pending ops that a retry resumes,
+//  - two concurrent retries cannot apply the same op twice,
+//  - the order document itself is only finalised after its ops are done,
+//    and finalising is conditional on the edit/cancel claim, so a save
+//    failure after stock moved is retried, not compensated blindly.
+// An op stuck in "applying" (worker died after claiming) becomes
+// reclaimable after STOCK_OP_STALE_MS.
+const STOCK_OP_STALE_MS = 60 * 1000;
+const stockOpKey = (kind, product, size, quantity, index) =>
+  [kind, String(product), size, quantity, index].join("|");
+const makeStockOps = (kind, lines) =>
+  lines.filter((l) => l.quantity > 0).map((l, i) => ({
+    key: stockOpKey(kind, l.product, l.size || "One size", l.quantity, i),
+    kind,
+    product: l.product,
+    size: l.size || "One size",
+    quantity: l.quantity,
+    state: "pending",
+    claimedAt: null,
+  }));
+const insufficientStock = () => {
+  const err = new Error("Not enough stock for a product");
+  err.code = "INSUFFICIENT_STOCK";
+  return err;
+};
+// Generic runner; persistence is injected so tests can drive it with an
+// in-memory store and failure injection. Adapter contract:
+//  claim(op) -> true if this caller won the pending->applying transition
+//  markDone(op), markPending(op), readOps() -> current ops, applyOp(op)
+async function runStockOps(ops, adapter) {
+  for (const op of ops) {
+    if (op.state === "done" || op.state === "skipped") continue;
+    if (!(await adapter.claim(op))) continue; // another worker owns it
+    try {
+      await adapter.applyOp(op);
+    } catch (err) {
+      await adapter.markPending(op).catch(() => {});
+      throw err;
+    }
+    await adapter.markDone(op);
+    op.state = "done";
+  }
+  const current = await adapter.readOps();
+  const unfinished = current.filter((o) => o.state === "pending" || o.state === "applying");
+  if (unfinished.length) {
+    const err = new Error("Stock update still in progress; retry");
+    err.code = "STOCK_OPS_INCOMPLETE";
+    throw err;
+  }
+  return current;
+}
+// Mongo adapter bound to one order document.
+const mongoStockAdapter = (orderId) => ({
+  async claim(op) {
+    const staleBefore = new Date(Date.now() - STOCK_OP_STALE_MS);
+    const claimed = await Order.findOneAndUpdate(
+      { _id: orderId, stockOps: { $elemMatch: { key: op.key, $or: [
+        { state: "pending" },
+        { state: "applying", claimedAt: { $lt: staleBefore } },
+      ] } } },
+      { $set: { "stockOps.$.state": "applying", "stockOps.$.claimedAt": new Date() } },
+      { returnDocument: "after" },
+    );
+    return !!claimed;
+  },
+  async markDone(op) {
+    await Order.updateOne(
+      { _id: orderId, stockOps: { $elemMatch: { key: op.key, state: "applying" } } },
+      { $set: { "stockOps.$.state": "done", "stockOps.$.claimedAt": null } },
+    );
+  },
+  async markPending(op) {
+    await Order.updateOne(
+      { _id: orderId, stockOps: { $elemMatch: { key: op.key, state: "applying" } } },
+      { $set: { "stockOps.$.state": "pending", "stockOps.$.claimedAt": null } },
+    );
+  },
+  async readOps() {
+    const order = await Order.findById(orderId, "stockOps").lean();
+    return order ? order.stockOps || [] : [];
+  },
+  async applyOp(op) {
+    if (op.kind === "deduct") {
+      const product = await deductSize(op.product, op.size, op.quantity);
+      if (!product) throw insufficientStock();
+    } else {
+      await restoreSize(op.product, op.size, op.quantity);
+    }
+  },
+});
+const applyOrderStockOps = async (orderId) => {
+  const order = await Order.findById(orderId, "stockOps").lean();
+  if (!order) throw new Error("Order not found");
+  return runStockOps(order.stockOps || [], mongoStockAdapter(orderId));
+};
+// Cancel claim + journalled restore. Safe to call again after a failure:
+// an already-cancelled order with stockRestorePending resumes its ops.
+async function cancelOrderWithStock(order, fromStatuses, extraSet = {}) {
+  if (order.status === "cancelled" && order.stockRestored) return order;
+  let claimed = null;
+  if (order.status !== "cancelled") {
+    claimed = await Order.findOneAndUpdate(
+      { _id: order._id, status: { $in: fromStatuses } },
+      { $set: { status: "cancelled", stockRestorePending: true, stockRestored: false,
+        stockOps: makeStockOps("restore", order.items), ...extraSet } },
+      { returnDocument: "after" },
+    );
+    if (!claimed) {
+      // Lost the race: re-read and fall through to resume whoever claimed.
+      claimed = await Order.findById(order._id);
+      if (!claimed || claimed.status !== "cancelled") return null;
+    }
+  } else {
+    claimed = order;
+    if (!claimed.stockRestorePending && !claimed.stockRestored) {
+      // Legacy cancelled order with no journal: start one now.
+      claimed = await Order.findOneAndUpdate(
+        { _id: order._id, status: "cancelled", stockRestored: { $ne: true }, stockRestorePending: { $ne: true } },
+        { $set: { stockRestorePending: true, stockOps: makeStockOps("restore", order.items) } },
+        { returnDocument: "after" },
+      ) || await Order.findById(order._id);
+    }
+  }
+  await applyOrderStockOps(claimed._id);
+  const done = await Order.findOneAndUpdate(
+    { _id: claimed._id, status: "cancelled", stockRestorePending: true },
+    { $set: { stockRestored: true, stockRestorePending: false, stockOps: [] } },
+    { returnDocument: "after" },
+  );
+  return done || Order.findById(claimed._id);
+}
+
+// ---------- Pure helpers (unit-tested) ----------
+const parsePagination = (query, { defaultLimit = 20, maxLimit = 100, maxPage = 10000 } = {}) => {
+  const rawPage = Math.floor(Number(query.page));
+  const rawLimit = Math.floor(Number(query.limit));
+  const page = Number.isFinite(rawPage) ? Math.min(Math.max(rawPage, 1), maxPage) : 1;
+  const limit = Number.isFinite(rawLimit) && rawLimit > 0
+    ? Math.min(rawLimit, maxLimit) : defaultLimit;
+  return { page, limit, skip: (page - 1) * limit };
+};
+// CSV cell: quote properly and neutralise spreadsheet formula injection.
+const csvCell = (value) => {
+  let text = String(value ?? "");
+  if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
+  return '"' + text.replace(/"/g, '""') + '"';
+};
+const buildOrdersCsv = (orders) => {
+  const header = ["Order", "Date", "Customer", "Email", "Phone", "Address", "City",
+    "Payment", "Status", "Item", "Size", "Qty", "Price", "Line total",
+    "Subtotal", "Shipping", "Total"];
+  const rows = [header.map(csvCell).join(",")];
+  for (const o of orders)
+    for (const i of o.items || [])
+      rows.push([
+        String(o._id).slice(-6).toUpperCase(),
+        o.createdAt ? new Date(o.createdAt).toISOString() : "",
+        o.customer?.name || "", o.customer?.email || "", o.customer?.phone || "",
+        o.customer?.address || "", o.customer?.city || "",
+        o.paymentMethod || "Cash on delivery", o.status || "",
+        i.name || "", i.size || "One size", i.quantity, i.price,
+        (Number(i.price) || 0) * (Number(i.quantity) || 0),
+        o.subtotal, o.shippingFee, o.total,
+      ].map(csvCell).join(","));
+  return rows.join("\r\n") + "\r\n";
+};
+const validatePaymentMethod = (value) => {
+  const method = String(value || "Cash on delivery");
+  if (!PAYMENT_METHODS.includes(method)) throw new Error("Choose a payment method");
+  return method;
+};
+// Merge duplicate checkout lines; validate quantity + size label shape.
+// Category-level size validation happens against the product document.
+const parseCheckoutItems = (items) => {
+  if (!Array.isArray(items) || !items.length) throw new Error("Cart is empty");
+  const wanted = new Map();
+  for (const item of items) {
+    const qty = item && item.quantity;
+    if (!item || !item.productId || !Number.isInteger(qty) || qty < 1 || qty > 99)
+      throw new Error("Invalid quantity");
+    if (!SIZE_LABELS.includes(String(item.size || "")))
+      throw new Error("Choose a size for every item");
+    const key = String(item.productId) + "|" + String(item.size);
+    const prev = wanted.get(key);
+    wanted.set(key, { productId: String(item.productId), size: String(item.size),
+      quantity: (prev ? prev.quantity : 0) + qty });
+  }
+  for (const line of wanted.values())
+    if (line.quantity > 99) throw new Error("Invalid quantity");
+  return [...wanted.values()];
+};
+// Plan a customer order edit: new lines + the stock deltas they imply.
+const planOrderEdit = (orderItems, wanted) => {
+  const lines = (orderItems || []).map((i) => {
+    const key = String(i.product) + "|" + String(i.size || "One size");
+    return { item: i, quantity: wanted.has(key) ? wanted.get(key) : i.quantity };
+  });
+  const newItems = lines.filter((l) => l.quantity > 0).map(({ item, quantity }) => ({
+    product: item.product, name: item.name, image: item.image,
+    price: item.price, quantity, size: item.size || "One size",
+  }));
+  const deducts = [], restores = [];
+  for (const { item, quantity } of lines) {
+    const delta = quantity - item.quantity;
+    const line = { product: item.product, size: item.size || "One size", quantity: Math.abs(delta) };
+    if (delta > 0) deducts.push(line);
+    else if (delta < 0) restores.push(line);
+  }
+  return { lines, newItems, deducts, restores };
+};
+
 // ---------- Products API (Add / Update / Delete) ----------
 app.get("/api/products", async (req, res) => {
   const search = typeof req.query.search === "string" ? req.query.search : ""; const category = typeof req.query.category === "string" ? req.query.category : "All"; const sort = typeof req.query.sort === "string" ? req.query.sort : "newest";
@@ -443,8 +665,10 @@ app.get("/api/products", async (req, res) => {
     rating: { rating: -1 },
     stock: { stock: -1 },
   };
-  const limit = Math.min(Math.max(Number(req.query.limit) || 500, 1), 500);
-  const skip = Math.max(Number(req.query.skip) || 0, 0);
+  const { limit, skip } = parsePagination(
+    { page: Math.floor((Number(req.query.skip) || 0) / (Number(req.query.limit) || 500)) + 1, limit: req.query.limit },
+    { defaultLimit: 500, maxLimit: 500, maxPage: 200 },
+  );
   const products = await Product.find(filter)
     .sort(sorts[sort] || sorts.newest)
     .skip(skip)
@@ -477,30 +701,55 @@ const productFields = (body, existing) => {
     out.price = Number(body.price);
     if (!Number.isFinite(out.price) || out.price < 0) throw new Error("Invalid price");
   }
-  if (body.sizes !== undefined || body.stock !== undefined) {
-    const category = out.category || (existing && existing.category) || "";
-    const name = out.name || (existing && existing.name) || "";
+  const category = out.category || (existing && existing.category) || "";
+  const name = out.name || (existing && existing.name) || "";
+  if (body.sizes !== undefined) {
+    // Size data was actually edited: total is derived server-side.
     out.sizes = normalizeSizes(body.sizes, body.stock, category, name);
     out.stock = totalStock(out);
+  } else if (body.stock !== undefined && !(existing && Array.isArray(existing.sizes) && existing.sizes.length)) {
+    // Create (or legacy product without sizes): distribute the total.
+    // On update of a product that already has per-size stock, a bare
+    // legacy `stock` total is ignored so it cannot clobber the split.
+    out.sizes = normalizeSizes(null, body.stock, category, name);
+    out.stock = totalStock(out);
+  } else if (existing && out.category && out.category !== existing.category &&
+             Array.isArray(existing.sizes) && existing.sizes.length) {
+    // Category changed without new size data: existing labels must still
+    // belong to the new category's size family.
+    const allowed = suggestedSizeLabels(category, name);
+    if (existing.sizes.some((x) => !allowed.includes(x.label)))
+      throw new Error("Sizes do not match the new category; update sizes too");
   }
   return out;
 };
 
+// Create is separate from update: this route has no :id and must never
+// look one up. Required fields are validated before Product.create.
+const buildNewProduct = (body) => {
+  const data = productFields(body || {}, null);
+  if (!data.name) throw new Error("Product name is required");
+  if (!data.category) throw new Error("Product category is required");
+  if (data.price === undefined) throw new Error("Product price is required");
+  if (!data.sizes) { data.sizes = normalizeSizes(null, 0, data.category, data.name); data.stock = 0; }
+  if (data.description === undefined) data.description = "";
+  if (data.image === undefined) data.image = "";
+  return data;
+};
 app.post("/api/products", requireAdmin, async (req, res) => {
   try {
-    const existing = await Product.findById(req.params.id).lean();
-    if (!existing) return res.status(404).json({ error: "Product not found" });
-    const data = productFields(req.body, existing);
-    if (!data.sizes) { data.sizes = normalizeSizes(null, 0, data.category, data.name); data.stock = 0; }
+    const data = buildNewProduct(req.body);
     res.status(201).json(publicProduct(await Product.create(data), true));
   } catch (err) {
-    res.status(400).json({ error: "Invalid request" });
+    res.status(400).json({ error: err.message || "Invalid request" });
   }
 });
 
 app.put("/api/products/:id", requireAdmin, async (req, res) => {
   try {
-    const data = productFields(req.body);
+    const existing = await Product.findById(req.params.id).lean();
+    if (!existing) return res.status(404).json({ error: "Product not found" });
+    const data = productFields(req.body, existing);
     // An empty image field means "keep the current photo"
     if (!data.image) delete data.image;
     const product = await Product.findByIdAndUpdate(req.params.id, data, {
@@ -510,7 +759,7 @@ app.put("/api/products/:id", requireAdmin, async (req, res) => {
     if (!product) return res.status(404).json({ error: "Product not found" });
     res.json(publicProduct(product, true));
   } catch (err) {
-    res.status(400).json({ error: "Invalid request" });
+    res.status(400).json({ error: err.message || "Invalid request" });
   }
 });
 
@@ -561,26 +810,23 @@ app.post("/api/orders", async (req, res) => {
     return res
       .status(400)
       .json({ error: "Enter your name, phone, address and city" });
-  if (!Array.isArray(items) || !items.length)
-    return res.status(400).json({ error: "Cart is empty" });
-  const paymentMethod = String(req.body.paymentMethod || "Cash on delivery");
-  if (!PAYMENT_METHODS.includes(paymentMethod))
-    return res.status(400).json({ error: "Choose a payment method" });
-  // Merge duplicates and validate quantities before touching stock
-  const wanted = new Map();
-  for (const item of items) {
-    const qty = item && item.quantity;
-    if (!item || !item.productId || !Number.isInteger(qty) || qty < 1 || qty > 99)
-      return res.status(400).json({ error: "Invalid quantity" });
-    if (!SIZE_LABELS.includes(String(item.size || "")))
-      return res.status(400).json({ error: "Choose a size for every item" });
-    wanted.set(String(item.productId) + "|" + String(item.size || ""), { productId: String(item.productId), size: String(item.size || ""), quantity: ((wanted.get(String(item.productId) + "|" + String(item.size || "")) || {}).quantity || 0) + qty });
+  let paymentMethod, wanted;
+  try {
+    paymentMethod = validatePaymentMethod(req.body.paymentMethod);
+    wanted = parseCheckoutItems(items);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
   }
   const taken = [];
   try {
     let total = 0;
     const orderItems = [];
-    for (const { productId, size, quantity } of wanted.values()) {
+    for (const { productId, size, quantity } of wanted) {
+      // Size must belong to this product's category family and exist on it
+      const existing = await Product.findById(productId).lean().catch(() => null);
+      if (!existing) throw new Error("Product not found");
+      if (!suggestedSizeLabels(existing.category, existing.name).includes(size))
+        throw new Error("That size is not available for this product");
       // Atomic per-size deduction (no overselling, no default size)
       const product = await deductSize(productId, size, quantity);
       if (!product) throw new Error("Not enough stock for a product");
@@ -607,9 +853,12 @@ app.post("/api/orders", async (req, res) => {
     });
     res.status(201).json(order);
   } catch (err) {
-    // Roll back any stock already taken
-    for (const t of taken) await restoreSize(t.productId, t.size, t.quantity);
-    res.status(400).json({ error: "Invalid request" });
+    // Roll back any stock already taken; a failed rollback is logged
+    // loudly instead of being swallowed.
+    for (const t of taken)
+      await restoreSize(t.productId, t.size, t.quantity)
+        .catch((e) => console.error("Checkout stock rollback failed", t, e.message));
+    res.status(400).json({ error: err.message || "Invalid request" });
   }
 });
 
@@ -621,36 +870,47 @@ app.get("/api/my-orders", async (req, res) => {
   );
 });
 
-// Customer can cancel within 2 hours of ordering; after that, support
+// Customer can cancel within 2 hours of ordering; after that, support.
+// Cancellation is journalled: if stock restore fails, the order stays
+// cancelled with stockRestorePending and calling cancel again resumes it.
 app.post("/api/my-orders/:id/cancel", async (req, res) => {
   const userId = currentUserId(req);
   if (!userId) return res.status(401).json({ error: "Not logged in" });
   const order = await Order.findOne({ _id: req.params.id, user: userId });
   if (!order) return res.status(404).json({ error: "Order not found" });
-  if (order.status !== "pending")
-    return res.status(400).json({ error: "This order can no longer be cancelled online. Please contact support." });
-  if (Date.now() - new Date(order.createdAt).getTime() > 2 * 60 * 60 * 1000)
-    return res.status(400).json({ error: "Cancellation window (2 hours) has passed. Please contact support." });
-  const claimed = await Order.findOneAndUpdate(
-    { _id: order._id, user: userId, status: "pending" },
-    { $set: { status: "cancelled", cancelReason: cleanText(req.body.reason, 300) } },
-    { returnDocument: "after" },
-  );
-  if (!claimed) return res.status(400).json({ error: "This order can no longer be cancelled online. Please contact support." });
-  await restoreItems(claimed.items);
-  res.json(claimed);
+  const resuming = order.status === "cancelled" && order.stockRestorePending;
+  if (!resuming) {
+    if (order.status === "cancelled" && order.stockRestored) return res.json(order);
+    if (order.status !== "pending")
+      return res.status(400).json({ error: "This order can no longer be cancelled online. Please contact support." });
+    if (Date.now() - new Date(order.createdAt).getTime() > 2 * 60 * 60 * 1000)
+      return res.status(400).json({ error: "Cancellation window (2 hours) has passed. Please contact support." });
+    if (order.editState)
+      return res.status(409).json({ error: "An edit is still being applied; retry the edit first" });
+  }
+  try {
+    const done = await cancelOrderWithStock(order, ["pending"],
+      { cancelReason: cleanText(req.body.reason, 300) });
+    if (!done)
+      return res.status(400).json({ error: "This order can no longer be cancelled online. Please contact support." });
+    res.json(done);
+  } catch (err) {
+    console.error("Cancel stock restore pending", String(order._id), err.message);
+    res.status(503).json({ error: "Order cancelled; stock restore is pending and will be retried. Please retry or contact support." });
+  }
 });
 
 // Customer can edit quantities/remove items within 2 hours.
-// Size is part of each line's identity and is preserved; only quantity
-// deltas move stock, atomically per size.
+// Size is part of each line's identity and is preserved. The edit is
+// journalled on the order before any stock moves: claim (editState +
+// pendingItems + stockOps) -> apply ops -> conditional finalise. A
+// failure at any step is resumed by retrying the same edit; insufficient
+// stock compensates already-applied ops through the same journal.
 app.post("/api/my-orders/:id/edit", async (req, res) => {
   const userId = currentUserId(req);
   if (!userId) return res.status(401).json({ error: "Not logged in" });
-  const order = await Order.findOne({ _id: req.params.id, user: userId });
+  let order = await Order.findOne({ _id: req.params.id, user: userId });
   if (!order) return res.status(404).json({ error: "Order not found" });
-  if (order.status !== "pending" || Date.now() - new Date(order.createdAt).getTime() > 2 * 60 * 60 * 1000)
-    return res.status(400).json({ error: "Editing window (2 hours) has passed. Please contact support." });
   const wanted = new Map();
   for (const item of req.body.items || []) {
     const qty = item && item.quantity;
@@ -659,37 +919,83 @@ app.post("/api/my-orders/:id/edit", async (req, res) => {
       return res.status(400).json({ error: "Invalid quantity or size" });
     wanted.set(String(item.productId) + "|" + size, qty);
   }
-  const lines = order.items.map((i) => {
-    const key = String(i.product) + "|" + String(i.size || "One size");
-    return { item: i, quantity: wanted.has(key) ? wanted.get(key) : i.quantity };
-  });
-  if (!lines.some((l) => l.quantity > 0))
-    return res.status(400).json({ error: "Order cannot be empty — cancel it instead" });
-  const taken = [];
+  const signature = (items) => (items || [])
+    .map((i) => String(i.product) + "|" + (i.size || "One size") + "|" + i.quantity)
+    .sort().join(";");
+  const resuming = order.editState === "applying" || order.editState === "compensating";
+  if (!resuming) {
+    if (order.status !== "pending" || Date.now() - new Date(order.createdAt).getTime() > 2 * 60 * 60 * 1000)
+      return res.status(400).json({ error: "Editing window (2 hours) has passed. Please contact support." });
+    const plan = planOrderEdit(order.items, wanted);
+    if (!plan.newItems.length)
+      return res.status(400).json({ error: "Order cannot be empty — cancel it instead" });
+    const subtotal = plan.newItems.reduce((sum, i) => sum + i.price * i.quantity, 0);
+    const fee = shippingFee(order.customer.city, subtotal);
+    const editKey = crypto.randomUUID();
+    order = await Order.findOneAndUpdate(
+      { _id: order._id, user: userId, status: "pending",
+        $or: [{ editState: "" }, { editState: { $exists: false } }, { editState: null }] },
+      { $set: { editState: "applying", editKey, pendingItems: plan.newItems,
+        pendingTotals: { subtotal, shippingFee: fee, total: subtotal + fee },
+        stockOps: [...makeStockOps("deduct", plan.deducts), ...makeStockOps("restore", plan.restores)] } },
+      { returnDocument: "after" },
+    );
+    if (!order)
+      return res.status(409).json({ error: "Order changed; refresh and try again" });
+  } else {
+    // Retry must be the same edit that was claimed.
+    const plan = planOrderEdit(order.items, wanted);
+    if (signature(plan.newItems) !== signature(order.pendingItems))
+      return res.status(409).json({ error: "A previous edit is still being applied; retry that edit first" });
+  }
   try {
-    for (const { item, quantity } of lines) {
-      const delta = quantity - item.quantity;
-      if (delta > 0) {
-        const product = await deductSize(item.product, item.size || "One size", delta);
-        if (!product) throw new Error("Not enough stock for a product");
-        taken.push({ productId: item.product, size: item.size || "One size", quantity: delta });
+    if (order.editState === "applying") {
+      try {
+        await applyOrderStockOps(order._id);
+      } catch (err) {
+        if (err.code !== "INSUFFICIENT_STOCK") throw err;
+        // Compensate: skip unapplied ops, reverse the applied ones
+        // through the journal, then clear the edit claim.
+        const current = await Order.findById(order._id).lean();
+        const done = (current.stockOps || []).filter((o) => o.state === "done");
+        const compensation = done.map((o, i) => ({
+          key: stockOpKey(o.kind === "deduct" ? "restore" : "deduct", o.product, o.size, o.quantity, "comp" + i),
+          kind: o.kind === "deduct" ? "restore" : "deduct",
+          product: o.product, size: o.size, quantity: o.quantity,
+          state: "pending", claimedAt: null,
+        }));
+        const kept = (current.stockOps || []).map((o) =>
+          o.state === "pending" || o.state === "applying" ? { ...o, state: "skipped", claimedAt: null } : o);
+        order = await Order.findOneAndUpdate(
+          { _id: order._id, editKey: order.editKey, editState: "applying" },
+          { $set: { editState: "compensating", stockOps: [...kept, ...compensation] } },
+          { returnDocument: "after" },
+        ) || await Order.findById(order._id);
       }
     }
-    for (const { item, quantity } of lines)
-      if (quantity < item.quantity)
-        await restoreSize(item.product, item.size || "One size", item.quantity - quantity);
-    order.items = lines.filter((l) => l.quantity > 0).map(({ item, quantity }) => ({
-      product: item.product, name: item.name, image: item.image,
-      price: item.price, quantity, size: item.size || "One size",
-    }));
-    order.subtotal = order.items.reduce((sum, i) => sum + i.price * i.quantity, 0);
-    order.shippingFee = shippingFee(order.customer.city, order.subtotal);
-    order.total = order.subtotal + order.shippingFee;
-    await order.save();
-    res.json(order);
+    if (order.editState === "compensating") {
+      await applyOrderStockOps(order._id);
+      await Order.findOneAndUpdate(
+        { _id: order._id, editKey: order.editKey, editState: "compensating" },
+        { $set: { editState: "", editKey: "", pendingItems: [], stockOps: [] } },
+      );
+      return res.status(400).json({ error: "Not enough stock for a product" });
+    }
+    const finalised = await Order.findOneAndUpdate(
+      { _id: order._id, editKey: order.editKey, editState: "applying" },
+      { $set: { items: order.pendingItems,
+        subtotal: order.pendingTotals.subtotal,
+        shippingFee: order.pendingTotals.shippingFee,
+        total: order.pendingTotals.total,
+        editState: "", editKey: "", pendingItems: [], stockOps: [] } },
+      { returnDocument: "after" },
+    );
+    if (!finalised)
+      return res.status(503).json({ error: "Edit is being applied; please retry" });
+    res.json(finalised);
   } catch (err) {
-    for (const t of taken) await restoreSize(t.productId, t.size, t.quantity);
-    res.status(400).json({ error: "Invalid request" });
+    console.error("Edit stock journal pending", String(order._id), err.message);
+    res.status(503).json({ error: "Edit could not be completed yet; please retry the same edit" });
   }
 });
 
@@ -713,20 +1019,29 @@ app.get("/api/site-rating", async (req, res) => {
   res.json({ average, count });
 });
 
-// Admin can delete an order entirely (stock restored if not delivered/cancelled)
+// Admin can delete an order entirely. Stock is restored through the
+// journal BEFORE the record is removed, so a restore failure keeps the
+// order (cancelled, stockRestorePending) and delete can be retried.
 app.delete("/api/orders/:id", requireAdmin, async (req, res) => {
-  const order = await Order.findByIdAndDelete(req.params.id);
+  const order = await Order.findById(req.params.id);
   if (!order) return res.status(404).json({ error: "Order not found" });
-  if (["pending", "preparing", "shipped"].includes(order.status))
-    await restoreItems(order.items);
+  try {
+    if (["pending", "preparing", "shipped"].includes(order.status) ||
+        (order.status === "cancelled" && order.stockRestorePending)) {
+      const done = await cancelOrderWithStock(order, ["pending", "preparing", "shipped"]);
+      if (!done) return res.status(409).json({ error: "Order changed; refresh and try again" });
+    }
+  } catch (err) {
+    console.error("Delete stock restore pending", String(order._id), err.message);
+    return res.status(503).json({ error: "Stock restore is pending; retry delete to finish" });
+  }
+  await Order.findByIdAndDelete(req.params.id);
   res.json({ message: "Order deleted" });
 });
 
-app.get("/api/orders", requireAdmin, async (req, res) => {
-  const page = Math.max(1, Number(req.query.page) || 1);
-  const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 20));
-  const status = typeof req.query.status === "string" ? req.query.status : "";
-  const search = typeof req.query.search === "string" ? req.query.search.trim().slice(0, 80) : "";
+const orderFilter = (query) => {
+  const status = typeof query.status === "string" ? query.status : "";
+  const search = typeof query.search === "string" ? query.search.trim().slice(0, 80) : "";
   const filter = {};
   if (["pending", "preparing", "shipped", "delivered", "cancelled"].includes(status)) filter.status = status;
   if (search) {
@@ -735,12 +1050,25 @@ app.get("/api/orders", requireAdmin, async (req, res) => {
       { "customer.phone": { $regex: safe, $options: "i" } },
       { "customer.name": { $regex: safe, $options: "i" } },
     ];
-    if (/^[a-f0-9]{6,24}$/i.test(search)) filter.$or.push({ _id: search.length === 24 ? search : undefined });
-    filter.$or = filter.$or.filter((x) => Object.values(x)[0] !== undefined);
+    if (/^[a-f0-9]{24}$/i.test(search)) filter.$or.push({ _id: search });
   }
+  return filter;
+};
+// CSV export behind admin auth; same status/search filter as the list.
+app.get("/api/orders/export.csv", requireAdmin, async (req, res) => {
+  const orders = await Order.find(orderFilter(req.query))
+    .sort({ createdAt: -1 }).limit(5000).lean();
+  res.setHeader("Content-Type", "text/csv; charset=utf-8");
+  res.setHeader("Content-Disposition", 'attachment; filename="elliot-orders.csv"');
+  res.send(buildOrdersCsv(orders));
+});
+
+app.get("/api/orders", requireAdmin, async (req, res) => {
+  const { page, limit, skip } = parsePagination(req.query, { defaultLimit: 20, maxLimit: 100 });
+  const filter = orderFilter(req.query);
   const [total, orders, statusCounts] = await Promise.all([
     Order.countDocuments(filter),
-    Order.find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+    Order.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
     Order.aggregate([{ $group: { _id: "$status", count: { $sum: 1 } } }]),
   ]);
   const ids = orders.flatMap((o) => o.items.map((i) => i.product)).filter(Boolean);
@@ -766,16 +1094,31 @@ app.patch("/api/orders/:id/status", requireAdmin, async (req, res) => {
   const next = String(req.body.status || "");
   const existing = await Order.findById(req.params.id).lean();
   if (!existing) return res.status(404).json({ error: "Order not found" });
-  if (next === existing.status) return res.json(existing);
+  if (next === existing.status) {
+    if (next === "cancelled" && existing.stockRestorePending) {
+      try { return res.json(await cancelOrderWithStock(existing, [])); }
+      catch { return res.status(503).json({ error: "Stock restore is pending; retry to finish" }); }
+    }
+    return res.json(existing);
+  }
   if (!(ORDER_TRANSITIONS[existing.status] || []).includes(next))
     return res.status(400).json({ error: "That status change is not allowed" });
+  if (next === "cancelled") {
+    try {
+      const done = await cancelOrderWithStock(existing, [existing.status]);
+      if (!done) return res.status(409).json({ error: "Order changed; refresh and try again" });
+      return res.json(done);
+    } catch (err) {
+      console.error("Admin cancel stock restore pending", String(existing._id), err.message);
+      return res.status(503).json({ error: "Order cancelled; stock restore is pending. Retry to finish." });
+    }
+  }
   const updated = await Order.findOneAndUpdate(
     { _id: existing._id, status: existing.status },
     { $set: { status: next } },
     { returnDocument: "after" },
   );
   if (!updated) return res.status(409).json({ error: "Order changed; refresh and try again" });
-  if (next === "cancelled") await restoreItems(updated.items);
   res.json(updated);
 });
 
@@ -844,4 +1187,4 @@ async function main() {
 
 if (require.main === module) main();
 module.exports = app;
-module.exports.helpers = { SIZE_LABELS, PAYMENT_METHODS, ORDER_TRANSITIONS, suggestedSizeLabels, distributeStock, normalizeSizes, totalStock, publicProduct, productFields, cleanText };
+module.exports.helpers = { SIZE_LABELS, PAYMENT_METHODS, ORDER_TRANSITIONS, suggestedSizeLabels, distributeStock, normalizeSizes, totalStock, publicProduct, productFields, buildNewProduct, cleanText, parsePagination, csvCell, buildOrdersCsv, validatePaymentMethod, parseCheckoutItems, planOrderEdit, makeStockOps, runStockOps, insufficientStock };
