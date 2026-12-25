@@ -1798,7 +1798,7 @@ table.size td{padding:13px 14px;border-top:1px solid #e4d8c4}
 .nav{background:#fbf8f2;backdrop-filter:none;border-bottom:1px solid var(--line)}
 .nav-inner{max-width:none;margin:0;padding:14px 30px 10px!important;display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
 .brand{display:inline-flex!important;align-items:center!important;gap:10px!important;order:1;flex:none;font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:.07em;color:var(--ink);text-decoration:none;white-space:nowrap}
-.brand img.logo{display:block!important;width:auto!important;height:38px!important;flex:none;transform:none!important}
+.brand img.logo{display:block!important;width:auto!important;height:45px!important;flex:none;transform:translateY(-2px)!important}
 .brand .brand-name{display:inline!important;height:auto!important;line-height:1!important;transform:none!important}
 .brand .brand-store{color:var(--terra)}
 .nav-search{order:2;flex:0 1 430px;max-width:430px;margin-left:auto}
@@ -1829,7 +1829,7 @@ table.size td{padding:13px 14px;border-top:1px solid #e4d8c4}
 }
 @media(max-width:520px){
   .brand{font-size:17px;gap:7px!important;letter-spacing:.05em}
-  .brand img.logo{height:30px!important}
+  .brand img.logo{height:33px!important;transform:translateY(-1px)!important}
   .nav-actions{gap:12px}
   .nav-actions .account-link{font-size:12px}
   .cart-btn{padding:9px 14px!important;font-size:13px}
@@ -1879,3 +1879,34 @@ table.size td{padding:13px 14px;border-top:1px solid #e4d8c4}
 .site-footer .footer-logo{margin-left:-14px}
 .site-footer .footer-tag,.site-footer .footer-about p{padding-left:51px}
 @media(max-width:700px){.site-footer .footer-logo{margin-left:0}.site-footer .footer-tag,.site-footer .footer-about p{padding-left:0}}
+/* Floating cart bottom (Abdallah: see cart without scrolling up) */
+.cart-btn{position:fixed!important;right:22px!important;bottom:22px!important;z-index:999;box-shadow:0 12px 30px rgba(38,34,29,.28)}
+@media(max-width:700px){.cart-btn{right:16px!important;bottom:16px!important}}
+
+/* Order confirmed page (2026-12-25) */
+.confirm-wrap{max-width:680px;margin:0 auto;padding:56px 20px 76px}
+.confirm-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:44px 44px 38px;text-align:center;box-shadow:0 24px 60px rgba(74,56,42,.10)}
+.confirm-check{width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(180,85,45,.30)}
+.confirm-check svg{width:30px;height:30px}
+.confirm-eyebrow{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);margin:0 0 10px}
+.confirm-title{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1.1;color:var(--ink);margin:0 0 14px}
+.confirm-order{font-size:15px;color:var(--muted);margin:0 0 28px}
+.confirm-order strong{color:var(--ink);font-size:19px;letter-spacing:.04em}
+.confirm-rows{margin:0 0 22px;border-top:1px solid var(--line);text-align:left}
+.confirm-row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:15px 2px;border-bottom:1px solid var(--line)}
+.confirm-row dt{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.confirm-row dd{font-size:16px;font-weight:600;color:var(--ink);text-align:right;margin:0}
+.confirm-note{background:#f4efe7;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-align:left;color:#5f5040;font-size:14px;line-height:1.65}
+.confirm-note p{margin:0}
+.confirm-note p+p{margin-top:6px}
+.confirm-wa{margin:18px 0 0;font-size:14px}
+.confirm-wa a{color:var(--terra-dark);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.confirm-wa a:hover{color:var(--terra)}
+.confirm-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.confirm-btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 28px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.confirm-btn-solid{background:var(--ink);color:var(--paper);border:1px solid var(--ink)}
+.confirm-btn-solid:hover{background:var(--terra);border-color:var(--terra);color:#fff}
+.confirm-btn-outline{background:transparent;color:var(--ink);border:1px solid #c9b99f}
+.confirm-btn-outline:hover{border-color:var(--ink)}
+@media(max-width:560px){.confirm-wrap{padding:34px 14px 56px}.confirm-card{padding:34px 22px 30px;border-radius:20px}.confirm-title{font-size:32px}.confirm-actions{flex-direction:column}.confirm-btn{width:100%}.confirm-row{gap:16px}}
+.confirm-page .back-arrow{display:none!important}
