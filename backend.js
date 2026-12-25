@@ -219,13 +219,14 @@ app.post(
       "Set-Cookie",
       `admin_session=${makeToken()}; HttpOnly; SameSite=Lax; Path=/; Max-Age=43200${secure}`,
     );
-    res.redirect("/admin");
+    res.redirect("/admin/orders.html");
   },
 );
 app.post("/admin/logout", (req, res) => {
   res.setHeader("Set-Cookie", "admin_session=; HttpOnly; Path=/; Max-Age=0");
   res.redirect("/");
 });
+app.get("/admin", (req,res)=> isAdmin(req) ? res.redirect("/admin/orders.html") : res.redirect("/admin/login"));
 app.use("/admin", (req, res, next) =>
   isAdmin(req) ? next() : res.redirect("/admin/login"),
 );
