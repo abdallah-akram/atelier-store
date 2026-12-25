@@ -1,30 +1,67 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Product — ELLIOT STORE</title><meta name="description" content="ELLIOT STORE menswear product, delivered across Egypt.">
-<link rel="stylesheet" href="style.css"></head><body>
-<nav class="nav"><a class="brand" href="index.html"></a><div class="page-menu"><a href="index.html">Home</a><a href="formal.html">Formal</a><a href="casual.html">Casual</a><a href="sports.html">Sports</a><a href="bags.html">Bags</a><a href="accessories.html">Accessories</a></div></nav>
-<main style="max-width:1100px;margin:0 auto;padding:40px 24px 90px"><div id="productDetail">Loading…</div>
-<h2 style="font-family:Fraunces,Georgia,serif">Size guide</h2>
-<table style="width:100%;border-collapse:collapse;background:#fffaf2"><tr><th style="padding:12px;text-align:left">Size</th><th style="padding:12px;text-align:left">Chest (cm)</th><th style="padding:12px;text-align:left">Waist (cm)</th></tr>
-<tr><td style="padding:12px">S</td><td style="padding:12px">88-92</td><td style="padding:12px">76</td></tr>
-<tr><td style="padding:12px">M</td><td style="padding:12px">96-100</td><td style="padding:12px">81</td></tr>
-<tr><td style="padding:12px">L</td><td style="padding:12px">104-108</td><td style="padding:12px">86</td></tr>
-<tr><td style="padding:12px">XL</td><td style="padding:12px">112-116</td><td style="padding:12px">91</td></tr></table></main>
+<meta property="og:image" content="/images/hero-home.jpg"><link rel="stylesheet" href="style.css"></head><body>
+<nav class="nav"><a class="brand" href="index.html">ELLIOT STORE</a><div class="page-menu"><a href="index.html">Home</a><a href="formal.html">Formal</a><a href="semi-formal.html">Semi Formal</a><a href="casual.html">Casual</a><a href="sports.html">Sports</a><a href="bags.html">Bags</a><a href="accessories.html">Accessories</a></div><button class="cart-btn" id="cartBtn">Cart<span class="cart-count" id="cartCount">0</span></button></nav>
+<main style="max-width:1100px;margin:0 auto;padding:40px 24px 90px"><div id="productDetail">Loading…</div><div id="sizeGuide"></div></main>
 <script>
-const id=new URLSearchParams(location.search).get("id");
-fetch("/api/products?limit=500").then(r=>r.json()).then(list=>{
- const p=list.find(x=>x._id===id)||list[0]; if(!p) return;
- document.title=p.name+" — ELLIOT STORE";
- document.getElementById("productDetail").innerHTML=`
- <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px">
- <img src="${p.image}" alt="${p.name}" style="width:100%;border-radius:18px">
- <div><p style="color:#b4552d;letter-spacing:.2em;text-transform:uppercase;font-size:12px">${p.category}</p>
- <h1 style="font-family:Fraunces,Georgia,serif;font-size:42px;margin:8px 0">${p.name}</h1>
- <p style="color:#6f6152;line-height:1.8">${p.description||""}</p>
- <p style="font-size:28px;font-weight:800">${Number(p.price).toLocaleString()} EGP</p>
- <p>${p.stock>0?p.stock+" in stock":"Out of stock"} · ★ ${p.rating||"-"} (${p.reviewsCount||0})</p>
- <label>Size <select id="pSize" style="padding:11px;border:1px solid #e4d8c4;border-radius:10px">${p.category==="Shoes"?[40,41,42,43,44,45].map(s=>`<option>${s}</option>`).join(""):["S","M","L","XL","XXL"].map(s=>`<option${s==="M"?" selected":""}>${s}</option>`).join("")}</select></label>
- <button onclick="location.href='formal.html'" style="display:block;margin-top:20px;background:#b4552d;color:#fff;border:0;padding:14px 28px;border-radius:12px;font-weight:700;cursor:pointer">Continue shopping</button>
- <p style="color:#6f6152">Delivery 2-5 days across Egypt · Cash on delivery, InstaPay, Vodafone Cash, Fawry, Card</p>
- </div></div>`;
-});
-</script><script src="script.js"></script></body></html>
+const id=new URLSearchParams(location.search).get("id");let current=null,selectedSize="";
+const escP=(v)=>String(v??"").replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function sizesFor(p){
+ if(Array.isArray(p.sizes)&&p.sizes.length)return p.sizes;
+ if(["Bags","Accessories","Watches","Ties"].includes(p.category))return[{label:"One size",available:p.inStock!==false}];
+ if(p.category==="Shoes")return["40","41","42","43","44","45"].map(label=>({label,available:p.inStock!==false}));
+ if(p.category==="Trousers")return["30","32","34","36","38"].map(label=>({label,available:p.inStock!==false}));
+ if(["Shirts","T-Shirts","Hoodies","Jackets","Suits","Sports"].includes(p.category))return["S","M","L","XL","XXL"].map(label=>({label,available:p.inStock!==false}));
+ const s=(p.category+" "+p.name).toLowerCase();
+ const labels=/watch|bag|\btie\b|\bbelt\b|sunglasses|\bcap\b|accessories/.test(s)?["One size"]:/shoe|running|loafer|oxford|derby|sneaker/.test(s)?["40","41","42","43","44","45"]:/trouser|jeans|pants|shorts/.test(s)?["30","32","34","36","38"]:["S","M","L","XL","XXL"];
+ return labels.map(label=>({label,available:p.inStock!==false}));
+}
+function catPage(p){const s=(p.category+" "+p.name).toLowerCase();
+ if(/sport|running|gym|training/.test(s))return"sports.html";
+ if(/bag/.test(s))return"bags.html";
+ if(/watch|sunglasses|belt|cap|accessories/.test(s))return"accessories.html";
+ if(/trouser|jeans|pants|shorts/.test(s))return"trousers.html";
+ if(/suit|tie|formal/.test(s))return"formal.html";return"casual.html";}
+function chooseSize(label,btn){
+ selectedSize=label;
+ document.querySelectorAll(".size-circle").forEach(b=>{b.classList.toggle("selected",b.dataset.size===label);b.setAttribute("aria-pressed",b.dataset.size===label?"true":"false");});
+ document.getElementById("addCurrent").disabled=false;
+ document.getElementById("sizeHint").textContent="Selected size: "+label;
+}
+function addCurrent(){
+ if(!selectedSize)return toast("Choose a size first");
+ const item=cart.find(x=>x._id===current._id&&(x.size||"")===selectedSize);
+ if(item)item.quantity++;else cart.push({...current,size:selectedSize,quantity:1});
+ saveCart();renderCart();toast("Added to cart: "+current.name+" ("+selectedSize+")");openCart(true);
+}
+fetch("/api/products/"+encodeURIComponent(id)).then(r=>{if(!r.ok)throw new Error("not found");return r.json();}).then(p=>{
+ current=p;document.title=p.name+" — ELLIOT STORE";const sizes=sizesFor(p);
+ const inStock=p.inStock!==false&&sizes.some(x=>x.available!==false);
+ document.getElementById("productDetail").innerHTML=
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px">'
+ +'<img src="'+escP(p.image)+'" alt="'+escP(p.name)+'" width="800" height="1000" decoding="async" style="width:100%;border-radius:18px">'
+ +'<div><p style="color:#b4552d;letter-spacing:.2em;text-transform:uppercase;font-size:12px">'+escP(p.category)+'</p>'
+ +'<h1 style="font-family:Fraunces,Georgia,serif;font-size:44px;margin:8px 0">'+escP(p.name)+'</h1>'
+ +'<p style="color:#6b6255;line-height:1.8">'+escP(p.description||"")+'</p>'
+ +'<p style="font-size:28px;font-weight:800">'+Number(p.price).toLocaleString()+' EGP</p>'
+ +'<p>'+(inStock?(p.lowStock?"Low stock":"In stock"):"Out of stock")+' · '+(p.rating?"★ "+escP(p.rating)+" ("+escP(p.reviewsCount||0)+" reviews)":"No ratings yet")+'</p>'
+ +'<p><strong>Choose a size</strong> <a href="size-guide.html">Size guide</a></p><div class="size-circles" role="group" aria-label="Choose a size">'
+ +sizes.map(x=>{const available=x.available!==false;return '<button type="button" class="size-circle'+(x.label==="One size"?" one-size":"")+'" data-size="'+escP(x.label)+'" aria-pressed="false" '+(available?"":"disabled")+' onclick="chooseSize(\''+escP(x.label)+'\',this)">'+escP(x.label)+'</button>';}).join("")
+ +'</div><p id="sizeHint" class="size-hint">'+(inStock?"Choose a size first":"Out of stock")+'</p>'
+ +'<button id="addCurrent" onclick="addCurrent()" disabled style="display:block;margin-top:20px;background:#b4552d;color:#fff;border:0;padding:14px 28px;border-radius:12px;font-weight:700;cursor:pointer">Add to cart</button>'
+ +'<button onclick="location.href=\''+catPage(p)+'\'" style="display:block;margin-top:12px;background:#fbf8f2;border:1px solid #ddd2c2;padding:14px 28px;border-radius:12px;font-weight:700;cursor:pointer">Continue shopping</button>'
+ +'<p style="color:#6b6255">Delivery 2-5 days across Egypt · Cash on delivery, InstaPay, Vodafone Cash</p></div></div>';
+ const first=sizes[0]&&sizes[0].label;
+ if(first==="S")document.getElementById("sizeGuide").innerHTML="<h2>Size guide</h2><p>S 88-92 cm chest · M 96-100 · L 104-108 · XL 112-116</p>";
+ else if(first==="40")document.getElementById("sizeGuide").innerHTML="<h2>Shoe sizes</h2><p>EU 40-45. If between sizes, choose the larger size.</p>";
+}).catch(()=>{document.getElementById("productDetail").innerHTML='<h1>Product not found</h1><p><a href="index.html">Back to store</a></p>';});
+</script><div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+<div class="drawer-head"><div><p class="kicker">Checkout</p><h2>Your cart</h2></div><button class="icon-btn" id="closeCart" aria-label="Close cart">×</button></div>
+<div id="cartItems"></div>
+<div class="cart-total"><span>Total</span><strong id="cartTotal">0 EGP</strong></div>
+<button class="btn btn-solid btn-full" id="checkoutBtn">Place order</button>
+<p class="muted small">Placing an order confirms it and updates stock.</p>
+</aside>
+<div class="toast" id="toast"></div>
+<footer class="site-footer"><p>© ELLIOT STORE · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · support@elliotstore.com · 01024890864</p></footer><script src="script.js"></script></body></html>

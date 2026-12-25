@@ -7,7 +7,29 @@
     "description": "Men's oxford shirt in a brown tone, everyday fit and finish.",
     "image": "images/shirts/brown-oxford-shirt-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 78
+    "reviewsCount": 78,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Green Linen Shirt",
@@ -17,7 +39,29 @@
     "description": "Men's linen shirt in a green tone, everyday fit and finish.",
     "image": "images/shirts/green-linen-shirt-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 25
+    "reviewsCount": 25,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 7
+      },
+      {
+        "label": "L",
+        "stock": 7
+      },
+      {
+        "label": "XL",
+        "stock": 6
+      },
+      {
+        "label": "XXL",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Cream Flannel Check Shirt",
@@ -27,7 +71,29 @@
     "description": "Men's flannel check shirt in a cream tone, everyday fit and finish.",
     "image": "images/shirts/cream-flannel-check-shirt-u.jpg",
     "rating": 3.8,
-    "reviewsCount": 82
+    "reviewsCount": 82,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Mustard Denim Shirt",
@@ -37,7 +103,29 @@
     "description": "Men's denim shirt in a mustard tone, everyday fit and finish.",
     "image": "images/shirts/mustard-denim-shirt-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 139
+    "reviewsCount": 139,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Navy Striped Shirt",
@@ -47,7 +135,29 @@
     "description": "Men's striped shirt in a navy tone, everyday fit and finish.",
     "image": "images/shirts/navy-striped-shirt-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 53
+    "reviewsCount": 53,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Grey Floral Shirt",
@@ -57,7 +167,29 @@
     "description": "Men's floral shirt in a grey tone, everyday fit and finish.",
     "image": "images/shirts/grey-floral-shirt-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 7
+    "reviewsCount": 7,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 0
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Blue Oxford Shirt",
@@ -67,7 +199,29 @@
     "description": "Men's oxford shirt in a blue tone, everyday fit and finish.",
     "image": "images/shirts/blue-oxford-shirt-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 120
+    "reviewsCount": 120,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Charcoal Linen Shirt",
@@ -77,7 +231,29 @@
     "description": "Men's linen shirt in a charcoal tone, everyday fit and finish.",
     "image": "images/shirts/charcoal-linen-shirt-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 31
+    "reviewsCount": 31,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 0
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Red Flannel Check Shirt",
@@ -87,7 +263,29 @@
     "description": "Men's flannel check shirt in a red tone, everyday fit and finish.",
     "image": "images/shirts/red-flannel-check-shirt-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 131
+    "reviewsCount": 131,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "White Denim Shirt",
@@ -97,7 +295,29 @@
     "description": "Men's denim shirt in a white tone, everyday fit and finish.",
     "image": "images/shirts/white-denim-shirt-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 135
+    "reviewsCount": 135,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Beige Striped Shirt",
@@ -107,7 +327,29 @@
     "description": "Men's striped shirt in a beige tone, everyday fit and finish.",
     "image": "images/shirts/beige-striped-shirt-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 114
+    "reviewsCount": 114,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Burgundy Floral Shirt",
@@ -117,7 +359,29 @@
     "description": "Men's floral shirt in a burgundy tone, everyday fit and finish.",
     "image": "images/shirts/burgundy-floral-shirt-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 18
+    "reviewsCount": 18,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Sand Oxford Shirt",
@@ -127,7 +391,29 @@
     "description": "Men's oxford shirt in a sand tone, everyday fit and finish.",
     "image": "images/shirts/sand-oxford-shirt-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 13
+    "reviewsCount": 13,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 11
+      },
+      {
+        "label": "M",
+        "stock": 11
+      },
+      {
+        "label": "L",
+        "stock": 11
+      },
+      {
+        "label": "XL",
+        "stock": 11
+      },
+      {
+        "label": "XXL",
+        "stock": 11
+      }
+    ]
   },
   {
     "name": "Tan Linen Shirt",
@@ -137,7 +423,29 @@
     "description": "Men's linen shirt in a tan tone, everyday fit and finish.",
     "image": "images/shirts/tan-linen-shirt-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 172
+    "reviewsCount": 172,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Black Flannel Check Shirt",
@@ -147,7 +455,29 @@
     "description": "Men's flannel check shirt in a black tone, everyday fit and finish.",
     "image": "images/shirts/black-flannel-check-shirt-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 59
+    "reviewsCount": 59,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 7
+      },
+      {
+        "label": "L",
+        "stock": 7
+      },
+      {
+        "label": "XL",
+        "stock": 6
+      },
+      {
+        "label": "XXL",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Olive Denim Shirt",
@@ -157,7 +487,29 @@
     "description": "Men's denim shirt in a olive tone, everyday fit and finish.",
     "image": "images/shirts/olive-denim-shirt-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 96
+    "reviewsCount": 96,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Brown Striped Shirt",
@@ -167,7 +519,29 @@
     "description": "Men's striped shirt in a brown tone, everyday fit and finish.",
     "image": "images/shirts/brown-striped-shirt-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 98
+    "reviewsCount": 98,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Green Floral Shirt",
@@ -177,7 +551,29 @@
     "description": "Men's floral shirt in a green tone, everyday fit and finish.",
     "image": "images/shirts/green-floral-shirt-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 76
+    "reviewsCount": 76,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Cream Oxford Shirt",
@@ -187,7 +583,29 @@
     "description": "Men's oxford shirt in a cream tone, everyday fit and finish.",
     "image": "images/shirts/cream-oxford-shirt-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 84
+    "reviewsCount": 84,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Mustard Linen Shirt",
@@ -197,7 +615,29 @@
     "description": "Men's linen shirt in a mustard tone, everyday fit and finish.",
     "image": "images/shirts/mustard-linen-shirt-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 125
+    "reviewsCount": 125,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Navy Flannel Check Shirt",
@@ -207,7 +647,29 @@
     "description": "Men's flannel check shirt in a navy tone, everyday fit and finish.",
     "image": "images/shirts/navy-flannel-check-shirt-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 127
+    "reviewsCount": 127,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Grey Denim Shirt",
@@ -217,7 +679,29 @@
     "description": "Men's denim shirt in a grey tone, everyday fit and finish.",
     "image": "images/shirts/grey-denim-shirt-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 118
+    "reviewsCount": 118,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Blue Striped Shirt",
@@ -227,7 +711,29 @@
     "description": "Men's striped shirt in a blue tone, everyday fit and finish.",
     "image": "images/shirts/blue-striped-shirt-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 45
+    "reviewsCount": 45,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Charcoal Floral Shirt",
@@ -237,7 +743,29 @@
     "description": "Men's floral shirt in a charcoal tone, everyday fit and finish.",
     "image": "images/shirts/charcoal-floral-shirt-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 49
+    "reviewsCount": 49,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Red Oxford Shirt",
@@ -247,7 +775,29 @@
     "description": "Men's oxford shirt in a red tone, everyday fit and finish.",
     "image": "images/shirts/red-oxford-shirt-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 176
+    "reviewsCount": 176,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "White Linen Shirt",
@@ -257,7 +807,29 @@
     "description": "Men's linen shirt in a white tone, everyday fit and finish.",
     "image": "images/shirts/white-linen-shirt-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 54
+    "reviewsCount": 54,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 7
+      },
+      {
+        "label": "L",
+        "stock": 7
+      },
+      {
+        "label": "XL",
+        "stock": 6
+      },
+      {
+        "label": "XXL",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Beige Flannel Check Shirt",
@@ -267,7 +839,29 @@
     "description": "Men's flannel check shirt in a beige tone, everyday fit and finish.",
     "image": "images/shirts/beige-flannel-check-shirt-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 25
+    "reviewsCount": 25,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Burgundy Denim Shirt",
@@ -277,7 +871,29 @@
     "description": "Men's denim shirt in a burgundy tone, everyday fit and finish.",
     "image": "images/shirts/burgundy-denim-shirt-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 13
+    "reviewsCount": 13,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Blue Plain Tee",
@@ -287,7 +903,29 @@
     "description": "Men's plain tee in a blue tone, everyday fit and finish.",
     "image": "images/t-shirts/blue-plain-tee-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 150
+    "reviewsCount": 150,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Charcoal Graphic Tee",
@@ -297,7 +935,29 @@
     "description": "Men's graphic tee in a charcoal tone, everyday fit and finish.",
     "image": "images/t-shirts/charcoal-graphic-tee-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 155
+    "reviewsCount": 155,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Red Striped Tee",
@@ -307,7 +967,29 @@
     "description": "Men's striped tee in a red tone, everyday fit and finish.",
     "image": "images/t-shirts/red-striped-tee-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 98
+    "reviewsCount": 98,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 8
+      },
+      {
+        "label": "M",
+        "stock": 8
+      },
+      {
+        "label": "L",
+        "stock": 8
+      },
+      {
+        "label": "XL",
+        "stock": 8
+      },
+      {
+        "label": "XXL",
+        "stock": 8
+      }
+    ]
   },
   {
     "name": "White V-Neck Tee",
@@ -317,7 +999,29 @@
     "description": "Men's v-neck tee in a white tone, everyday fit and finish.",
     "image": "images/t-shirts/white-v-neck-tee-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 142
+    "reviewsCount": 142,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Beige Long Sleeve Tee",
@@ -327,7 +1031,29 @@
     "description": "Men's long sleeve tee in a beige tone, everyday fit and finish.",
     "image": "images/t-shirts/beige-long-sleeve-tee-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 120
+    "reviewsCount": 120,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Burgundy Henley Tee",
@@ -337,7 +1063,29 @@
     "description": "Men's henley tee in a burgundy tone, everyday fit and finish.",
     "image": "images/t-shirts/burgundy-henley-tee-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 70
+    "reviewsCount": 70,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Sand Plain Tee",
@@ -347,7 +1095,29 @@
     "description": "Men's plain tee in a sand tone, everyday fit and finish.",
     "image": "images/t-shirts/sand-plain-tee-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 162
+    "reviewsCount": 162,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Tan Graphic Tee",
@@ -357,7 +1127,29 @@
     "description": "Men's graphic tee in a tan tone, everyday fit and finish.",
     "image": "images/t-shirts/tan-graphic-tee-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 130
+    "reviewsCount": 130,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 10
+      },
+      {
+        "label": "M",
+        "stock": 10
+      },
+      {
+        "label": "L",
+        "stock": 10
+      },
+      {
+        "label": "XL",
+        "stock": 9
+      },
+      {
+        "label": "XXL",
+        "stock": 9
+      }
+    ]
   },
   {
     "name": "Black Striped Tee",
@@ -367,7 +1159,29 @@
     "description": "Men's striped tee in a black tone, everyday fit and finish.",
     "image": "images/t-shirts/black-striped-tee-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 143
+    "reviewsCount": 143,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Olive V-Neck Tee",
@@ -377,7 +1191,29 @@
     "description": "Men's v-neck tee in a olive tone, everyday fit and finish.",
     "image": "images/t-shirts/olive-v-neck-tee-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 155
+    "reviewsCount": 155,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Brown Long Sleeve Tee",
@@ -387,7 +1223,29 @@
     "description": "Men's long sleeve tee in a brown tone, everyday fit and finish.",
     "image": "images/t-shirts/brown-long-sleeve-tee-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 102
+    "reviewsCount": 102,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Green Henley Tee",
@@ -397,7 +1255,29 @@
     "description": "Men's henley tee in a green tone, everyday fit and finish.",
     "image": "images/t-shirts/green-henley-tee-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 12
+    "reviewsCount": 12,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 10
+      },
+      {
+        "label": "M",
+        "stock": 10
+      },
+      {
+        "label": "L",
+        "stock": 10
+      },
+      {
+        "label": "XL",
+        "stock": 9
+      },
+      {
+        "label": "XXL",
+        "stock": 9
+      }
+    ]
   },
   {
     "name": "Cream Plain Tee",
@@ -407,7 +1287,29 @@
     "description": "Men's plain tee in a cream tone, everyday fit and finish.",
     "image": "images/t-shirts/cream-plain-tee-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 110
+    "reviewsCount": 110,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 8
+      },
+      {
+        "label": "M",
+        "stock": 8
+      },
+      {
+        "label": "L",
+        "stock": 8
+      },
+      {
+        "label": "XL",
+        "stock": 8
+      },
+      {
+        "label": "XXL",
+        "stock": 8
+      }
+    ]
   },
   {
     "name": "Mustard Graphic Tee",
@@ -417,7 +1319,29 @@
     "description": "Men's graphic tee in a mustard tone, everyday fit and finish.",
     "image": "images/t-shirts/mustard-graphic-tee-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 45
+    "reviewsCount": 45,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Navy Striped Tee",
@@ -427,7 +1351,29 @@
     "description": "Men's striped tee in a navy tone, everyday fit and finish.",
     "image": "images/t-shirts/navy-striped-tee-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 179
+    "reviewsCount": 179,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Grey V-Neck Tee",
@@ -437,7 +1383,29 @@
     "description": "Men's v-neck tee in a grey tone, everyday fit and finish.",
     "image": "images/t-shirts/grey-v-neck-tee-u.jpg",
     "rating": 3.8,
-    "reviewsCount": 60
+    "reviewsCount": 60,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Blue Long Sleeve Tee",
@@ -447,7 +1415,29 @@
     "description": "Men's long sleeve tee in a blue tone, everyday fit and finish.",
     "image": "images/t-shirts/blue-long-sleeve-tee-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 18
+    "reviewsCount": 18,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Charcoal Henley Tee",
@@ -457,7 +1447,29 @@
     "description": "Men's henley tee in a charcoal tone, everyday fit and finish.",
     "image": "images/t-shirts/charcoal-henley-tee-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 117
+    "reviewsCount": 117,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Red Plain Tee",
@@ -467,7 +1479,29 @@
     "description": "Men's plain tee in a red tone, everyday fit and finish.",
     "image": "images/t-shirts/red-plain-tee-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 92
+    "reviewsCount": 92,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "White Graphic Tee",
@@ -477,7 +1511,29 @@
     "description": "Men's graphic tee in a white tone, everyday fit and finish.",
     "image": "images/t-shirts/white-graphic-tee-u.jpg",
     "rating": 3.8,
-    "reviewsCount": 100
+    "reviewsCount": 100,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Beige Striped Tee",
@@ -487,7 +1543,29 @@
     "description": "Men's striped tee in a beige tone, everyday fit and finish.",
     "image": "images/t-shirts/beige-striped-tee-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 13
+    "reviewsCount": 13,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Burgundy V-Neck Tee",
@@ -497,7 +1575,29 @@
     "description": "Men's v-neck tee in a burgundy tone, everyday fit and finish.",
     "image": "images/t-shirts/burgundy-v-neck-tee-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 123
+    "reviewsCount": 123,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 10
+      },
+      {
+        "label": "M",
+        "stock": 10
+      },
+      {
+        "label": "L",
+        "stock": 10
+      },
+      {
+        "label": "XL",
+        "stock": 9
+      },
+      {
+        "label": "XXL",
+        "stock": 9
+      }
+    ]
   },
   {
     "name": "Sand Long Sleeve Tee",
@@ -507,7 +1607,29 @@
     "description": "Men's long sleeve tee in a sand tone, everyday fit and finish.",
     "image": "images/t-shirts/sand-long-sleeve-tee-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 121
+    "reviewsCount": 121,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Tan Henley Tee",
@@ -517,7 +1639,29 @@
     "description": "Men's henley tee in a tan tone, everyday fit and finish.",
     "image": "images/t-shirts/tan-henley-tee-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 59
+    "reviewsCount": 59,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Black Plain Tee",
@@ -527,7 +1671,29 @@
     "description": "Men's plain tee in a black tone, everyday fit and finish.",
     "image": "images/t-shirts/black-plain-tee-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 146
+    "reviewsCount": 146,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 7
+      },
+      {
+        "label": "L",
+        "stock": 7
+      },
+      {
+        "label": "XL",
+        "stock": 6
+      },
+      {
+        "label": "XXL",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Olive Graphic Tee",
@@ -537,7 +1703,29 @@
     "description": "Men's graphic tee in a olive tone, everyday fit and finish.",
     "image": "images/t-shirts/olive-graphic-tee-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 47
+    "reviewsCount": 47,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 10
+      },
+      {
+        "label": "M",
+        "stock": 10
+      },
+      {
+        "label": "L",
+        "stock": 10
+      },
+      {
+        "label": "XL",
+        "stock": 9
+      },
+      {
+        "label": "XXL",
+        "stock": 9
+      }
+    ]
   },
   {
     "name": "Brown Striped Tee",
@@ -547,7 +1735,29 @@
     "description": "Men's striped tee in a brown tone, everyday fit and finish.",
     "image": "images/t-shirts/brown-striped-tee-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 146
+    "reviewsCount": 146,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Green V-Neck Tee",
@@ -557,7 +1767,29 @@
     "description": "Men's v-neck tee in a green tone, everyday fit and finish.",
     "image": "images/t-shirts/green-v-neck-tee-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 68
+    "reviewsCount": 68,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 11
+      },
+      {
+        "label": "M",
+        "stock": 11
+      },
+      {
+        "label": "L",
+        "stock": 11
+      },
+      {
+        "label": "XL",
+        "stock": 11
+      },
+      {
+        "label": "XXL",
+        "stock": 11
+      }
+    ]
   },
   {
     "name": "Cream Long Sleeve Tee",
@@ -567,7 +1799,29 @@
     "description": "Men's long sleeve tee in a cream tone, everyday fit and finish.",
     "image": "images/t-shirts/cream-long-sleeve-tee-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 46
+    "reviewsCount": 46,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Mustard Henley Tee",
@@ -577,7 +1831,29 @@
     "description": "Men's henley tee in a mustard tone, everyday fit and finish.",
     "image": "images/t-shirts/mustard-henley-tee-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 117
+    "reviewsCount": 117,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Burgundy Pullover Hoodie",
@@ -587,7 +1863,29 @@
     "description": "Men's pullover hoodie in a burgundy tone, everyday fit and finish.",
     "image": "images/hoodies/ig-dzellm-otbj-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 172
+    "reviewsCount": 172,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Sand Zip Hoodie",
@@ -597,7 +1895,29 @@
     "description": "Men's zip hoodie in a sand tone, everyday fit and finish.",
     "image": "images/hoodies/ig-df1mb8-jsdq-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 46
+    "reviewsCount": 46,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 10
+      },
+      {
+        "label": "M",
+        "stock": 10
+      },
+      {
+        "label": "L",
+        "stock": 10
+      },
+      {
+        "label": "XL",
+        "stock": 9
+      },
+      {
+        "label": "XXL",
+        "stock": 9
+      }
+    ]
   },
   {
     "name": "Tan Graphic Hoodie",
@@ -607,7 +1927,29 @@
     "description": "Men's graphic hoodie in a tan tone, everyday fit and finish.",
     "image": "images/hoodies/ig-dr82eadkaso-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 180
+    "reviewsCount": 180,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Black Fleece Hoodie",
@@ -617,7 +1959,29 @@
     "description": "Men's fleece hoodie in a black tone, everyday fit and finish.",
     "image": "images/hoodies/ig-dwgmlexgjfr-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 21
+    "reviewsCount": 21,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Olive Oversized Hoodie",
@@ -627,7 +1991,29 @@
     "description": "Men's oversized hoodie in a olive tone, everyday fit and finish.",
     "image": "images/hoodies/ig-dj1c98pse7w-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 167
+    "reviewsCount": 167,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 8
+      },
+      {
+        "label": "M",
+        "stock": 8
+      },
+      {
+        "label": "L",
+        "stock": 8
+      },
+      {
+        "label": "XL",
+        "stock": 8
+      },
+      {
+        "label": "XXL",
+        "stock": 8
+      }
+    ]
   },
   {
     "name": "Brown Sweatshirt",
@@ -637,7 +2023,29 @@
     "description": "Men's sweatshirt in a brown tone, everyday fit and finish.",
     "image": "images/hoodies/ig-dujbtcmde6m-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 143
+    "reviewsCount": 143,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Green Pullover Hoodie",
@@ -647,7 +2055,29 @@
     "description": "Men's pullover hoodie in a green tone, everyday fit and finish.",
     "image": "images/hoodies/ig-dungdaed5bd-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 108
+    "reviewsCount": 108,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 8
+      },
+      {
+        "label": "M",
+        "stock": 8
+      },
+      {
+        "label": "L",
+        "stock": 8
+      },
+      {
+        "label": "XL",
+        "stock": 8
+      },
+      {
+        "label": "XXL",
+        "stock": 8
+      }
+    ]
   },
   {
     "name": "Cream Zip Hoodie",
@@ -657,7 +2087,29 @@
     "description": "Men's zip hoodie in a cream tone, everyday fit and finish.",
     "image": "images/hoodies/ig-dvjqri8k2yv-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 146
+    "reviewsCount": 146,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Mustard Graphic Hoodie",
@@ -667,7 +2119,29 @@
     "description": "Men's graphic hoodie in a mustard tone, everyday fit and finish.",
     "image": "images/hoodies/ig-df1qzqwb4yq-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 17
+    "reviewsCount": 17,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Navy Fleece Hoodie",
@@ -677,7 +2151,29 @@
     "description": "Men's fleece hoodie in a navy tone, everyday fit and finish.",
     "image": "images/hoodies/ig-di7jekibpmp-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 31
+    "reviewsCount": 31,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 11
+      },
+      {
+        "label": "M",
+        "stock": 11
+      },
+      {
+        "label": "L",
+        "stock": 11
+      },
+      {
+        "label": "XL",
+        "stock": 11
+      },
+      {
+        "label": "XXL",
+        "stock": 11
+      }
+    ]
   },
   {
     "name": "Grey Oversized Hoodie",
@@ -687,7 +2183,29 @@
     "description": "Men's oversized hoodie in a grey tone, everyday fit and finish.",
     "image": "images/hoodies/grey-oversized-hoodie-u.jpg",
     "rating": 3.8,
-    "reviewsCount": 39
+    "reviewsCount": 39,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Blue Sweatshirt",
@@ -697,7 +2215,29 @@
     "description": "Men's sweatshirt in a blue tone, everyday fit and finish.",
     "image": "images/hoodies/blue-sweatshirt-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 147
+    "reviewsCount": 147,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Charcoal Pullover Hoodie",
@@ -707,7 +2247,29 @@
     "description": "Men's pullover hoodie in a charcoal tone, everyday fit and finish.",
     "image": "images/hoodies/charcoal-pullover-hoodie-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 114
+    "reviewsCount": 114,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Red Zip Hoodie",
@@ -717,7 +2279,29 @@
     "description": "Men's zip hoodie in a red tone, everyday fit and finish.",
     "image": "images/hoodies/red-zip-hoodie-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 173
+    "reviewsCount": 173,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "White Graphic Hoodie",
@@ -727,7 +2311,29 @@
     "description": "Men's graphic hoodie in a white tone, everyday fit and finish.",
     "image": "images/hoodies/white-graphic-hoodie-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 147
+    "reviewsCount": 147,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Beige Fleece Hoodie",
@@ -737,7 +2343,29 @@
     "description": "Men's fleece hoodie in a beige tone, everyday fit and finish.",
     "image": "images/hoodies/beige-fleece-hoodie-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 33
+    "reviewsCount": 33,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Burgundy Oversized Hoodie",
@@ -747,7 +2375,29 @@
     "description": "Men's oversized hoodie in a burgundy tone, everyday fit and finish.",
     "image": "images/hoodies/burgundy-oversized-hoodie-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 147
+    "reviewsCount": 147,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 0
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Sand Sweatshirt",
@@ -757,7 +2407,29 @@
     "description": "Men's sweatshirt in a sand tone, everyday fit and finish.",
     "image": "images/hoodies/sand-sweatshirt-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 119
+    "reviewsCount": 119,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 10
+      },
+      {
+        "label": "M",
+        "stock": 10
+      },
+      {
+        "label": "L",
+        "stock": 10
+      },
+      {
+        "label": "XL",
+        "stock": 9
+      },
+      {
+        "label": "XXL",
+        "stock": 9
+      }
+    ]
   },
   {
     "name": "Tan Pullover Hoodie",
@@ -767,7 +2439,29 @@
     "description": "Men's pullover hoodie in a tan tone, everyday fit and finish.",
     "image": "images/hoodies/tan-pullover-hoodie-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 73
+    "reviewsCount": 73,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Black Zip Hoodie",
@@ -777,7 +2471,29 @@
     "description": "Men's zip hoodie in a black tone, everyday fit and finish.",
     "image": "images/hoodies/black-zip-hoodie-u.jpg",
     "rating": 3.8,
-    "reviewsCount": 100
+    "reviewsCount": 100,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Olive Graphic Hoodie",
@@ -787,7 +2503,29 @@
     "description": "Men's graphic hoodie in a olive tone, everyday fit and finish.",
     "image": "images/hoodies/olive-graphic-hoodie-u.jpg",
     "rating": 3.8,
-    "reviewsCount": 40
+    "reviewsCount": 40,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Brown Fleece Hoodie",
@@ -797,7 +2535,29 @@
     "description": "Men's fleece hoodie in a brown tone, everyday fit and finish.",
     "image": "images/hoodies/brown-fleece-hoodie-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 106
+    "reviewsCount": 106,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Green Oversized Hoodie",
@@ -807,7 +2567,29 @@
     "description": "Men's oversized hoodie in a green tone, everyday fit and finish.",
     "image": "images/hoodies/green-oversized-hoodie-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 178
+    "reviewsCount": 178,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Cream Sweatshirt",
@@ -817,7 +2599,29 @@
     "description": "Men's sweatshirt in a cream tone, everyday fit and finish.",
     "image": "images/hoodies/cream-sweatshirt-u.jpg",
     "rating": 3.8,
-    "reviewsCount": 171
+    "reviewsCount": 171,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Burgundy Denim Jacket",
@@ -827,7 +2631,29 @@
     "description": "Men's denim jacket in a burgundy tone, everyday fit and finish.",
     "image": "images/jackets/burgundy-denim-jacket-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 112
+    "reviewsCount": 112,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Sand Leather Jacket",
@@ -837,7 +2663,29 @@
     "description": "Men's leather jacket in a sand tone, everyday fit and finish.",
     "image": "images/jackets/sand-leather-jacket-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 111
+    "reviewsCount": 111,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 11
+      },
+      {
+        "label": "M",
+        "stock": 11
+      },
+      {
+        "label": "L",
+        "stock": 11
+      },
+      {
+        "label": "XL",
+        "stock": 11
+      },
+      {
+        "label": "XXL",
+        "stock": 11
+      }
+    ]
   },
   {
     "name": "Tan Bomber Jacket",
@@ -847,7 +2695,29 @@
     "description": "Men's bomber jacket in a tan tone, everyday fit and finish.",
     "image": "images/jackets/tan-bomber-jacket-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 126
+    "reviewsCount": 126,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Black Puffer Jacket",
@@ -857,7 +2727,29 @@
     "description": "Men's puffer jacket in a black tone, everyday fit and finish.",
     "image": "images/jackets/black-puffer-jacket-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 142
+    "reviewsCount": 142,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Olive Blazer",
@@ -867,7 +2759,29 @@
     "description": "Men's blazer in a olive tone, everyday fit and finish.",
     "image": "images/jackets/olive-blazer-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 49
+    "reviewsCount": 49,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Brown Parka Jacket",
@@ -877,7 +2791,29 @@
     "description": "Men's parka jacket in a brown tone, everyday fit and finish.",
     "image": "images/jackets/brown-parka-jacket-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 80
+    "reviewsCount": 80,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Green Varsity Jacket",
@@ -887,7 +2823,29 @@
     "description": "Men's varsity jacket in a green tone, everyday fit and finish.",
     "image": "images/jackets/green-varsity-jacket-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 26
+    "reviewsCount": 26,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Cream Windbreaker",
@@ -897,7 +2855,29 @@
     "description": "Men's windbreaker in a cream tone, everyday fit and finish.",
     "image": "images/jackets/cream-windbreaker-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 19
+    "reviewsCount": 19,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 7
+      },
+      {
+        "label": "L",
+        "stock": 7
+      },
+      {
+        "label": "XL",
+        "stock": 6
+      },
+      {
+        "label": "XXL",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Mustard Denim Jacket",
@@ -907,7 +2887,29 @@
     "description": "Men's denim jacket in a mustard tone, everyday fit and finish.",
     "image": "images/jackets/mustard-denim-jacket-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 131
+    "reviewsCount": 131,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 0
+      },
+      {
+        "label": "XL",
+        "stock": 0
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Navy Leather Jacket",
@@ -917,7 +2919,29 @@
     "description": "Men's leather jacket in a navy tone, everyday fit and finish.",
     "image": "images/jackets/navy-leather-jacket-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 8
+    "reviewsCount": 8,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 11
+      },
+      {
+        "label": "M",
+        "stock": 11
+      },
+      {
+        "label": "L",
+        "stock": 11
+      },
+      {
+        "label": "XL",
+        "stock": 11
+      },
+      {
+        "label": "XXL",
+        "stock": 11
+      }
+    ]
   },
   {
     "name": "Grey Bomber Jacket",
@@ -927,7 +2951,29 @@
     "description": "Men's bomber jacket in a grey tone, everyday fit and finish.",
     "image": "images/jackets/grey-bomber-jacket-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 158
+    "reviewsCount": 158,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Blue Puffer Jacket",
@@ -937,7 +2983,29 @@
     "description": "Men's puffer jacket in a blue tone, everyday fit and finish.",
     "image": "images/jackets/blue-puffer-jacket-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 178
+    "reviewsCount": 178,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Charcoal Blazer",
@@ -947,7 +3015,29 @@
     "description": "Men's blazer in a charcoal tone, everyday fit and finish.",
     "image": "images/jackets/charcoal-blazer-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 93
+    "reviewsCount": 93,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Red Parka Jacket",
@@ -957,7 +3047,29 @@
     "description": "Men's parka jacket in a red tone, everyday fit and finish.",
     "image": "images/jackets/red-parka-jacket-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 74
+    "reviewsCount": 74,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "White Varsity Jacket",
@@ -967,7 +3079,29 @@
     "description": "Men's varsity jacket in a white tone, everyday fit and finish.",
     "image": "images/jackets/white-varsity-jacket-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 91
+    "reviewsCount": 91,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Beige Windbreaker",
@@ -977,7 +3111,29 @@
     "description": "Men's windbreaker in a beige tone, everyday fit and finish.",
     "image": "images/jackets/beige-windbreaker-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 14
+    "reviewsCount": 14,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Burgundy Denim Jacket 3",
@@ -987,7 +3143,29 @@
     "description": "Men's denim jacket in a burgundy tone, everyday fit and finish.",
     "image": "images/jackets/burgundy-denim-jacket-3-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 174
+    "reviewsCount": 174,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 8
+      },
+      {
+        "label": "M",
+        "stock": 8
+      },
+      {
+        "label": "L",
+        "stock": 8
+      },
+      {
+        "label": "XL",
+        "stock": 8
+      },
+      {
+        "label": "XXL",
+        "stock": 8
+      }
+    ]
   },
   {
     "name": "Sand Leather Jacket 3",
@@ -997,7 +3175,29 @@
     "description": "Men's leather jacket in a sand tone, everyday fit and finish.",
     "image": "images/jackets/sand-leather-jacket-3-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 145
+    "reviewsCount": 145,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Tan Bomber Jacket 3",
@@ -1007,7 +3207,29 @@
     "description": "Men's bomber jacket in a tan tone, everyday fit and finish.",
     "image": "images/jackets/tan-bomber-jacket-3-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 141
+    "reviewsCount": 141,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 7
+      },
+      {
+        "label": "L",
+        "stock": 7
+      },
+      {
+        "label": "XL",
+        "stock": 6
+      },
+      {
+        "label": "XXL",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Black Puffer Jacket 3",
@@ -1017,7 +3239,29 @@
     "description": "Men's puffer jacket in a black tone, everyday fit and finish.",
     "image": "images/jackets/black-puffer-jacket-3-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 26
+    "reviewsCount": 26,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Olive Blazer 3",
@@ -1027,7 +3271,29 @@
     "description": "Men's blazer in a olive tone, everyday fit and finish.",
     "image": "images/jackets/olive-blazer-3-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 71
+    "reviewsCount": 71,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Brown Parka Jacket 3",
@@ -1037,7 +3303,29 @@
     "description": "Men's parka jacket in a brown tone, everyday fit and finish.",
     "image": "images/jackets/brown-parka-jacket-3-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 41
+    "reviewsCount": 41,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Blue Blue Jeans",
@@ -1047,7 +3335,29 @@
     "description": "Men's blue jeans in a blue tone, everyday fit and finish.",
     "image": "images/trousers/blue-blue-jeans-zoom-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 32
+    "reviewsCount": 32,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 1
+      },
+      {
+        "label": "32",
+        "stock": 1
+      },
+      {
+        "label": "34",
+        "stock": 1
+      },
+      {
+        "label": "36",
+        "stock": 0
+      },
+      {
+        "label": "38",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Charcoal Black Jeans",
@@ -1057,7 +3367,29 @@
     "description": "Men's black jeans in a charcoal tone, everyday fit and finish.",
     "image": "images/trousers/charcoal-black-jeans-zoom-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 34
+    "reviewsCount": 34,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 7
+      },
+      {
+        "label": "32",
+        "stock": 7
+      },
+      {
+        "label": "34",
+        "stock": 7
+      },
+      {
+        "label": "36",
+        "stock": 6
+      },
+      {
+        "label": "38",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Red Chino Trousers",
@@ -1067,7 +3399,29 @@
     "description": "Men's chino trousers in a red tone, everyday fit and finish.",
     "image": "images/trousers/red-chino-trousers-zoom-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 117
+    "reviewsCount": 117,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 1
+      },
+      {
+        "label": "32",
+        "stock": 1
+      },
+      {
+        "label": "34",
+        "stock": 0
+      },
+      {
+        "label": "36",
+        "stock": 0
+      },
+      {
+        "label": "38",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "White Cargo Trousers",
@@ -1077,7 +3431,29 @@
     "description": "Men's cargo trousers in a white tone, everyday fit and finish.",
     "image": "images/trousers/white-cargo-trousers-zoom-u.jpg",
     "rating": 3.8,
-    "reviewsCount": 13
+    "reviewsCount": 13,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 1
+      },
+      {
+        "label": "32",
+        "stock": 1
+      },
+      {
+        "label": "34",
+        "stock": 1
+      },
+      {
+        "label": "36",
+        "stock": 0
+      },
+      {
+        "label": "38",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Beige Sweatpants",
@@ -1087,7 +3463,29 @@
     "description": "Men's sweatpants in a beige tone, everyday fit and finish.",
     "image": "images/trousers/beige-sweatpants-zoom-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 32
+    "reviewsCount": 32,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 4
+      },
+      {
+        "label": "32",
+        "stock": 4
+      },
+      {
+        "label": "34",
+        "stock": 4
+      },
+      {
+        "label": "36",
+        "stock": 3
+      },
+      {
+        "label": "38",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Burgundy Shorts",
@@ -1097,7 +3495,29 @@
     "description": "Men's shorts in a burgundy tone, everyday fit and finish.",
     "image": "images/trousers/burgundy-shorts-zoom-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 148
+    "reviewsCount": 148,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 1
+      },
+      {
+        "label": "32",
+        "stock": 1
+      },
+      {
+        "label": "34",
+        "stock": 1
+      },
+      {
+        "label": "36",
+        "stock": 0
+      },
+      {
+        "label": "38",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Sand Formal Trousers",
@@ -1107,7 +3527,29 @@
     "description": "Men's formal trousers in a sand tone, everyday fit and finish.",
     "image": "images/trousers/sand-formal-trousers-zoom-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 14
+    "reviewsCount": 14,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 6
+      },
+      {
+        "label": "32",
+        "stock": 6
+      },
+      {
+        "label": "34",
+        "stock": 5
+      },
+      {
+        "label": "36",
+        "stock": 5
+      },
+      {
+        "label": "38",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Tan Corduroy Trousers",
@@ -1117,7 +3559,29 @@
     "description": "Men's corduroy trousers in a tan tone, everyday fit and finish.",
     "image": "images/trousers/tan-corduroy-trousers-zoom-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 24
+    "reviewsCount": 24,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 1
+      },
+      {
+        "label": "32",
+        "stock": 1
+      },
+      {
+        "label": "34",
+        "stock": 1
+      },
+      {
+        "label": "36",
+        "stock": 0
+      },
+      {
+        "label": "38",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Black Blue Jeans",
@@ -1127,7 +3591,29 @@
     "description": "Men's blue jeans in a black tone, everyday fit and finish.",
     "image": "images/trousers/black-blue-jeans-zoom-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 96
+    "reviewsCount": 96,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 6
+      },
+      {
+        "label": "32",
+        "stock": 6
+      },
+      {
+        "label": "34",
+        "stock": 5
+      },
+      {
+        "label": "36",
+        "stock": 5
+      },
+      {
+        "label": "38",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Olive Black Jeans",
@@ -1137,7 +3623,29 @@
     "description": "Men's black jeans in a olive tone, everyday fit and finish.",
     "image": "images/trousers/olive-black-jeans-zoom-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 163
+    "reviewsCount": 163,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 5
+      },
+      {
+        "label": "32",
+        "stock": 5
+      },
+      {
+        "label": "34",
+        "stock": 4
+      },
+      {
+        "label": "36",
+        "stock": 4
+      },
+      {
+        "label": "38",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Brown Chino Trousers",
@@ -1147,7 +3655,29 @@
     "description": "Men's chino trousers in a brown tone, everyday fit and finish.",
     "image": "images/trousers/brown-chino-trousers-zoom-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 27
+    "reviewsCount": 27,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 3
+      },
+      {
+        "label": "32",
+        "stock": 3
+      },
+      {
+        "label": "34",
+        "stock": 2
+      },
+      {
+        "label": "36",
+        "stock": 2
+      },
+      {
+        "label": "38",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Green Cargo Trousers",
@@ -1157,7 +3687,29 @@
     "description": "Men's cargo trousers in a green tone, everyday fit and finish.",
     "image": "images/trousers/green-cargo-trousers-zoom-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 134
+    "reviewsCount": 134,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 1
+      },
+      {
+        "label": "32",
+        "stock": 1
+      },
+      {
+        "label": "34",
+        "stock": 0
+      },
+      {
+        "label": "36",
+        "stock": 0
+      },
+      {
+        "label": "38",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Cream Sweatpants",
@@ -1167,7 +3719,29 @@
     "description": "Men's sweatpants in a cream tone, everyday fit and finish.",
     "image": "images/trousers/cream-sweatpants-zoom-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 177
+    "reviewsCount": 177,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 11
+      },
+      {
+        "label": "32",
+        "stock": 11
+      },
+      {
+        "label": "34",
+        "stock": 11
+      },
+      {
+        "label": "36",
+        "stock": 11
+      },
+      {
+        "label": "38",
+        "stock": 11
+      }
+    ]
   },
   {
     "name": "Mustard Shorts",
@@ -1177,7 +3751,29 @@
     "description": "Men's shorts in a mustard tone, everyday fit and finish.",
     "image": "images/trousers/mustard-shorts-zoom-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 24
+    "reviewsCount": 24,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 6
+      },
+      {
+        "label": "32",
+        "stock": 6
+      },
+      {
+        "label": "34",
+        "stock": 5
+      },
+      {
+        "label": "36",
+        "stock": 5
+      },
+      {
+        "label": "38",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Navy Formal Trousers",
@@ -1187,7 +3783,29 @@
     "description": "Men's formal trousers in a navy tone, everyday fit and finish.",
     "image": "images/trousers/navy-formal-trousers-zoom-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 171
+    "reviewsCount": 171,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 1
+      },
+      {
+        "label": "32",
+        "stock": 1
+      },
+      {
+        "label": "34",
+        "stock": 1
+      },
+      {
+        "label": "36",
+        "stock": 1
+      },
+      {
+        "label": "38",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Grey Corduroy Trousers",
@@ -1197,7 +3815,29 @@
     "description": "Men's corduroy trousers in a grey tone, everyday fit and finish.",
     "image": "images/trousers/grey-corduroy-trousers-zoom-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 14
+    "reviewsCount": 14,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 2
+      },
+      {
+        "label": "32",
+        "stock": 2
+      },
+      {
+        "label": "34",
+        "stock": 2
+      },
+      {
+        "label": "36",
+        "stock": 1
+      },
+      {
+        "label": "38",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Blue Blue Jeans 3",
@@ -1207,7 +3847,29 @@
     "description": "Men's blue jeans in a blue tone, everyday fit and finish.",
     "image": "images/trousers/blue-blue-jeans-3-zoom-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 50
+    "reviewsCount": 50,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 6
+      },
+      {
+        "label": "32",
+        "stock": 6
+      },
+      {
+        "label": "34",
+        "stock": 5
+      },
+      {
+        "label": "36",
+        "stock": 5
+      },
+      {
+        "label": "38",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Charcoal Black Jeans 3",
@@ -1217,7 +3879,29 @@
     "description": "Men's black jeans in a charcoal tone, everyday fit and finish.",
     "image": "images/trousers/charcoal-black-jeans-3-zoom-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 38
+    "reviewsCount": 38,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 4
+      },
+      {
+        "label": "32",
+        "stock": 4
+      },
+      {
+        "label": "34",
+        "stock": 4
+      },
+      {
+        "label": "36",
+        "stock": 3
+      },
+      {
+        "label": "38",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Red Chino Trousers 3",
@@ -1227,7 +3911,29 @@
     "description": "Men's chino trousers in a red tone, everyday fit and finish.",
     "image": "images/trousers/red-chino-trousers-3-zoom-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 39
+    "reviewsCount": 39,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 1
+      },
+      {
+        "label": "32",
+        "stock": 1
+      },
+      {
+        "label": "34",
+        "stock": 1
+      },
+      {
+        "label": "36",
+        "stock": 0
+      },
+      {
+        "label": "38",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "White Cargo Trousers 3",
@@ -1237,7 +3943,29 @@
     "description": "Men's cargo trousers in a white tone, everyday fit and finish.",
     "image": "images/trousers/white-cargo-trousers-3-zoom-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 79
+    "reviewsCount": 79,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 4
+      },
+      {
+        "label": "32",
+        "stock": 4
+      },
+      {
+        "label": "34",
+        "stock": 4
+      },
+      {
+        "label": "36",
+        "stock": 3
+      },
+      {
+        "label": "38",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Beige Sweatpants 3",
@@ -1247,7 +3975,29 @@
     "description": "Men's sweatpants in a beige tone, everyday fit and finish.",
     "image": "images/trousers/beige-sweatpants-3-zoom-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 79
+    "reviewsCount": 79,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 4
+      },
+      {
+        "label": "32",
+        "stock": 4
+      },
+      {
+        "label": "34",
+        "stock": 4
+      },
+      {
+        "label": "36",
+        "stock": 3
+      },
+      {
+        "label": "38",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Burgundy Shorts 3",
@@ -1257,7 +4007,29 @@
     "description": "Men's shorts in a burgundy tone, everyday fit and finish.",
     "image": "images/trousers/burgundy-shorts-3-zoom-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 16
+    "reviewsCount": 16,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 1
+      },
+      {
+        "label": "32",
+        "stock": 1
+      },
+      {
+        "label": "34",
+        "stock": 1
+      },
+      {
+        "label": "36",
+        "stock": 0
+      },
+      {
+        "label": "38",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Sand Formal Trousers 3",
@@ -1267,7 +4039,29 @@
     "description": "Men's formal trousers in a sand tone, everyday fit and finish.",
     "image": "images/trousers/sand-formal-trousers-3-zoom-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 158
+    "reviewsCount": 158,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 1
+      },
+      {
+        "label": "32",
+        "stock": 1
+      },
+      {
+        "label": "34",
+        "stock": 1
+      },
+      {
+        "label": "36",
+        "stock": 0
+      },
+      {
+        "label": "38",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Tan Corduroy Trousers 3",
@@ -1277,7 +4071,29 @@
     "description": "Men's corduroy trousers in a tan tone, everyday fit and finish.",
     "image": "images/trousers/tan-corduroy-trousers-3-zoom-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 30
+    "reviewsCount": 30,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 3
+      },
+      {
+        "label": "32",
+        "stock": 3
+      },
+      {
+        "label": "34",
+        "stock": 2
+      },
+      {
+        "label": "36",
+        "stock": 2
+      },
+      {
+        "label": "38",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Black Blue Jeans 4",
@@ -1287,7 +4103,29 @@
     "description": "Men's blue jeans in a black tone, everyday fit and finish.",
     "image": "images/trousers/black-blue-jeans-4-zoom-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 38
+    "reviewsCount": 38,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 2
+      },
+      {
+        "label": "32",
+        "stock": 2
+      },
+      {
+        "label": "34",
+        "stock": 2
+      },
+      {
+        "label": "36",
+        "stock": 1
+      },
+      {
+        "label": "38",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Olive Black Jeans 4",
@@ -1297,7 +4135,29 @@
     "description": "Men's black jeans in a olive tone, everyday fit and finish.",
     "image": "images/trousers/olive-black-jeans-4-zoom-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 44
+    "reviewsCount": 44,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 11
+      },
+      {
+        "label": "32",
+        "stock": 11
+      },
+      {
+        "label": "34",
+        "stock": 11
+      },
+      {
+        "label": "36",
+        "stock": 11
+      },
+      {
+        "label": "38",
+        "stock": 11
+      }
+    ]
   },
   {
     "name": "Grey White Sneakers",
@@ -1307,7 +4167,33 @@
     "description": "Men's white sneakers in a grey tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-1-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 56
+    "reviewsCount": 56,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 4
+      },
+      {
+        "label": "41",
+        "stock": 4
+      },
+      {
+        "label": "42",
+        "stock": 4
+      },
+      {
+        "label": "43",
+        "stock": 4
+      },
+      {
+        "label": "44",
+        "stock": 3
+      },
+      {
+        "label": "45",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Blue Running Shoes",
@@ -1317,7 +4203,33 @@
     "description": "Men's running shoes in a blue tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-2-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 85
+    "reviewsCount": 85,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 1
+      },
+      {
+        "label": "41",
+        "stock": 1
+      },
+      {
+        "label": "42",
+        "stock": 1
+      },
+      {
+        "label": "43",
+        "stock": 1
+      },
+      {
+        "label": "44",
+        "stock": 1
+      },
+      {
+        "label": "45",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Charcoal Boots",
@@ -1327,7 +4239,33 @@
     "description": "Men's boots in a charcoal tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-3-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 60
+    "reviewsCount": 60,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 2
+      },
+      {
+        "label": "41",
+        "stock": 2
+      },
+      {
+        "label": "42",
+        "stock": 2
+      },
+      {
+        "label": "43",
+        "stock": 2
+      },
+      {
+        "label": "44",
+        "stock": 2
+      },
+      {
+        "label": "45",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Black Oxford Shoes",
@@ -1337,7 +4275,33 @@
     "description": "Classic formal leather shoes to wear with a suit, polished finish.",
     "image": "images/shoes/classic-shoe-1-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 115
+    "reviewsCount": 115,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 7
+      },
+      {
+        "label": "41",
+        "stock": 7
+      },
+      {
+        "label": "42",
+        "stock": 7
+      },
+      {
+        "label": "43",
+        "stock": 7
+      },
+      {
+        "label": "44",
+        "stock": 6
+      },
+      {
+        "label": "45",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Black Casual Sneakers",
@@ -1347,7 +4311,33 @@
     "description": "Men's casual sneakers in black with a white sole, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-5-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 140
+    "reviewsCount": 140,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 1
+      },
+      {
+        "label": "41",
+        "stock": 1
+      },
+      {
+        "label": "42",
+        "stock": 0
+      },
+      {
+        "label": "43",
+        "stock": 0
+      },
+      {
+        "label": "44",
+        "stock": 0
+      },
+      {
+        "label": "45",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Beige High-Top Sneakers",
@@ -1357,7 +4347,33 @@
     "description": "Men's high-top sneakers in a beige tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-6-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 147
+    "reviewsCount": 147,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 2
+      },
+      {
+        "label": "41",
+        "stock": 2
+      },
+      {
+        "label": "42",
+        "stock": 1
+      },
+      {
+        "label": "43",
+        "stock": 1
+      },
+      {
+        "label": "44",
+        "stock": 1
+      },
+      {
+        "label": "45",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Burgundy Sandals",
@@ -1367,7 +4383,33 @@
     "description": "Men's sandals in a burgundy tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-7-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 83
+    "reviewsCount": 83,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 7
+      },
+      {
+        "label": "41",
+        "stock": 7
+      },
+      {
+        "label": "42",
+        "stock": 7
+      },
+      {
+        "label": "43",
+        "stock": 7
+      },
+      {
+        "label": "44",
+        "stock": 6
+      },
+      {
+        "label": "45",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Sand Canvas Shoes",
@@ -1377,7 +4419,33 @@
     "description": "Men's canvas shoes in a sand tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-8-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 172
+    "reviewsCount": 172,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 4
+      },
+      {
+        "label": "41",
+        "stock": 4
+      },
+      {
+        "label": "42",
+        "stock": 4
+      },
+      {
+        "label": "43",
+        "stock": 4
+      },
+      {
+        "label": "44",
+        "stock": 3
+      },
+      {
+        "label": "45",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Tan White Sneakers",
@@ -1387,7 +4455,33 @@
     "description": "Men's white sneakers in a tan tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-9-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 167
+    "reviewsCount": 167,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 1
+      },
+      {
+        "label": "41",
+        "stock": 1
+      },
+      {
+        "label": "42",
+        "stock": 1
+      },
+      {
+        "label": "43",
+        "stock": 1
+      },
+      {
+        "label": "44",
+        "stock": 0
+      },
+      {
+        "label": "45",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Black Running Shoes",
@@ -1397,7 +4491,33 @@
     "description": "Men's running shoes in a black tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-10-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 101
+    "reviewsCount": 101,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 8
+      },
+      {
+        "label": "41",
+        "stock": 8
+      },
+      {
+        "label": "42",
+        "stock": 8
+      },
+      {
+        "label": "43",
+        "stock": 8
+      },
+      {
+        "label": "44",
+        "stock": 8
+      },
+      {
+        "label": "45",
+        "stock": 8
+      }
+    ]
   },
   {
     "name": "Olive Boots",
@@ -1407,7 +4527,33 @@
     "description": "Men's boots in a olive tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-11-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 83
+    "reviewsCount": 83,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 4
+      },
+      {
+        "label": "41",
+        "stock": 4
+      },
+      {
+        "label": "42",
+        "stock": 4
+      },
+      {
+        "label": "43",
+        "stock": 4
+      },
+      {
+        "label": "44",
+        "stock": 3
+      },
+      {
+        "label": "45",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Brown Oxford Shoes",
@@ -1417,7 +4563,33 @@
     "description": "Classic formal leather shoes to wear with a suit, polished finish.",
     "image": "images/shoes/classic-shoe-2-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 14
+    "reviewsCount": 14,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 8
+      },
+      {
+        "label": "41",
+        "stock": 8
+      },
+      {
+        "label": "42",
+        "stock": 8
+      },
+      {
+        "label": "43",
+        "stock": 8
+      },
+      {
+        "label": "44",
+        "stock": 8
+      },
+      {
+        "label": "45",
+        "stock": 8
+      }
+    ]
   },
   {
     "name": "Black Derby Shoes",
@@ -1427,7 +4599,33 @@
     "description": "Classic formal leather shoes to wear with a suit, polished finish.",
     "image": "images/shoes/classic-shoe-3-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 93
+    "reviewsCount": 93,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 2
+      },
+      {
+        "label": "41",
+        "stock": 2
+      },
+      {
+        "label": "42",
+        "stock": 2
+      },
+      {
+        "label": "43",
+        "stock": 2
+      },
+      {
+        "label": "44",
+        "stock": 2
+      },
+      {
+        "label": "45",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Cream High-Top Sneakers",
@@ -1437,7 +4635,33 @@
     "description": "Men's high-top sneakers in a cream tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-14-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 170
+    "reviewsCount": 170,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 5
+      },
+      {
+        "label": "41",
+        "stock": 5
+      },
+      {
+        "label": "42",
+        "stock": 5
+      },
+      {
+        "label": "43",
+        "stock": 4
+      },
+      {
+        "label": "44",
+        "stock": 4
+      },
+      {
+        "label": "45",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Mustard Sandals",
@@ -1447,7 +4671,33 @@
     "description": "Men's sandals in a mustard tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-15-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 57
+    "reviewsCount": 57,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 8
+      },
+      {
+        "label": "41",
+        "stock": 8
+      },
+      {
+        "label": "42",
+        "stock": 8
+      },
+      {
+        "label": "43",
+        "stock": 8
+      },
+      {
+        "label": "44",
+        "stock": 8
+      },
+      {
+        "label": "45",
+        "stock": 8
+      }
+    ]
   },
   {
     "name": "Navy Canvas Shoes",
@@ -1457,7 +4707,33 @@
     "description": "Men's canvas shoes in a navy tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-16-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 112
+    "reviewsCount": 112,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 10
+      },
+      {
+        "label": "41",
+        "stock": 9
+      },
+      {
+        "label": "42",
+        "stock": 9
+      },
+      {
+        "label": "43",
+        "stock": 9
+      },
+      {
+        "label": "44",
+        "stock": 9
+      },
+      {
+        "label": "45",
+        "stock": 9
+      }
+    ]
   },
   {
     "name": "Grey White Sneakers 3",
@@ -1467,7 +4743,33 @@
     "description": "Men's white sneakers in a grey tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-17-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 84
+    "reviewsCount": 84,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 7
+      },
+      {
+        "label": "41",
+        "stock": 7
+      },
+      {
+        "label": "42",
+        "stock": 7
+      },
+      {
+        "label": "43",
+        "stock": 7
+      },
+      {
+        "label": "44",
+        "stock": 6
+      },
+      {
+        "label": "45",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Blue Running Shoes 3",
@@ -1477,7 +4779,33 @@
     "description": "Men's running shoes in a blue tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-18-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 124
+    "reviewsCount": 124,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 1
+      },
+      {
+        "label": "41",
+        "stock": 1
+      },
+      {
+        "label": "42",
+        "stock": 1
+      },
+      {
+        "label": "43",
+        "stock": 1
+      },
+      {
+        "label": "44",
+        "stock": 1
+      },
+      {
+        "label": "45",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Charcoal Boots 3",
@@ -1487,7 +4815,33 @@
     "description": "Men's boots in a charcoal tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-19-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 154
+    "reviewsCount": 154,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 3
+      },
+      {
+        "label": "41",
+        "stock": 3
+      },
+      {
+        "label": "42",
+        "stock": 3
+      },
+      {
+        "label": "43",
+        "stock": 3
+      },
+      {
+        "label": "44",
+        "stock": 3
+      },
+      {
+        "label": "45",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Brown Loafers Classic",
@@ -1497,7 +4851,33 @@
     "description": "Classic formal leather shoes to wear with a suit, polished finish.",
     "image": "images/shoes/classic-shoe-4-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 97
+    "reviewsCount": 97,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 7
+      },
+      {
+        "label": "41",
+        "stock": 7
+      },
+      {
+        "label": "42",
+        "stock": 7
+      },
+      {
+        "label": "43",
+        "stock": 7
+      },
+      {
+        "label": "44",
+        "stock": 6
+      },
+      {
+        "label": "45",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Black Loafers Classic",
@@ -1507,7 +4887,33 @@
     "description": "Classic formal leather shoes to wear with a suit, polished finish.",
     "image": "images/shoes/classic-shoe-5-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 84
+    "reviewsCount": 84,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 1
+      },
+      {
+        "label": "41",
+        "stock": 1
+      },
+      {
+        "label": "42",
+        "stock": 0
+      },
+      {
+        "label": "43",
+        "stock": 0
+      },
+      {
+        "label": "44",
+        "stock": 0
+      },
+      {
+        "label": "45",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Beige High-Top Sneakers 3",
@@ -1517,7 +4923,33 @@
     "description": "Men's high-top sneakers in a beige tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-22-u.jpg",
     "rating": 3.8,
-    "reviewsCount": 79
+    "reviewsCount": 79,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 3
+      },
+      {
+        "label": "41",
+        "stock": 3
+      },
+      {
+        "label": "42",
+        "stock": 3
+      },
+      {
+        "label": "43",
+        "stock": 3
+      },
+      {
+        "label": "44",
+        "stock": 3
+      },
+      {
+        "label": "45",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Burgundy Sandals 3",
@@ -1527,7 +4959,33 @@
     "description": "Men's sandals in a burgundy tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-23-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 48
+    "reviewsCount": 48,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 1
+      },
+      {
+        "label": "41",
+        "stock": 1
+      },
+      {
+        "label": "42",
+        "stock": 1
+      },
+      {
+        "label": "43",
+        "stock": 1
+      },
+      {
+        "label": "44",
+        "stock": 1
+      },
+      {
+        "label": "45",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Sand Canvas Shoes 3",
@@ -1537,7 +4995,33 @@
     "description": "Men's canvas shoes in a sand tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-24-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 98
+    "reviewsCount": 98,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 3
+      },
+      {
+        "label": "41",
+        "stock": 3
+      },
+      {
+        "label": "42",
+        "stock": 3
+      },
+      {
+        "label": "43",
+        "stock": 3
+      },
+      {
+        "label": "44",
+        "stock": 3
+      },
+      {
+        "label": "45",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Tan White Sneakers 4",
@@ -1547,7 +5031,33 @@
     "description": "Men's white sneakers in a tan tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-25-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 8
+    "reviewsCount": 8,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 2
+      },
+      {
+        "label": "41",
+        "stock": 2
+      },
+      {
+        "label": "42",
+        "stock": 2
+      },
+      {
+        "label": "43",
+        "stock": 2
+      },
+      {
+        "label": "44",
+        "stock": 2
+      },
+      {
+        "label": "45",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Black Running Shoes 4",
@@ -1557,7 +5067,33 @@
     "description": "Men's running shoes in a black tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-26-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 163
+    "reviewsCount": 163,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 1
+      },
+      {
+        "label": "41",
+        "stock": 1
+      },
+      {
+        "label": "42",
+        "stock": 1
+      },
+      {
+        "label": "43",
+        "stock": 1
+      },
+      {
+        "label": "44",
+        "stock": 1
+      },
+      {
+        "label": "45",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Olive Boots 4",
@@ -1567,7 +5103,33 @@
     "description": "Men's boots in a olive tone, everyday fit and finish.",
     "image": "images/shoes/shoe-clear-27-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 159
+    "reviewsCount": 159,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 1
+      },
+      {
+        "label": "41",
+        "stock": 1
+      },
+      {
+        "label": "42",
+        "stock": 1
+      },
+      {
+        "label": "43",
+        "stock": 1
+      },
+      {
+        "label": "44",
+        "stock": 1
+      },
+      {
+        "label": "45",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Burgundy Oxford Shoes",
@@ -1577,7 +5139,33 @@
     "description": "Classic formal leather shoes to wear with a suit, polished finish.",
     "image": "images/shoes/classic-shoe-6-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 116
+    "reviewsCount": 116,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 1
+      },
+      {
+        "label": "41",
+        "stock": 1
+      },
+      {
+        "label": "42",
+        "stock": 1
+      },
+      {
+        "label": "43",
+        "stock": 1
+      },
+      {
+        "label": "44",
+        "stock": 1
+      },
+      {
+        "label": "45",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Black Oxford Shoes 2",
@@ -1587,7 +5175,33 @@
     "description": "Classic formal leather shoes to wear with a suit, polished finish.",
     "image": "images/shoes/classic-shoe-7-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 173
+    "reviewsCount": 173,
+    "sizes": [
+      {
+        "label": "40",
+        "stock": 1
+      },
+      {
+        "label": "41",
+        "stock": 1
+      },
+      {
+        "label": "42",
+        "stock": 1
+      },
+      {
+        "label": "43",
+        "stock": 1
+      },
+      {
+        "label": "44",
+        "stock": 1
+      },
+      {
+        "label": "45",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Beige Backpack",
@@ -1597,7 +5211,13 @@
     "description": "Men's backpack in a beige tone, everyday fit and finish.",
     "image": "images/bags/beige-backpack-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 20
+    "reviewsCount": 20,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 27
+      }
+    ]
   },
   {
     "name": "Burgundy Duffel Bag",
@@ -1607,7 +5227,13 @@
     "description": "Men's duffel bag in a burgundy tone, everyday fit and finish.",
     "image": "images/bags/burgundy-duffel-bag-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 4
+    "reviewsCount": 4,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 18
+      }
+    ]
   },
   {
     "name": "Sand Messenger Bag",
@@ -1617,7 +5243,13 @@
     "description": "Men's messenger bag in a sand tone, everyday fit and finish.",
     "image": "images/bags/sand-messenger-bag-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 101
+    "reviewsCount": 101,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 48
+      }
+    ]
   },
   {
     "name": "Tan Crossbody Bag",
@@ -1627,7 +5259,13 @@
     "description": "Men's crossbody bag in a tan tone, everyday fit and finish.",
     "image": "images/bags/tan-crossbody-bag-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 12
+    "reviewsCount": 12,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 55
+      }
+    ]
   },
   {
     "name": "Black Laptop Bag",
@@ -1637,7 +5275,13 @@
     "description": "Men's laptop bag in a black tone, everyday fit and finish.",
     "image": "images/bags/black-laptop-bag-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 93
+    "reviewsCount": 93,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 15
+      }
+    ]
   },
   {
     "name": "Olive Tote Bag",
@@ -1647,7 +5291,13 @@
     "description": "Men's tote bag in a olive tone, everyday fit and finish.",
     "image": "images/bags/olive-tote-bag-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 175
+    "reviewsCount": 175,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 18
+      }
+    ]
   },
   {
     "name": "Brown Waist Bag",
@@ -1657,7 +5307,13 @@
     "description": "Men's waist bag in a brown tone, everyday fit and finish.",
     "image": "images/bags/brown-waist-bag-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 175
+    "reviewsCount": 175,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 15
+      }
+    ]
   },
   {
     "name": "Green Travel Bag",
@@ -1667,7 +5323,13 @@
     "description": "Men's travel bag in a green tone, everyday fit and finish.",
     "image": "images/bags/green-travel-bag-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 47
+    "reviewsCount": 47,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Cream Backpack",
@@ -1677,7 +5339,13 @@
     "description": "Men's backpack in a cream tone, everyday fit and finish.",
     "image": "images/bags/cream-backpack-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 20
+    "reviewsCount": 20,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 18
+      }
+    ]
   },
   {
     "name": "Mustard Duffel Bag",
@@ -1687,7 +5355,13 @@
     "description": "Men's duffel bag in a mustard tone, everyday fit and finish.",
     "image": "images/bags/mustard-duffel-bag-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 135
+    "reviewsCount": 135,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 40
+      }
+    ]
   },
   {
     "name": "Navy Messenger Bag",
@@ -1697,7 +5371,13 @@
     "description": "Men's messenger bag in a navy tone, everyday fit and finish.",
     "image": "images/bags/navy-messenger-bag-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 35
+    "reviewsCount": 35,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 40
+      }
+    ]
   },
   {
     "name": "Grey Crossbody Bag",
@@ -1707,7 +5387,13 @@
     "description": "Men's crossbody bag in a grey tone, everyday fit and finish.",
     "image": "images/bags/grey-crossbody-bag-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 112
+    "reviewsCount": 112,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Blue Laptop Bag",
@@ -1717,7 +5403,13 @@
     "description": "Men's laptop bag in a blue tone, everyday fit and finish.",
     "image": "images/bags/blue-laptop-bag-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 41
+    "reviewsCount": 41,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Charcoal Tote Bag",
@@ -1727,7 +5419,13 @@
     "description": "Men's tote bag in a charcoal tone, everyday fit and finish.",
     "image": "images/bags/charcoal-tote-bag-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 83
+    "reviewsCount": 83,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 27
+      }
+    ]
   },
   {
     "name": "Red Waist Bag",
@@ -1737,7 +5435,13 @@
     "description": "Men's waist bag in a red tone, everyday fit and finish.",
     "image": "images/bags/red-waist-bag-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 8
+    "reviewsCount": 8,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 48
+      }
+    ]
   },
   {
     "name": "White Travel Bag",
@@ -1747,7 +5451,13 @@
     "description": "Men's travel bag in a white tone, everyday fit and finish.",
     "image": "images/bags/white-travel-bag-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 159
+    "reviewsCount": 159,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 27
+      }
+    ]
   },
   {
     "name": "Beige Backpack 3",
@@ -1757,7 +5467,13 @@
     "description": "Men's backpack in a beige tone, everyday fit and finish.",
     "image": "images/bags/beige-backpack-3-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 169
+    "reviewsCount": 169,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 33
+      }
+    ]
   },
   {
     "name": "Burgundy Duffel Bag 3",
@@ -1767,7 +5483,13 @@
     "description": "Men's duffel bag in a burgundy tone, everyday fit and finish.",
     "image": "images/bags/burgundy-duffel-bag-3-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 92
+    "reviewsCount": 92,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Sand Messenger Bag 3",
@@ -1777,7 +5499,13 @@
     "description": "Men's messenger bag in a sand tone, everyday fit and finish.",
     "image": "images/bags/sand-messenger-bag-3-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 83
+    "reviewsCount": 83,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 22
+      }
+    ]
   },
   {
     "name": "Tan Crossbody Bag 3",
@@ -1787,7 +5515,13 @@
     "description": "Men's crossbody bag in a tan tone, everyday fit and finish.",
     "image": "images/bags/tan-crossbody-bag-3-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 76
+    "reviewsCount": 76,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Black Laptop Bag 3",
@@ -1797,7 +5531,13 @@
     "description": "Men's laptop bag in a black tone, everyday fit and finish.",
     "image": "images/bags/black-laptop-bag-3-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 143
+    "reviewsCount": 143,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 48
+      }
+    ]
   },
   {
     "name": "Burgundy Steel Watch",
@@ -1807,7 +5547,13 @@
     "description": "Men's steel watch in a burgundy tone, everyday fit and finish.",
     "image": "images/watches/burgundy-steel-watch-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 142
+    "reviewsCount": 142,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 22
+      }
+    ]
   },
   {
     "name": "Sand Leather Strap Watch",
@@ -1817,7 +5563,13 @@
     "description": "Men's leather strap watch in a sand tone, everyday fit and finish.",
     "image": "images/watches/sand-leather-strap-watch-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 9
+    "reviewsCount": 9,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 15
+      }
+    ]
   },
   {
     "name": "Tan Sport Watch",
@@ -1827,7 +5579,13 @@
     "description": "Men's sport watch in a tan tone, everyday fit and finish.",
     "image": "images/watches/tan-sport-watch-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 175
+    "reviewsCount": 175,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 55
+      }
+    ]
   },
   {
     "name": "Black Chronograph Watch",
@@ -1837,7 +5595,13 @@
     "description": "Men's chronograph watch in a black tone, everyday fit and finish.",
     "image": "images/watches/black-chronograph-watch-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 147
+    "reviewsCount": 147,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Olive Gold Watch",
@@ -1847,7 +5611,13 @@
     "description": "Men's gold watch in a olive tone, everyday fit and finish.",
     "image": "images/watches/olive-gold-watch-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 180
+    "reviewsCount": 180,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Brown Black Watch",
@@ -1857,7 +5627,13 @@
     "description": "Men's black watch in a brown tone, everyday fit and finish.",
     "image": "images/watches/brown-black-watch-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 39
+    "reviewsCount": 39,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 22
+      }
+    ]
   },
   {
     "name": "Green Minimalist Watch",
@@ -1867,7 +5643,13 @@
     "description": "Men's minimalist watch in a green tone, everyday fit and finish.",
     "image": "images/watches/green-minimalist-watch-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 32
+    "reviewsCount": 32,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 48
+      }
+    ]
   },
   {
     "name": "Cream Smartwatch",
@@ -1877,7 +5659,13 @@
     "description": "Men's smartwatch in a cream tone, everyday fit and finish.",
     "image": "images/watches/cream-smartwatch-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 83
+    "reviewsCount": 83,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 12
+      }
+    ]
   },
   {
     "name": "Mustard Steel Watch",
@@ -1887,7 +5675,13 @@
     "description": "Men's steel watch in a mustard tone, everyday fit and finish.",
     "image": "images/watches/mustard-steel-watch-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 32
+    "reviewsCount": 32,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 22
+      }
+    ]
   },
   {
     "name": "Navy Leather Strap Watch",
@@ -1897,7 +5691,13 @@
     "description": "Men's leather strap watch in a navy tone, everyday fit and finish.",
     "image": "images/watches/navy-leather-strap-watch-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 153
+    "reviewsCount": 153,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 55
+      }
+    ]
   },
   {
     "name": "Grey Sport Watch",
@@ -1907,7 +5707,13 @@
     "description": "Men's sport watch in a grey tone, everyday fit and finish.",
     "image": "images/watches/grey-sport-watch-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 24
+    "reviewsCount": 24,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Blue Chronograph Watch",
@@ -1917,7 +5723,13 @@
     "description": "Men's chronograph watch in a blue tone, everyday fit and finish.",
     "image": "images/watches/blue-chronograph-watch-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 12
+    "reviewsCount": 12,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 18
+      }
+    ]
   },
   {
     "name": "Charcoal Gold Watch",
@@ -1927,7 +5739,13 @@
     "description": "Men's gold watch in a charcoal tone, everyday fit and finish.",
     "image": "images/watches/charcoal-gold-watch-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 165
+    "reviewsCount": 165,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 55
+      }
+    ]
   },
   {
     "name": "Red Black Watch",
@@ -1937,7 +5755,13 @@
     "description": "Men's black watch in a red tone, everyday fit and finish.",
     "image": "images/watches/red-black-watch-u.jpg",
     "rating": 3.8,
-    "reviewsCount": 71
+    "reviewsCount": 71,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 15
+      }
+    ]
   },
   {
     "name": "White Minimalist Watch",
@@ -1947,7 +5771,13 @@
     "description": "Men's minimalist watch in a white tone, everyday fit and finish.",
     "image": "images/watches/white-minimalist-watch-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 150
+    "reviewsCount": 150,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Beige Smartwatch",
@@ -1957,7 +5787,13 @@
     "description": "Men's smartwatch in a beige tone, everyday fit and finish.",
     "image": "images/watches/beige-smartwatch-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 166
+    "reviewsCount": 166,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Burgundy Steel Watch 3",
@@ -1967,7 +5803,13 @@
     "description": "Men's steel watch in a burgundy tone, everyday fit and finish.",
     "image": "images/watches/burgundy-steel-watch-3-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 54
+    "reviewsCount": 54,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 22
+      }
+    ]
   },
   {
     "name": "Sand Leather Strap Watch 3",
@@ -1977,7 +5819,13 @@
     "description": "Men's leather strap watch in a sand tone, everyday fit and finish.",
     "image": "images/watches/sand-leather-strap-watch-3-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 172
+    "reviewsCount": 172,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 55
+      }
+    ]
   },
   {
     "name": "Tan Sport Watch 3",
@@ -1987,7 +5835,13 @@
     "description": "Men's sport watch in a tan tone, everyday fit and finish.",
     "image": "images/watches/tan-sport-watch-3-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 22
+    "reviewsCount": 22,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 48
+      }
+    ]
   },
   {
     "name": "Black Chronograph Watch 3",
@@ -1997,7 +5851,13 @@
     "description": "Men's chronograph watch in a black tone, everyday fit and finish.",
     "image": "images/watches/black-chronograph-watch-3-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 37
+    "reviewsCount": 37,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 27
+      }
+    ]
   },
   {
     "name": "Olive Gold Watch 3",
@@ -2007,7 +5867,13 @@
     "description": "Men's gold watch in a olive tone, everyday fit and finish.",
     "image": "images/watches/olive-gold-watch-3-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 59
+    "reviewsCount": 59,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 48
+      }
+    ]
   },
   {
     "name": "Brown Black Watch 3",
@@ -2017,7 +5883,13 @@
     "description": "Men's black watch in a brown tone, everyday fit and finish.",
     "image": "images/watches/brown-black-watch-3-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 173
+    "reviewsCount": 173,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Green Minimalist Watch 3",
@@ -2027,7 +5899,13 @@
     "description": "Men's minimalist watch in a green tone, everyday fit and finish.",
     "image": "images/watches/green-minimalist-watch-3-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 70
+    "reviewsCount": 70,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 18
+      }
+    ]
   },
   {
     "name": "Cream Smartwatch 3",
@@ -2037,7 +5915,13 @@
     "description": "Men's smartwatch in a cream tone, everyday fit and finish.",
     "image": "images/watches/cream-smartwatch-3-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 4
+    "reviewsCount": 4,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 22
+      }
+    ]
   },
   {
     "name": "Mustard Steel Watch 4",
@@ -2047,7 +5931,13 @@
     "description": "Men's steel watch in a mustard tone, everyday fit and finish.",
     "image": "images/watches/mustard-steel-watch-4-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 102
+    "reviewsCount": 102,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 12
+      }
+    ]
   },
   {
     "name": "Black Suit",
@@ -2057,7 +5947,29 @@
     "description": "Men's suit in a black tone, everyday fit and finish.",
     "image": "images/suits/black-suit-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 123
+    "reviewsCount": 123,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 8
+      },
+      {
+        "label": "M",
+        "stock": 8
+      },
+      {
+        "label": "L",
+        "stock": 8
+      },
+      {
+        "label": "XL",
+        "stock": 7
+      },
+      {
+        "label": "XXL",
+        "stock": 7
+      }
+    ]
   },
   {
     "name": "Charcoal Suit",
@@ -2067,7 +5979,29 @@
     "description": "Men's suit in a charcoal tone, everyday fit and finish.",
     "image": "images/suits/charcoal-suit-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 52
+    "reviewsCount": 52,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 7
+      },
+      {
+        "label": "L",
+        "stock": 7
+      },
+      {
+        "label": "XL",
+        "stock": 7
+      },
+      {
+        "label": "XXL",
+        "stock": 7
+      }
+    ]
   },
   {
     "name": "Brown Suit",
@@ -2077,7 +6011,29 @@
     "description": "Men's suit in a brown tone, everyday fit and finish.",
     "image": "images/suits/brown-suit-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 161
+    "reviewsCount": 161,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 7
+      },
+      {
+        "label": "L",
+        "stock": 7
+      },
+      {
+        "label": "XL",
+        "stock": 7
+      },
+      {
+        "label": "XXL",
+        "stock": 7
+      }
+    ]
   },
   {
     "name": "Olive Suit",
@@ -2087,7 +6043,29 @@
     "description": "Men's suit in a olive tone, everyday fit and finish.",
     "image": "images/suits/olive-suit-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 40
+    "reviewsCount": 40,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Blue Suit",
@@ -2097,7 +6075,29 @@
     "description": "Men's suit in a blue tone, everyday fit and finish.",
     "image": "images/suits/blue-suit-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 166
+    "reviewsCount": 166,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 8
+      },
+      {
+        "label": "M",
+        "stock": 8
+      },
+      {
+        "label": "L",
+        "stock": 7
+      },
+      {
+        "label": "XL",
+        "stock": 7
+      },
+      {
+        "label": "XXL",
+        "stock": 7
+      }
+    ]
   },
   {
     "name": "Tan Suit",
@@ -2107,7 +6107,29 @@
     "description": "Men's suit in a tan tone, everyday fit and finish.",
     "image": "images/suits/tan-suit-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 171
+    "reviewsCount": 171,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 6
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Black Suit",
@@ -2117,7 +6139,29 @@
     "description": "Men's suit in a black tone, everyday fit and finish.",
     "image": "images/suits/black-suit-7-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 139
+    "reviewsCount": 139,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Charcoal Suit",
@@ -2127,7 +6171,29 @@
     "description": "Men's suit in a charcoal tone, everyday fit and finish.",
     "image": "images/suits/charcoal-suit-8-u.jpg",
     "rating": 3.8,
-    "reviewsCount": 65
+    "reviewsCount": 65,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Brown Suit",
@@ -2137,7 +6203,29 @@
     "description": "Men's suit in a brown tone, everyday fit and finish.",
     "image": "images/suits/brown-suit-9-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 87
+    "reviewsCount": 87,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 0
+      }
+    ]
   },
   {
     "name": "Olive Suit",
@@ -2147,7 +6235,29 @@
     "description": "Men's suit in a olive tone, everyday fit and finish.",
     "image": "images/suits/olive-suit-10-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 136
+    "reviewsCount": 136,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 8
+      },
+      {
+        "label": "M",
+        "stock": 8
+      },
+      {
+        "label": "L",
+        "stock": 8
+      },
+      {
+        "label": "XL",
+        "stock": 8
+      },
+      {
+        "label": "XXL",
+        "stock": 8
+      }
+    ]
   },
   {
     "name": "Blue Suit",
@@ -2157,7 +6267,29 @@
     "description": "Men's suit in a blue tone, everyday fit and finish.",
     "image": "images/suits/blue-suit-11-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 173
+    "reviewsCount": 173,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Tan Suit",
@@ -2167,7 +6299,29 @@
     "description": "Men's suit in a tan tone, everyday fit and finish.",
     "image": "images/suits/tan-suit-12-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 108
+    "reviewsCount": 108,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 7
+      },
+      {
+        "label": "L",
+        "stock": 6
+      },
+      {
+        "label": "XL",
+        "stock": 6
+      },
+      {
+        "label": "XXL",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Navy Tie",
@@ -2177,7 +6331,13 @@
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-1-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 84
+    "reviewsCount": 84,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 8
+      }
+    ]
   },
   {
     "name": "Burgundy Tie",
@@ -2187,7 +6347,13 @@
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-2-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 21
+    "reviewsCount": 21,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 35
+      }
+    ]
   },
   {
     "name": "Black Tie",
@@ -2197,7 +6363,13 @@
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-3-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 78
+    "reviewsCount": 78,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 9
+      }
+    ]
   },
   {
     "name": "Grey Tie",
@@ -2207,7 +6379,13 @@
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-4-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 179
+    "reviewsCount": 179,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 7
+      }
+    ]
   },
   {
     "name": "Blue Tie",
@@ -2217,7 +6395,13 @@
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-5-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 17
+    "reviewsCount": 17,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 16
+      }
+    ]
   },
   {
     "name": "Brown Tie",
@@ -2227,7 +6411,13 @@
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-6-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 105
+    "reviewsCount": 105,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 27
+      }
+    ]
   },
   {
     "name": "Olive Tie",
@@ -2237,7 +6427,13 @@
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-7-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 54
+    "reviewsCount": 54,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 7
+      }
+    ]
   },
   {
     "name": "Red Tie",
@@ -2247,7 +6443,13 @@
     "description": "Men's necktie, close-up colour and weave.",
     "image": "images/ties/tie-color-8-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 89
+    "reviewsCount": 89,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 24
+      }
+    ]
   },
   {
     "name": "Blue Sunglasses",
@@ -2257,7 +6459,13 @@
     "description": "Men's sunglasses in a blue tone, everyday fit and finish.",
     "image": "images/accessories/blue-sunglasses-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 34
+    "reviewsCount": 34,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 29
+      }
+    ]
   },
   {
     "name": "Tan Sunglasses",
@@ -2267,7 +6475,13 @@
     "description": "Men's sunglasses in a tan tone, everyday fit and finish.",
     "image": "images/accessories/tan-sunglasses-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 6
+    "reviewsCount": 6,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 18
+      }
+    ]
   },
   {
     "name": "Black Sunglasses",
@@ -2277,7 +6491,13 @@
     "description": "Men's sunglasses in a black tone, everyday fit and finish.",
     "image": "images/accessories/black-sunglasses-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 49
+    "reviewsCount": 49,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 32
+      }
+    ]
   },
   {
     "name": "Charcoal Sunglasses",
@@ -2287,7 +6507,13 @@
     "description": "Men's sunglasses in a charcoal tone, everyday fit and finish.",
     "image": "images/accessories/charcoal-sunglasses-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 52
+    "reviewsCount": 52,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 15
+      }
+    ]
   },
   {
     "name": "Brown Sunglasses",
@@ -2297,7 +6523,13 @@
     "description": "Men's sunglasses in a brown tone, everyday fit and finish.",
     "image": "images/accessories/brown-sunglasses-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 33
+    "reviewsCount": 33,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 29
+      }
+    ]
   },
   {
     "name": "Olive Sunglasses",
@@ -2307,7 +6539,13 @@
     "description": "Men's sunglasses in a olive tone, everyday fit and finish.",
     "image": "images/accessories/olive-sunglasses-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 4
+    "reviewsCount": 4,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 29
+      }
+    ]
   },
   {
     "name": "Blue Sunglasses",
@@ -2317,7 +6555,13 @@
     "description": "Men's sunglasses in a blue tone, everyday fit and finish.",
     "image": "images/accessories/blue-sunglasses-7-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 9
+    "reviewsCount": 9,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 40
+      }
+    ]
   },
   {
     "name": "Tan Sunglasses",
@@ -2327,7 +6571,13 @@
     "description": "Men's sunglasses in a tan tone, everyday fit and finish.",
     "image": "images/accessories/tan-sunglasses-8-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 158
+    "reviewsCount": 158,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 14
+      }
+    ]
   },
   {
     "name": "Brown Belt",
@@ -2337,7 +6587,13 @@
     "description": "Men's belt in a brown tone, everyday fit and finish.",
     "image": "images/accessories/brown-belt-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 41
+    "reviewsCount": 41,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 9
+      }
+    ]
   },
   {
     "name": "Olive Belt",
@@ -2347,7 +6603,13 @@
     "description": "Men's belt in a olive tone, everyday fit and finish.",
     "image": "images/accessories/olive-belt-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 160
+    "reviewsCount": 160,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 31
+      }
+    ]
   },
   {
     "name": "Blue Belt",
@@ -2357,7 +6619,13 @@
     "description": "Men's belt in a blue tone, everyday fit and finish.",
     "image": "images/accessories/blue-belt-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 23
+    "reviewsCount": 23,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 21
+      }
+    ]
   },
   {
     "name": "Tan Belt",
@@ -2367,7 +6635,13 @@
     "description": "Men's belt in a tan tone, everyday fit and finish.",
     "image": "images/accessories/tan-belt-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 66
+    "reviewsCount": 66,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 16
+      }
+    ]
   },
   {
     "name": "Black Belt",
@@ -2377,7 +6651,13 @@
     "description": "Men's belt in a black tone, everyday fit and finish.",
     "image": "images/accessories/black-belt-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 120
+    "reviewsCount": 120,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 26
+      }
+    ]
   },
   {
     "name": "Charcoal Belt",
@@ -2387,7 +6667,13 @@
     "description": "Men's belt in a charcoal tone, everyday fit and finish.",
     "image": "images/accessories/charcoal-belt-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 151
+    "reviewsCount": 151,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 40
+      }
+    ]
   },
   {
     "name": "Brown Belt",
@@ -2397,7 +6683,13 @@
     "description": "Men's belt in a brown tone, everyday fit and finish.",
     "image": "images/accessories/brown-belt-7-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 43
+    "reviewsCount": 43,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 27
+      }
+    ]
   },
   {
     "name": "Olive Belt",
@@ -2407,7 +6699,13 @@
     "description": "Men's belt in a olive tone, everyday fit and finish.",
     "image": "images/accessories/olive-belt-8-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 67
+    "reviewsCount": 67,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 17
+      }
+    ]
   },
   {
     "name": "Black Cap",
@@ -2417,7 +6715,13 @@
     "description": "Men's cap in a black tone, everyday fit and finish.",
     "image": "images/accessories/black-cap-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 145
+    "reviewsCount": 145,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 13
+      }
+    ]
   },
   {
     "name": "Charcoal Cap",
@@ -2427,7 +6731,13 @@
     "description": "Men's cap in a charcoal tone, everyday fit and finish.",
     "image": "images/accessories/charcoal-cap-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 158
+    "reviewsCount": 158,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 27
+      }
+    ]
   },
   {
     "name": "Brown Cap",
@@ -2437,7 +6747,13 @@
     "description": "Men's cap in a brown tone, everyday fit and finish.",
     "image": "images/accessories/brown-cap-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 31
+    "reviewsCount": 31,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 29
+      }
+    ]
   },
   {
     "name": "Olive Cap",
@@ -2447,7 +6763,13 @@
     "description": "Men's cap in a olive tone, everyday fit and finish.",
     "image": "images/accessories/olive-cap-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 65
+    "reviewsCount": 65,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 35
+      }
+    ]
   },
   {
     "name": "Blue Cap",
@@ -2457,7 +6779,13 @@
     "description": "Men's cap in a blue tone, everyday fit and finish.",
     "image": "images/accessories/blue-cap-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 156
+    "reviewsCount": 156,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 19
+      }
+    ]
   },
   {
     "name": "Tan Cap",
@@ -2467,7 +6795,13 @@
     "description": "Men's cap in a tan tone, everyday fit and finish.",
     "image": "images/accessories/tan-cap-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 21
+    "reviewsCount": 21,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 21
+      }
+    ]
   },
   {
     "name": "Black Cap",
@@ -2477,7 +6811,13 @@
     "description": "Men's cap in a black tone, everyday fit and finish.",
     "image": "images/accessories/black-cap-7-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 171
+    "reviewsCount": 171,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 17
+      }
+    ]
   },
   {
     "name": "Charcoal Cap",
@@ -2487,7 +6827,13 @@
     "description": "Men's cap in a charcoal tone, everyday fit and finish.",
     "image": "images/accessories/charcoal-cap-8-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 56
+    "reviewsCount": 56,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 7
+      }
+    ]
   },
   {
     "name": "Black Track Jacket",
@@ -2497,7 +6843,29 @@
     "description": "Men's track jacket for training and everyday sport.",
     "image": "images/sports/black-track-jacket-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 104
+    "reviewsCount": 104,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 7
+      },
+      {
+        "label": "L",
+        "stock": 7
+      },
+      {
+        "label": "XL",
+        "stock": 7
+      },
+      {
+        "label": "XXL",
+        "stock": 7
+      }
+    ]
   },
   {
     "name": "Grey Track Jacket",
@@ -2507,7 +6875,29 @@
     "description": "Men's track jacket for training and everyday sport.",
     "image": "images/sports/grey-track-jacket-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 32
+    "reviewsCount": 32,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Red Track Jacket",
@@ -2517,7 +6907,29 @@
     "description": "Men's track jacket for training and everyday sport.",
     "image": "images/sports/red-track-jacket-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 12
+    "reviewsCount": 12,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Olive Track Jacket",
@@ -2527,7 +6939,29 @@
     "description": "Men's track jacket for training and everyday sport.",
     "image": "images/sports/olive-track-jacket-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 118
+    "reviewsCount": 118,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Black Track Jacket",
@@ -2537,7 +6971,29 @@
     "description": "Men's track jacket for training and everyday sport.",
     "image": "images/sports/black-track-jacket-5-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 27
+    "reviewsCount": 27,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Grey Track Jacket",
@@ -2547,7 +7003,29 @@
     "description": "Men's track jacket for training and everyday sport.",
     "image": "images/sports/grey-track-jacket-6-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 107
+    "reviewsCount": 107,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Olive Gym Tee",
@@ -2557,7 +7035,29 @@
     "description": "Men's gym tee for training and everyday sport.",
     "image": "images/sports/olive-gym-tee-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 104
+    "reviewsCount": 104,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Black Gym Tee",
@@ -2567,7 +7067,29 @@
     "description": "Men's gym tee for training and everyday sport.",
     "image": "images/sports/black-gym-tee-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 57
+    "reviewsCount": 57,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 9
+      },
+      {
+        "label": "M",
+        "stock": 9
+      },
+      {
+        "label": "L",
+        "stock": 9
+      },
+      {
+        "label": "XL",
+        "stock": 8
+      },
+      {
+        "label": "XXL",
+        "stock": 8
+      }
+    ]
   },
   {
     "name": "Grey Gym Tee",
@@ -2577,7 +7099,29 @@
     "description": "Men's gym tee for training and everyday sport.",
     "image": "images/sports/grey-gym-tee-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 144
+    "reviewsCount": 144,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 6
+      },
+      {
+        "label": "XL",
+        "stock": 6
+      },
+      {
+        "label": "XXL",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Red Gym Tee",
@@ -2587,7 +7131,29 @@
     "description": "Men's gym tee for training and everyday sport.",
     "image": "images/sports/red-gym-tee-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 95
+    "reviewsCount": 95,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Olive Gym Tee",
@@ -2597,7 +7163,29 @@
     "description": "Men's gym tee for training and everyday sport.",
     "image": "images/sports/olive-gym-tee-5-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 100
+    "reviewsCount": 100,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Black Gym Tee",
@@ -2607,7 +7195,29 @@
     "description": "Men's gym tee for training and everyday sport.",
     "image": "images/sports/black-gym-tee-6-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 116
+    "reviewsCount": 116,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Red Training Shorts",
@@ -2617,7 +7227,29 @@
     "description": "Men's training shorts for training and everyday sport.",
     "image": "images/sports/red-training-shorts-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 98
+    "reviewsCount": 98,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Olive Training Shorts",
@@ -2627,7 +7259,29 @@
     "description": "Men's training shorts for training and everyday sport.",
     "image": "images/sports/olive-training-shorts-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 60
+    "reviewsCount": 60,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Olive Running Shoes",
@@ -2637,7 +7291,29 @@
     "description": "Men's running shoes for training and everyday sport.",
     "image": "images/sports/olive-running-shoes-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 79
+    "reviewsCount": 79,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Black Running Shoes",
@@ -2647,7 +7323,29 @@
     "description": "Men's running shoes for training and everyday sport.",
     "image": "images/sports/black-running-shoes-2-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 169
+    "reviewsCount": 169,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 9
+      },
+      {
+        "label": "M",
+        "stock": 8
+      },
+      {
+        "label": "L",
+        "stock": 8
+      },
+      {
+        "label": "XL",
+        "stock": 8
+      },
+      {
+        "label": "XXL",
+        "stock": 8
+      }
+    ]
   },
   {
     "name": "Grey Running Shoes",
@@ -2657,7 +7355,29 @@
     "description": "Men's running shoes for training and everyday sport.",
     "image": "images/sports/grey-running-shoes-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 28
+    "reviewsCount": 28,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Black Formal Belt",
@@ -2667,7 +7387,13 @@
     "description": "Men's formal belt, everyday fit and finish.",
     "image": "images/accessories/black-formal-belt-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 46
+    "reviewsCount": 46,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 26
+      }
+    ]
   },
   {
     "name": "Navy Formal Belt",
@@ -2677,7 +7403,13 @@
     "description": "Men's formal belt, everyday fit and finish.",
     "image": "images/accessories/navy-formal-belt-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 76
+    "reviewsCount": 76,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 41
+      }
+    ]
   },
   {
     "name": "Tan Formal Belt",
@@ -2687,7 +7419,13 @@
     "description": "Men's formal belt, everyday fit and finish.",
     "image": "images/accessories/tan-formal-belt-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 151
+    "reviewsCount": 151,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 22
+      }
+    ]
   },
   {
     "name": "Black Formal Belt",
@@ -2697,7 +7435,13 @@
     "description": "Men's formal belt, everyday fit and finish.",
     "image": "images/accessories/black-formal-belt-4-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 8
+    "reviewsCount": 8,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 20
+      }
+    ]
   },
   {
     "name": "Navy Formal Belt",
@@ -2707,7 +7451,13 @@
     "description": "Men's formal belt, everyday fit and finish.",
     "image": "images/accessories/navy-formal-belt-5-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 85
+    "reviewsCount": 85,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 14
+      }
+    ]
   },
   {
     "name": "Tan Formal Belt",
@@ -2717,7 +7467,13 @@
     "description": "Men's formal belt, everyday fit and finish.",
     "image": "images/accessories/tan-formal-belt-6-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 162
+    "reviewsCount": 162,
+    "sizes": [
+      {
+        "label": "One size",
+        "stock": 21
+      }
+    ]
   },
   {
     "name": "Black Gym Bag",
@@ -2727,7 +7483,29 @@
     "description": "Men's gym bag, everyday fit and finish.",
     "image": "images/sports/black-gym-bag-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 154
+    "reviewsCount": 154,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Navy Gym Bag",
@@ -2737,7 +7515,29 @@
     "description": "Men's gym bag, everyday fit and finish.",
     "image": "images/sports/navy-gym-bag-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 59
+    "reviewsCount": 59,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 7
+      },
+      {
+        "label": "L",
+        "stock": 6
+      },
+      {
+        "label": "XL",
+        "stock": 6
+      },
+      {
+        "label": "XXL",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Tan Gym Bag",
@@ -2747,7 +7547,29 @@
     "description": "Men's gym bag, everyday fit and finish.",
     "image": "images/sports/tan-gym-bag-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 36
+    "reviewsCount": 36,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 6
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Black Gym Bag",
@@ -2757,7 +7579,29 @@
     "description": "Men's gym bag, everyday fit and finish.",
     "image": "images/sports/black-gym-bag-4-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 40
+    "reviewsCount": 40,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Navy Gym Bag",
@@ -2767,7 +7611,29 @@
     "description": "Men's gym bag, everyday fit and finish.",
     "image": "images/sports/navy-gym-bag-5-u.jpg",
     "rating": 3.9,
-    "reviewsCount": 85
+    "reviewsCount": 85,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Tan Gym Bag",
@@ -2777,7 +7643,29 @@
     "description": "Men's gym bag, everyday fit and finish.",
     "image": "images/sports/tan-gym-bag-6-u.jpg",
     "rating": 3.8,
-    "reviewsCount": 151
+    "reviewsCount": 151,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 9
+      },
+      {
+        "label": "M",
+        "stock": 9
+      },
+      {
+        "label": "L",
+        "stock": 9
+      },
+      {
+        "label": "XL",
+        "stock": 9
+      },
+      {
+        "label": "XXL",
+        "stock": 8
+      }
+    ]
   },
   {
     "name": "Black Shaker",
@@ -2787,7 +7675,29 @@
     "description": "Men's shaker, everyday fit and finish.",
     "image": "images/sports/black-shaker-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 18
+    "reviewsCount": 18,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 7
+      },
+      {
+        "label": "L",
+        "stock": 6
+      },
+      {
+        "label": "XL",
+        "stock": 6
+      },
+      {
+        "label": "XXL",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Navy Shaker",
@@ -2797,7 +7707,29 @@
     "description": "Men's shaker, everyday fit and finish.",
     "image": "images/sports/navy-shaker-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 174
+    "reviewsCount": 174,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 6
+      },
+      {
+        "label": "XL",
+        "stock": 6
+      },
+      {
+        "label": "XXL",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Tan Shaker",
@@ -2807,7 +7739,29 @@
     "description": "Men's shaker, everyday fit and finish.",
     "image": "images/sports/tan-shaker-u.jpg",
     "rating": 3.8,
-    "reviewsCount": 172
+    "reviewsCount": 172,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 6
+      },
+      {
+        "label": "XL",
+        "stock": 6
+      },
+      {
+        "label": "XXL",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Black Shaker",
@@ -2817,7 +7771,29 @@
     "description": "Men's shaker, everyday fit and finish.",
     "image": "images/sports/black-shaker-4-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 25
+    "reviewsCount": 25,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 6
+      },
+      {
+        "label": "XL",
+        "stock": 6
+      },
+      {
+        "label": "XXL",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Navy Shaker",
@@ -2827,7 +7803,29 @@
     "description": "Men's shaker, everyday fit and finish.",
     "image": "images/sports/navy-shaker-5-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 106
+    "reviewsCount": 106,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Tan Shaker",
@@ -2837,7 +7835,29 @@
     "description": "Men's shaker, everyday fit and finish.",
     "image": "images/sports/tan-shaker-6-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 142
+    "reviewsCount": 142,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 8
+      },
+      {
+        "label": "M",
+        "stock": 8
+      },
+      {
+        "label": "L",
+        "stock": 8
+      },
+      {
+        "label": "XL",
+        "stock": 8
+      },
+      {
+        "label": "XXL",
+        "stock": 7
+      }
+    ]
   },
   {
     "name": "Black Lifting Straps",
@@ -2847,7 +7867,29 @@
     "description": "Men's lifting straps, everyday fit and finish.",
     "image": "images/sports/black-lifting-straps-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 86
+    "reviewsCount": 86,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Navy Lifting Straps",
@@ -2857,7 +7899,29 @@
     "description": "Men's lifting straps, everyday fit and finish.",
     "image": "images/sports/navy-lifting-straps-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 14
+    "reviewsCount": 14,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Tan Lifting Straps",
@@ -2867,7 +7931,29 @@
     "description": "Men's lifting straps, everyday fit and finish.",
     "image": "images/sports/tan-lifting-straps-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 36
+    "reviewsCount": 36,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Black Lifting Straps",
@@ -2877,7 +7963,29 @@
     "description": "Men's lifting straps, everyday fit and finish.",
     "image": "images/sports/black-lifting-straps-4-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 111
+    "reviewsCount": 111,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Tan Gym Gloves",
@@ -2887,7 +7995,29 @@
     "description": "Men's gym gloves, everyday fit and finish.",
     "image": "images/sports/tan-gym-gloves-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 65
+    "reviewsCount": 65,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Black Gym Gloves",
@@ -2897,7 +8027,29 @@
     "description": "Men's gym gloves, everyday fit and finish.",
     "image": "images/sports/black-gym-gloves-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 121
+    "reviewsCount": 121,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 7
+      },
+      {
+        "label": "L",
+        "stock": 6
+      },
+      {
+        "label": "XL",
+        "stock": 6
+      },
+      {
+        "label": "XXL",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Navy Gym Gloves",
@@ -2907,7 +8059,29 @@
     "description": "Men's gym gloves, everyday fit and finish.",
     "image": "images/sports/navy-gym-gloves-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 25
+    "reviewsCount": 25,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 6
+      },
+      {
+        "label": "XL",
+        "stock": 6
+      },
+      {
+        "label": "XXL",
+        "stock": 6
+      }
+    ]
   },
   {
     "name": "Tan Gym Gloves",
@@ -2917,7 +8091,29 @@
     "description": "Men's gym gloves, everyday fit and finish.",
     "image": "images/sports/tan-gym-gloves-4-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 179
+    "reviewsCount": 179,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Premium Suit Look 1",
@@ -2927,7 +8123,29 @@
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-1-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 111
+    "reviewsCount": 111,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Premium Suit Look 2",
@@ -2937,7 +8155,29 @@
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-2-u.jpg",
     "rating": 4.0,
-    "reviewsCount": 147
+    "reviewsCount": 147,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Premium Suit Look 3",
@@ -2947,7 +8187,29 @@
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-3-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 24
+    "reviewsCount": 24,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Premium Suit Look 4",
@@ -2957,7 +8219,29 @@
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-4-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 32
+    "reviewsCount": 32,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Premium Suit Look 5",
@@ -2967,7 +8251,29 @@
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-5-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 71
+    "reviewsCount": 71,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Premium Suit Look 6",
@@ -2977,7 +8283,29 @@
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-6-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 25
+    "reviewsCount": 25,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Premium Suit Look 7",
@@ -2987,7 +8315,29 @@
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-7-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 67
+    "reviewsCount": 67,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Premium Suit Look 8",
@@ -2997,7 +8347,29 @@
     "description": "Men's suit look, tailored fit.",
     "image": "images/suits/full-suit-8-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 25
+    "reviewsCount": 25,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Formal Suit Look 9",
@@ -3007,7 +8379,29 @@
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-9-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 78
+    "reviewsCount": 78,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Formal Suit Look 10",
@@ -3017,7 +8411,29 @@
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-10-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 183
+    "reviewsCount": 183,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Formal Suit Look 11",
@@ -3027,7 +8443,29 @@
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-11-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 128
+    "reviewsCount": 128,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Formal Suit Look 12",
@@ -3037,7 +8475,29 @@
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-12-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 151
+    "reviewsCount": 151,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Formal Suit Look 13",
@@ -3047,7 +8507,29 @@
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-13-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 196
+    "reviewsCount": 196,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Formal Suit Look 14",
@@ -3057,7 +8539,29 @@
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-14-u.jpg",
     "rating": 4.2,
-    "reviewsCount": 125
+    "reviewsCount": 125,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Formal Suit Look 15",
@@ -3067,7 +8571,29 @@
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-15-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 53
+    "reviewsCount": 53,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 6
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Formal Suit Look 16",
@@ -3077,7 +8603,29 @@
     "description": "Men's formal suit look, tailored fit.",
     "image": "images/suits/full-suit-16-u.jpg",
     "rating": 4.1,
-    "reviewsCount": 43
+    "reviewsCount": 43,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Premium Blazer Look",
@@ -3087,7 +8635,29 @@
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/jackets/premium-look-1-u.jpg",
     "rating": 4.9,
-    "reviewsCount": 239
+    "reviewsCount": 239,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Premium Leather Jacket Look",
@@ -3097,7 +8667,29 @@
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/jackets/premium-look-2-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 238
+    "reviewsCount": 238,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Premium Tuxedo Look",
@@ -3107,7 +8699,29 @@
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/suits/full-suit-17-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 151
+    "reviewsCount": 151,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Premium Evening Suit Look",
@@ -3117,7 +8731,29 @@
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/suits/full-suit-18-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 223
+    "reviewsCount": 223,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Premium Polo Shirt Look",
@@ -3127,7 +8763,29 @@
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/shirts/premium-look-5-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 97
+    "reviewsCount": 97,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Premium Tweed Blazer Look",
@@ -3137,7 +8795,29 @@
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/jackets/premium-look-6-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 227
+    "reviewsCount": 227,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 2
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Premium Layered Look",
@@ -3147,7 +8827,29 @@
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/jackets/premium-look-7-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 121
+    "reviewsCount": 121,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 1
+      },
+      {
+        "label": "M",
+        "stock": 1
+      },
+      {
+        "label": "L",
+        "stock": 1
+      },
+      {
+        "label": "XL",
+        "stock": 1
+      },
+      {
+        "label": "XXL",
+        "stock": 1
+      }
+    ]
   },
   {
     "name": "Premium Classic Suit Look",
@@ -3157,7 +8859,29 @@
     "description": "Premium branded look, refined tailoring and fabric.",
     "image": "images/suits/full-suit-19-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 177
+    "reviewsCount": 177,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Technical Bomber Jacket",
@@ -3167,7 +8891,29 @@
     "description": "Technical Bomber Jacket, premium menswear finish.",
     "image": "images/jackets/zara-1-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 30
+    "reviewsCount": 30,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 6
+      },
+      {
+        "label": "M",
+        "stock": 6
+      },
+      {
+        "label": "L",
+        "stock": 6
+      },
+      {
+        "label": "XL",
+        "stock": 5
+      },
+      {
+        "label": "XXL",
+        "stock": 5
+      }
+    ]
   },
   {
     "name": "Wool Leather Collar Jacket",
@@ -3177,7 +8923,29 @@
     "description": "Wool Leather Collar Jacket, premium menswear finish.",
     "image": "images/jackets/zara-2-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 39
+    "reviewsCount": 39,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Basic Loose Jogger Trousers",
@@ -3187,7 +8955,29 @@
     "description": "Basic Loose Jogger Trousers, premium menswear finish.",
     "image": "images/trousers/zara-3-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 8
+    "reviewsCount": 8,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 3
+      },
+      {
+        "label": "32",
+        "stock": 3
+      },
+      {
+        "label": "34",
+        "stock": 3
+      },
+      {
+        "label": "36",
+        "stock": 3
+      },
+      {
+        "label": "38",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Basic Slim Fit Jeans",
@@ -3197,7 +8987,29 @@
     "description": "Basic Slim Fit Jeans, premium menswear finish.",
     "image": "images/trousers/zara-4-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 10
+    "reviewsCount": 10,
+    "sizes": [
+      {
+        "label": "30",
+        "stock": 8
+      },
+      {
+        "label": "32",
+        "stock": 8
+      },
+      {
+        "label": "34",
+        "stock": 8
+      },
+      {
+        "label": "36",
+        "stock": 8
+      },
+      {
+        "label": "38",
+        "stock": 8
+      }
+    ]
   },
   {
     "name": "Double Breasted Suit Blazer",
@@ -3207,7 +9019,29 @@
     "description": "Double Breasted Suit Blazer, premium menswear finish.",
     "image": "images/suits/zara-5-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 20
+    "reviewsCount": 20,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 7
+      },
+      {
+        "label": "L",
+        "stock": 7
+      },
+      {
+        "label": "XL",
+        "stock": 7
+      },
+      {
+        "label": "XXL",
+        "stock": 7
+      }
+    ]
   },
   {
     "name": "Pinstripe Suit Blazer",
@@ -3217,7 +9051,29 @@
     "description": "Pinstripe Suit Blazer, premium menswear finish.",
     "image": "images/suits/zara-6-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 8
+    "reviewsCount": 8,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Wool Belted Coat",
@@ -3227,7 +9083,29 @@
     "description": "Wool Belted Coat, premium menswear finish.",
     "image": "images/jackets/zara-7-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 45
+    "reviewsCount": 45,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Technical Parka Hoodie",
@@ -3237,7 +9115,29 @@
     "description": "Technical Parka Hoodie, premium menswear finish.",
     "image": "images/jackets/zara-8-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 30
+    "reviewsCount": 30,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Technical Training T-Shirt",
@@ -3247,7 +9147,29 @@
     "description": "Technical Training T-Shirt, premium menswear finish.",
     "image": "images/t-shirts/zara-9-u.jpg",
     "rating": 5.0,
-    "reviewsCount": 7
+    "reviewsCount": 7,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 2
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Basic Medium Weight T-Shirt",
@@ -3257,7 +9179,29 @@
     "description": "Basic Medium Weight T-Shirt, premium menswear finish.",
     "image": "images/t-shirts/zara-10-u.jpg",
     "rating": 4.4,
-    "reviewsCount": 14
+    "reviewsCount": 14,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Dynamic Slim Suit Blazer",
@@ -3267,7 +9211,29 @@
     "description": "Dynamic Slim Suit Blazer, premium menswear finish.",
     "image": "images/suits/zara-11-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 40
+    "reviewsCount": 40,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 3
+      },
+      {
+        "label": "XL",
+        "stock": 3
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Faux Fur Bomber Jacket",
@@ -3277,7 +9243,29 @@
     "description": "Faux Fur Bomber Jacket, premium menswear finish.",
     "image": "images/jackets/zara-12-u.jpg",
     "rating": 4.3,
-    "reviewsCount": 41
+    "reviewsCount": 41,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 3
+      }
+    ]
   },
   {
     "name": "Satin Padded Jacket",
@@ -3287,7 +9275,29 @@
     "description": "Satin Padded Jacket, premium menswear finish.",
     "image": "images/jackets/zara-13-u.jpg",
     "rating": 4.5,
-    "reviewsCount": 40
+    "reviewsCount": 40,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 4
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Leather Effect Jacket",
@@ -3297,7 +9307,29 @@
     "description": "Leather Effect Jacket, premium menswear finish.",
     "image": "images/jackets/zara-14-u.jpg",
     "rating": 4.7,
-    "reviewsCount": 44
+    "reviewsCount": 44,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "label": "M",
+        "stock": 3
+      },
+      {
+        "label": "L",
+        "stock": 2
+      },
+      {
+        "label": "XL",
+        "stock": 2
+      },
+      {
+        "label": "XXL",
+        "stock": 2
+      }
+    ]
   },
   {
     "name": "Cropped Denim Jacket",
@@ -3307,7 +9339,29 @@
     "description": "Cropped Denim Jacket, premium menswear finish.",
     "image": "images/jackets/zara-15-u.jpg",
     "rating": 4.6,
-    "reviewsCount": 39
+    "reviewsCount": 39,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 5
+      },
+      {
+        "label": "M",
+        "stock": 4
+      },
+      {
+        "label": "L",
+        "stock": 4
+      },
+      {
+        "label": "XL",
+        "stock": 4
+      },
+      {
+        "label": "XXL",
+        "stock": 4
+      }
+    ]
   },
   {
     "name": "Wool Regular Jumper",
@@ -3317,6 +9371,28 @@
     "description": "Wool Regular Jumper, premium menswear finish.",
     "image": "images/hoodies/zara-16-u.jpg",
     "rating": 4.8,
-    "reviewsCount": 34
+    "reviewsCount": 34,
+    "sizes": [
+      {
+        "label": "S",
+        "stock": 7
+      },
+      {
+        "label": "M",
+        "stock": 7
+      },
+      {
+        "label": "L",
+        "stock": 7
+      },
+      {
+        "label": "XL",
+        "stock": 7
+      },
+      {
+        "label": "XXL",
+        "stock": 7
+      }
+    ]
   }
 ]

@@ -1,16 +1,21 @@
 {
-  "name": "store-products",
+  "name": "fix-prep",
   "version": "1.0.0",
-  "description": "Store products management website with MongoDB Add Update Delete operations",
+  "description": "Menswear store. Node/Express/Mongoose, static frontend in public/. Env: MONGO_URI, ADMIN_USERNAME, ADMIN_PASSWORD, SESSION_SECRET (required in production). Run: npm install && npm start. Seed: admin dashboard > Load sample stock.",
   "main": "backend.js",
   "scripts": {
     "start": "node backend.js",
-    "dev": "nodemon backend.js"
+    "test": "node --test tests/agreed.test.js"
   },
+  "keywords": [],
+  "author": "",
   "license": "ISC",
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "mongoose": "^9.13.6"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

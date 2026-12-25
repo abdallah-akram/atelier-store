@@ -64,6 +64,7 @@ const $ = (id) => document.getElementById(id);
 
 function toast(msg) {
   const t = $("toast");
+  if (!t) { console.log(msg); return; }
   t.textContent = msg;
   t.className = "toast show";
   setTimeout(() => (t.className = "toast"), 2700);
@@ -158,24 +159,60 @@ const imgSrc = (p) =>
     : p.startsWith("data:") || p.startsWith("http")
       ? p
       : imgPrefix + p;
+const selectedSizes = {};
+const suggestedLabels = (p) => {
+  if (["Bags", "Accessories", "Watches", "Ties"].includes(p.category)) return ["One size"];
+  if (p.category === "Shoes") return ["40","41","42","43","44","45"];
+  if (p.category === "Trousers") return ["30","32","34","36","38"];
+  if (["Shirts","T-Shirts","Hoodies","Jackets","Suits","Sports","Formal","Semi Formal","Casual"].includes(p.category)) return ["S","M","L","XL","XXL"];
+  const t = (p.category + " " + p.name).toLowerCase();
+  if (/watch|bag|\btie\b|\bbelt\b|sunglasses|\bcap\b|accessories/.test(t)) return ["One size"];
+  if (/shoe|running|loafer|oxford|derby|sneaker/.test(t)) return ["40","41","42","43","44","45"];
+  if (/trouser|jeans|pants|shorts/.test(t)) return ["30","32","34","36","38"];
+  return ["S","M","L","XL","XXL"];
+};
+const productSizes = (p) =>
+  Array.isArray(p.sizes) && p.sizes.length
+    ? p.sizes
+    : suggestedLabels(p).map((label) => ({ label, available: Number(p.stock) > 0, stock: p.stock }));
+const productInStock = (p) =>
+  typeof p.inStock === "boolean" ? p.inStock : productSizes(p).some((x) => x.available || Number(x.stock) > 0);
+function selectSize(id, label, btn) {
+  selectedSizes[id] = label;
+  const card = btn.closest(".product");
+  card.querySelectorAll(".size-circle").forEach((b) => {
+    b.classList.toggle("selected", b.dataset.size === label);
+    b.setAttribute("aria-pressed", b.dataset.size === label ? "true" : "false");
+  });
+  const add = card.querySelector(".pbtn.add");
+  if (add) add.disabled = false;
+}
 function productCard(p, i) {
+  const sizes = productSizes(p);
+  const inStock = productInStock(p);
+  const stockText = !inStock ? "Out of stock" : p.lowStock ? "Low stock" : typeof p.stock === "number" ? p.stock + " in stock" : "In stock";
   return `
     <article class="product" style="animation-delay:${Math.min(i, 12) * 40}ms">
       <div class="cover">
-        <a href="product.html?id=${p._id}"><img src="${esc(imgSrc(p.image))}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src=imgPrefix+'images/preview-placeholder2.jpg'" />
-        <span class="cat">${esc(p.category)}</span><span class="rate">${p.rating ? starSvg + p.rating + (p.reviewsCount ? " (" + p.reviewsCount + ")" : "") : "No ratings yet"}</span>
+        <a href="product.html?id=${esc(p._id)}"><img src="${esc(imgSrc(p.image))}" alt="${esc(p.name)}" width="640" height="800" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=imgPrefix+'images/preview-placeholder2.jpg'" /></a>
+        <span class="cat">${esc(p.category)}</span><span class="rate">${p.rating ? starSvg + esc(p.rating) + " (" + esc(p.reviewsCount || 0) + " reviews)" : "No ratings yet"}</span>
       </div>
       <div class="pbody">
-        <div class="pname"><a href="product.html?id=${p._id}" style="color:inherit;text-decoration:none">${esc(p.name)}</a></div>
+        <div class="pname"><a href="product.html?id=${esc(p._id)}" style="color:inherit;text-decoration:none">${esc(p.name)}</a></div>
         <div class="pdesc">${esc(p.description || "Men's essential from our store.")}</div>
         <div class="prow"><span class="price">${Number(p.price).toLocaleString()} <small>EGP</small></span>
-        <span class="stock ${p.stock <= 5 ? "low" : ""}">${p.stock === 0 ? "Out of stock" : p.stock <= 5 ? "Only " + p.stock + " left" : p.stock + " in stock"}</span></div>
-        <div class="stockbar"><div class="${p.stock <= 5 ? "low" : ""}" style="width:${Math.min(p.stock * 2, 100)}%"></div></div>
-        <div class="pactions">
-          ${["Watches","Accessories","Bags","Ties"].includes(p.category) ? "" : `<select class="size-select" id="size-${p._id}" aria-label="Size">${(p.category==="Shoes"||/Shoe|Sneaker|Runner|Loafer|Oxford|Derby/.test(p.name)) ? [40,41,42,43,44,45].map(s=>`<option${s===42?" selected":""}>${s}</option>`).join("") : p.category==="Trousers" ? [30,32,34,36,38].map(s=>`<option${s===32?" selected":""}>${s}</option>`).join("") : ["S","M","L","XL","XXL"].map(s=>`<option${s==="M"?" selected":""}>${s}</option>`).join("")}</select>`}
-          <button class="pbtn add" ${p.stock === 0 ? "disabled" : ""} onclick="addToCart('${p._id}')">${bagSvg}Add to cart</button>
-          ${isAdmin ? `<button class="pbtn edit" onclick="editProduct('${p._id}')">Update</button><button class="pbtn del" onclick="askDelete('${p._id}')">${trashSvg}</button>` : ""}
+        <span class="stock ${p.lowStock ? "low" : ""}">${stockText}</span></div>
+        <div class="size-circles" role="group" aria-label="Choose a size">
+          ${sizes.map((x) => {
+            const available = x.available !== false && (x.stock === undefined || Number(x.stock) > 0);
+            return `<button type="button" class="size-circle${x.label === "One size" ? " one-size" : ""}" data-size="${esc(x.label)}" aria-pressed="false" ${available ? "" : "disabled"} onclick="selectSize('${esc(p._id)}','${esc(x.label)}',this)">${esc(x.label)}</button>`;
+          }).join("")}
         </div>
+        <div class="pactions">
+          <button class="pbtn add" disabled onclick="addToCart('${esc(p._id)}')">${bagSvg}Add to cart</button>
+          ${isAdmin ? `<button class="pbtn edit" onclick="editProduct('${esc(p._id)}')">Update</button><button class="pbtn del" onclick="askDelete('${esc(p._id)}')">${trashSvg}</button>` : ""}
+        </div>
+        <div class="size-hint">${inStock ? "Choose a size first" : "Out of stock"}</div>
       </div>
     </article>`;
 }
@@ -255,8 +292,9 @@ function renderProducts() {
     items.length
       ? `<section class="cat-section"><div class="cat-head"><h3>${esc(cat)}</h3><span>${items.length} products</span></div><div class="products">${items.map(productCard).join("")}</div></section>`
       : "";
-  const hc = document.getElementById("heroCount"); if (hc) hc.textContent = allProducts.length;
+  const hc = document.getElementById("heroCount");
   if ($("search").value || $("sort").value.startsWith("price")) {
+    if (hc) hc.textContent = allProducts.length;
     $("productsGrid").innerHTML =
       `<div class="products">${allProducts.map(productCard).join("")}</div>`;
     return;
@@ -272,6 +310,7 @@ function renderProducts() {
     ].includes(activeCategory)
   ) {
     const items = allProducts.filter((p) => styleOf(p) === activeCategory);
+    if (hc) hc.textContent = items.length;
     const subs = sortSubs([...new Set(items.map(subType))]);
     $("productsGrid").innerHTML = subs
       .map((cat) =>
@@ -284,6 +323,7 @@ function renderProducts() {
     return;
   }
   if (activeCategory !== "All") {
+    if (hc) hc.textContent = allProducts.length;
     $("productsGrid").innerHTML = section(activeCategory, allProducts);
     return;
   }
@@ -314,7 +354,9 @@ function renderProducts() {
     .join("");
 }
 
-async function loadProducts() {
+let loadingProducts=false;
+async function loadProducts() { if(loadingProducts) return; loadingProducts=true; try{ return await loadProductsInner(); } finally { loadingProducts=false; } }
+async function loadProductsInner() {
   const q = new URLSearchParams({
     search: $("search").value,
     category: [
@@ -337,7 +379,7 @@ async function loadStats() {
   if (!$("chart")) {
     const q = new URLSearchParams({ category: "All" });
     const all = await (await fetch("/api/products?" + q)).json();
-    $("heroCount").textContent = allProducts.length;
+    $("heroCount").textContent = all.length;
     return;
   }
   const s = await (await fetch("/api/stats")).json();
@@ -358,14 +400,14 @@ async function loadStats() {
         )
         .join("")
     : '<p class="muted">No data yet — add products to see the chart.</p>';
-  const orders = await (await fetch("/api/orders")).json();
+  const ordersData = await (await fetch("/api/orders?limit=5")).json(); const orders = Array.isArray(ordersData) ? ordersData : ordersData.orders || [];
   $("recentOrders").innerHTML = orders.length
     ? orders.slice(0, 5).map((o) =>
         `<a class="order-line" href="/admin/orders.html" style="text-decoration:none;color:inherit;cursor:pointer">
           <span><strong>#${String(o._id).slice(-6).toUpperCase()}</strong> · ${esc(o.customer?.name || "Customer")}<br>
           <small>${o.items.reduce((a, i) => a + i.quantity, 0)} item(s) · ${new Date(o.createdAt).toLocaleDateString()}</small></span>
           <span style="text-align:right"><strong>${fmt(o.total)}</strong><br>
-          <small style="text-transform:capitalize;font-weight:700;color:${{pending:"#b8860b",shipped:"#2563eb",delivered:"#2e7d32",cancelled:"#b4552d"}[o.status]}">${esc(o.status)}</small></span>
+          <small style="text-transform:capitalize;font-weight:700;color:${{pending:"#b8860b",preparing:"#7c5cbf",shipped:"#2563eb",delivered:"#2e7d32",cancelled:"#b4552d"}[o.status]}">${esc(o.status)}</small></span>
         </a>`).join("") +
       `<a href="/admin/orders.html" style="display:block;text-align:center;margin-top:14px;font-weight:700;color:#b4552d;text-decoration:none">View all orders →</a>`
     : '<p class="muted">No orders yet.</p>';
@@ -378,11 +420,11 @@ async function refresh() {
 
 // ---------- Search / Sort ----------
 let searchTimer;
-$("search").addEventListener("input", () => {
+$("search")?.addEventListener("input", () => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(loadProducts, 250);
 });
-$("search").addEventListener("keydown", (e) => {
+$("search")?.addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
     e.preventDefault();
     loadProducts();
@@ -391,14 +433,14 @@ $("search").addEventListener("keydown", (e) => {
       .scrollIntoView({ behavior: "smooth" });
   }
 });
-$("navSearch").addEventListener("click", (e) => {
+$("navSearch")?.addEventListener("click", (e) => {
   if (e.target.id !== "search") $("search").focus();
   if ($("search").value)
     document
       .getElementById("productsSection")
       .scrollIntoView({ behavior: "smooth" });
 });
-$("sort").addEventListener("change", loadProducts);
+$("sort")?.addEventListener("change", loadProducts);
 
 // ---------- Live preview ----------
 function updatePreview() {
@@ -422,6 +464,26 @@ function stopEditing() {
 }
 if ($("cancelBtn")) $("cancelBtn").onclick = stopEditing;
 
+if ($("productForm") && !$("sizes")) {
+  const wrap = document.createElement("label");
+  wrap.innerHTML = 'Sizes and stock per size <textarea id="sizes" rows="3" placeholder="S: 2, M: 5, L: 3" style="width:100%"></textarea><small>Suggested sizes are filled by category; edit labels/stock per product. Total stock is derived.</small>';
+  $("productForm").appendChild(wrap);
+  const suggest = () => {
+    if ($("sizes").value.trim()) return;
+    const labels = suggestedLabels({ category: $("category").value, name: $("name").value });
+    $("sizes").value = labels.map((label) => label + ": 0").join(", ");
+  };
+  $("category").addEventListener("change", () => { $("sizes").value = ""; suggest(); });
+  suggest();
+}
+const parseSizesInput = () => {
+  const raw = $("sizes") ? $("sizes").value.trim() : "";
+  if (!raw) return undefined;
+  return raw.split(/[,\n]/).map((part) => {
+    const [label, stock] = part.split(":").map((x) => x.trim());
+    return { label, stock: Number(stock) };
+  }).filter((x) => x.label);
+};
 if ($("productForm"))
   $("productForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -431,22 +493,20 @@ if ($("productForm"))
       price: Number($("price").value),
       category: $("category").value,
       stock: Number($("stock").value),
+      sizes: parseSizesInput(),
       image: $("image").value,
     };
-    if (editingId) {
-      await fetch("/api/products/" + editingId, {
-        method: "PUT",
+    try {
+      const res = await fetch(editingId ? "/api/products/" + editingId : "/api/products", {
+        method: editingId ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      toast("Product updated");
-    } else {
-      await fetch("/api/products", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      toast("Product added to the store");
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) return toast(result.error || "Could not save the product");
+      toast(editingId ? "Product updated" : "Product added to the store");
+    } catch {
+      return toast("Could not save the product. Check your connection and try again.");
     }
     stopEditing();
     refresh();
@@ -463,7 +523,8 @@ function editProduct(id) {
   $("description").value = p.description || "";
   $("price").value = p.price;
   $("category").value = p.category;
-  $("stock").value = p.stock;
+  $("stock").value = typeof p.stock === "number" ? p.stock : "";
+  if ($("sizes")) $("sizes").value = productSizes(p).map((x) => x.label + ": " + (x.stock ?? 0)).join(", ");
   $("image").value = p.image || "";
   $("formTitle").textContent = "Update Product";
   $("submitBtn").textContent = "Save changes";
@@ -484,8 +545,8 @@ function askDelete(id) {
     '"' + p.name + '" will be removed from the store.';
   $("modalOverlay").classList.add("open");
 }
-$("modalCancel").onclick = () => $("modalOverlay").classList.remove("open");
-$("modalConfirm").onclick = async () => {
+if($("modalCancel"))$("modalCancel").onclick = () => $("modalOverlay").classList.remove("open");
+if($("modalConfirm"))$("modalConfirm").onclick = async () => {
   const res = await fetch("/api/products/" + deleteId, { method: "DELETE" });
   $("modalOverlay").classList.remove("open");
   toast(res.ok ? "Product deleted" : "Could not delete the product");
@@ -533,6 +594,7 @@ const cartShipping = () => {
 };
 function renderCart() {
   saveCart();
+  if (!$("cartItems") || !$("cartCount") || !$("cartTotal")) return;
   $("cartCount").textContent = cart.reduce((a, i) => a + i.quantity, 0);
   const subtotal = cartSubtotal();
   const fee = cartShipping();
@@ -545,38 +607,47 @@ function renderCart() {
     ? cart
         .map(
           (i) => `<div class="cart-item"><img src="${esc(imgSrc(i.image))}" alt="" />
-        <div><div class="ci-name">${esc(i.name)}</div><div class="ci-price">${fmt(i.price)}</div></div>
-        <div class="qty"><button onclick="changeQty('${i._id}',-1)">−</button><strong>${i.quantity}</strong><button onclick="changeQty('${i._id}',1)">+</button></div></div>`,
+        <div><div class="ci-name">${esc(i.name)}</div><div class="ci-size">Size: ${esc(i.size || "One size")}</div><div class="ci-price">${fmt(i.price)}</div></div>
+        <div class="qty"><button onclick="changeQty('${esc(i._id)}',-1,'${esc(i.size||"")}')">−</button><strong>${i.quantity}</strong><button onclick="changeQty('${esc(i._id)}',1,'${esc(i.size||"")}')">+</button></div></div>`,
         )
         .join("")
     : '<p class="muted" style="text-align:center;padding:30px 0">Your cart is empty.</p>';
 }
-function addToCart(id) { const sizeEl=document.getElementById('size-'+id); const size=sizeEl?sizeEl.value:'';
+function addToCart(id) {
   const p = allProducts.find((x) => x._id === id);
-  const item = cart.find((x) => x._id === id && (x.size||"") === size);
+  const size = selectedSizes[id] || "";
+  if (!p || !size) return toast("Choose a size first");
+  const sizeInfo = productSizes(p).find((x) => x.label === size);
+  if (!sizeInfo || sizeInfo.available === false || Number(sizeInfo.stock) === 0)
+    return toast("That size is out of stock");
+  const item = cart.find((x) => x._id === id && (x.size || "") === size);
   if (item) {
-    if (item.quantity >= p.stock) return toast("No more stock available");
+    if (typeof sizeInfo.stock === "number" && item.quantity >= sizeInfo.stock)
+      return toast("No more stock available for this size");
     item.quantity++;
   } else cart.push({ ...p, size, quantity: 1 });
   renderCart();
-  toast("Added to cart: " + p.name);
+  toast("Added to cart: " + p.name + " (" + size + ")");
 }
-function changeQty(id, delta) {
-  const item = cart.find((x) => x._id === id && (x.size||"") === size);
+function changeQty(id, delta, size) {
+  const item = cart.find((x) => x._id === id && (x.size || "") === (size || ""));
+  if (!item) return;
   item.quantity += delta;
-  if (item.quantity <= 0) cart = cart.filter((x) => x._id !== id);
+  if (item.quantity <= 0)
+    cart = cart.filter((x) => !(x._id === id && (x.size || "") === (size || "")));
   renderCart();
 }
 function openCart(open) {
   $("cartDrawer").classList.toggle("open", open);
   $("drawerOverlay").classList.toggle("open", open);
 }
-$("cartBtn").onclick = () => openCart(true);
-$("closeCart").onclick = () => openCart(false);
-$("drawerOverlay").onclick = () => openCart(false);
+if($("cartBtn"))$("cartBtn").onclick = () => openCart(true);
+if($("closeCart"))$("closeCart").onclick = () => openCart(false);
+if($("drawerOverlay"))$("drawerOverlay").onclick = () => openCart(false);
 
-$("checkoutBtn").onclick = async () => {
+if($("checkoutBtn"))$("checkoutBtn").onclick = async () => {
   if (!cart.length) return toast("Your cart is empty");
+  if (cart.some((i) => !i.size)) return toast("Choose a size for every item");
   const delivery = {
     name: $("deliveryName").value.trim(),
     phone: $("deliveryPhone").value.trim(),
@@ -593,17 +664,30 @@ $("checkoutBtn").onclick = async () => {
       return toast("Please fill in all required delivery details");
     }
   }
+  const paymentSelect = document.getElementById("paymentMethod");
+  if (!paymentSelect || !["Cash on delivery", "InstaPay", "Vodafone Cash"].includes(paymentSelect.value))
+    return toast("Choose a payment method");
+  // One idempotency key per checkout attempt, kept across retries so a
+  // lost response resumes the same order instead of ordering twice.
+  let checkoutKey = sessionStorage.getItem("checkoutKey");
+  if (!checkoutKey) {
+    checkoutKey = (crypto.randomUUID ? crypto.randomUUID()
+      : "ck-" + Date.now() + "-" + Math.random().toString(36).slice(2));
+    sessionStorage.setItem("checkoutKey", checkoutKey);
+  }
   const res = await fetch("/api/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       items: cart.map((i) => ({ productId: i._id, quantity: i.quantity, size: i.size || "" })),
-      paymentMethod: (document.getElementById("paymentMethod")||{}).value || "Cash on delivery",
+      paymentMethod: paymentSelect.value,
       delivery,
+      checkoutKey,
     }),
   });
   const data = await res.json();
   if (!res.ok) return toast(data.error);
+  sessionStorage.removeItem("checkoutKey");
   cart = [];
   // Clear delivery details after the order is placed
   try {
@@ -615,8 +699,7 @@ $("checkoutBtn").onclick = async () => {
     if ($(id)) $(id).value = "";
   renderCart();
   openCart(false);
-  toast("Order #" + String(data._id).slice(-6).toUpperCase() + " placed — " + fmt(data.total) + " · " + (data.paymentMethod||"Cash on delivery")); sessionStorage.setItem("lastOrder", JSON.stringify({id:String(data._id).slice(-6).toUpperCase(), total:data.total}));
-  showRatingCard();
+  toast("Order #" + String(data._id).slice(-6).toUpperCase() + " placed — " + fmt(data.total) + " · " + (data.paymentMethod||"Cash on delivery")); sessionStorage.setItem("lastOrder", JSON.stringify({id:String(data._id), total:data.total, paymentMethod:(data.paymentMethod||"Cash on delivery")})); sessionStorage.setItem("pendingRating", "1"); setTimeout(()=>location.href=(location.pathname.includes("/admin/")?"../payment.html":"payment.html"),700);
   refresh();
 };
 
@@ -646,11 +729,27 @@ $("checkoutBtn").onclick = async () => {
       <input id="deliveryAddress" placeholder="Address (street, building, apartment) *" autocomplete="street-address" required />
       <select id="deliveryCity" required><option>Cairo</option><option>Giza</option><option>Qalyubia</option><option>Alexandria</option><option>Beheira</option><option>Dakahlia</option><option>Damietta</option><option>Gharbia</option><option>Kafr El Sheikh</option><option>Monufia</option><option>Sharqia</option><option>Ismailia</option><option>Port Said</option><option>Suez</option><option>Faiyum</option><option>Beni Suef</option><option>Minya</option><option>Asyut</option><option>Sohag</option><option>Qena</option><option>Luxor</option><option>Aswan</option><option>Red Sea</option><option>North Sinai</option><option>South Sinai</option><option>Matrouh</option><option>New Valley</option></select>
       <input id="deliveryNotes" placeholder="Notes (optional)" />
+      <label style="display:block;font-weight:700;color:#b4552d;margin:10px 0">Payment method
+        <select id="paymentMethod" style="width:100%;padding:11px;border:1px solid #e4d8c4;border-radius:10px;margin-top:6px">
+          <option value="Cash on delivery">Cash on delivery</option>
+          <option value="InstaPay">InstaPay</option>
+          <option value="Vodafone Cash">Vodafone Cash</option>
+        </select>
+        <span id="paymentHint" style="display:block;font-weight:400;color:#6f6152;margin-top:8px"></span>
+      </label>
       <div class="cart-line"><span>Subtotal</span><strong id="cartSubtotal">0 EGP</strong></div>
       <div class="cart-line"><span>Shipping</span><strong id="cartShipping">0 EGP</strong></div>
       <p class="muted ship-note">Free shipping on orders over 5,000 EGP.</p>`;
     const total = drawer.querySelector(".cart-total");
     drawer.insertBefore(form, total);
+    const paySelect = $("paymentMethod"), payHint = $("paymentHint");
+    const updatePayHint = () => {
+      payHint.textContent = paySelect.value === "Cash on delivery"
+        ? "Pay in cash when your order arrives. Delivery 2-5 days across Egypt."
+        : "Send the total to " + paySelect.value + " 01024890864 after placing the order, then send the receipt on WhatsApp. Your payment choice is saved with the order.";
+    };
+    paySelect.addEventListener("change", updatePayHint);
+    updatePayHint();
     $("deliveryCity").addEventListener("change", renderCart);
     try { localStorage.removeItem("atelier-delivery"); } catch {}
     // Keep delivery details across refresh and drawer close/open
@@ -680,7 +779,7 @@ $("checkoutBtn").onclick = async () => {
           av.title = "My profile";
           av.style.cssText = "margin-left:14px;margin-right:-8px;width:34px;height:34px;border-radius:50%;background:#b4552d;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;overflow:hidden;flex:none;text-decoration:none";
           av.innerHTML = user.avatar
-            ? `<img src="${user.avatar}" style="width:100%;height:100%;object-fit:cover">`
+            ? `<img src="${esc(user.avatar)}" alt="" style="width:100%;height:100%;object-fit:cover">`
             : esc(user.name.trim()[0].toUpperCase());
           const brand = document.querySelector(".brand");
           const nameLink = document.createElement("a");
@@ -726,7 +825,7 @@ $("checkoutBtn").onclick = async () => {
         const own = readCart(cartKey);
         // Merge the guest cart into the account cart so nothing is lost
         for (const item of cart) {
-          const existing = own.find((x) => x._id === item._id);
+          const existing = own.find((x) => x._id === item._id && (x.size || "") === (item.size || ""));
           if (existing) existing.quantity += item.quantity;
           else own.push(item);
         }
@@ -751,15 +850,16 @@ if ($("seedBtn"))
     refresh();
   };
 
-renderChips();
+if ($("chips")) renderChips();
 renderCart();
 if ($("productForm")) updatePreview();
-refresh();
+if ($("productsGrid") && $("search") && $("sort")) refresh();
 
 if ($("imageFile"))
   $("imageFile").addEventListener("change", () => {
     const f = $("imageFile").files[0];
     if (!f) return;
+    if (f.size > 2.8 * 1024 * 1024) return toast("Image is too large. Please choose an image under 2.8 MB.");
     const r = new FileReader();
     r.onload = () => {
       $("image").value = r.result;
@@ -967,9 +1067,13 @@ async function loadSiteRating() {
   } catch {}
 }
 loadSiteRating();
+if (location.pathname.endsWith("/payment.html") && sessionStorage.getItem("pendingRating")) {
+  sessionStorage.removeItem("pendingRating");
+  showRatingCard();
+}
 
 // Footer support links + real phone on every page
-document.querySelectorAll('a[href^="mailto:support@"]').forEach((a) => { a.href = "mailto:support@atelierstore.example"; a.textContent = "support@atelierstore.example"; });
+document.querySelectorAll('a[href^="mailto:support@"]').forEach((a) => { a.href = "mailto:support@elliotstore.com"; a.textContent = "support@elliotstore.com"; });
 document.querySelectorAll('a[href^="tel:"]').forEach((a) => { a.href = "tel:+201024890864"; a.textContent = "01024890864"; });
 const footerInner = document.querySelector(".footer-inner, footer");
 if (footerInner && !footerInner.querySelector('a[href="support.html"]')) {
@@ -986,34 +1090,8 @@ document.querySelectorAll("footer a").forEach((a) => {
   if (page) a.href = (location.pathname.includes("/admin/") ? "../" : "") + page;
 });
 
-// ELLIOT rebrand: monogram logo + name everywhere
-document.title = document.title.replace(/Atelier Store/g, "ELLIOT");
-document.querySelectorAll(".brand").forEach((brand) => {
-  brand.innerHTML = `<svg class="logo" viewBox="0 0 48 48" role="img" aria-label="ELLIOT logo"><circle cx="24" cy="24" r="21" fill="none" stroke="#26221d" stroke-width="1.8"/><path d="M31 14H18v20h13M18 24h10" fill="none" stroke="#26221d" stroke-width="2.8"/></svg><span style="letter-spacing:.18em;font-size:.82em;display:inline-flex;align-items:center">ELLIOT&nbsp;STORE</span>`;
-});
-const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-const nodes = [];
-while (walker.nextNode()) nodes.push(walker.currentNode);
-nodes.forEach((n) => {
-  if (n.nodeValue.includes("Atelier")) n.nodeValue = n.nodeValue.replace(/Atelier ?Store/g, "ELLIOT STORE").replace(/AtelierStore/g, "ELLIOT STORE");
-  if (n.nodeValue.includes("support@atelierstore.example")) n.nodeValue = n.nodeValue.replace(/support@atelierstore\.example/g, "support@elliotstore.com");
-});
-document.querySelectorAll('a[href^="mailto:support@"]').forEach((a) => { a.href = "mailto:support@elliotstore.com"; });
 
-document.querySelectorAll("footer .brand, .footer-brand").forEach((el) => {
-  el.innerHTML = `<svg class="logo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M31 14H18v20h13M18 24h10" fill="none" stroke="currentColor" stroke-width="2.8"/></svg><span style="letter-spacing:.18em">ELLIOT STORE</span>`;
-});
 
-document.querySelectorAll('link[rel="icon"]').forEach((l) => l.remove());
-const fav = document.createElement("link");
-fav.rel = "icon"; fav.type = "image/svg+xml"; fav.href = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%23fbf8f2%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2219%22%20fill%3D%22none%22%20stroke%3D%22%2326221d%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M31%2015H18v18h13M18%2024h10%22%20fill%3D%22none%22%20stroke%3D%22%2326221d%22%20stroke-width%3D%223.2%22/%3E%3C/svg%3E";
-document.head.appendChild(fav);
-
-const cartBtnEl = document.querySelector(".cart-btn");
-if (cartBtnEl) {
-  document.body.appendChild(cartBtnEl);
-  cartBtnEl.style.cssText += ";position:fixed!important;top:auto!important;right:22px!important;bottom:22px!important;left:auto!important;z-index:999!important";
-}
 
 document.querySelectorAll('a[href^="mailto:"]').forEach((a) => { a.href = (location.pathname.startsWith("/admin") ? "../" : "") + "support.html"; });
 
@@ -1027,11 +1105,22 @@ document.querySelectorAll("footer *").forEach((el) => {
   if (el.children.length === 0 && el.textContent.includes("daysReturns")) el.textContent = el.textContent.replace("daysReturns", "days · Returns");
 });
 const drawer = document.querySelector(".cart-drawer, #cartDrawer");
-if (drawer && !document.getElementById("codNote")) {
+if (drawer && !document.getElementById("paymentMethod")) {
   const cod = document.createElement("p"); cod.id = "codNote";
-  cod.innerHTML = 'Payment method <select id="paymentMethod" style="width:100%;padding:11px;border:1px solid #e4d8c4;border-radius:10px;margin-top:6px"><option>Cash on delivery</option><option>InstaPay</option><option>Vodafone Cash</option><option>Fawry</option><option>Card</option></select><span style="display:block;font-weight:400;color:#6f6152;margin-top:8px">Shipping fee is shown above by governorate before you pay. Free over 5,000 EGP.</span>';
+  cod.innerHTML = 'Payment method <select id="paymentMethod" style="width:100%;padding:11px;border:1px solid #e4d8c4;border-radius:10px;margin-top:6px"><option value="Cash on delivery">Cash on delivery</option><option value="InstaPay">InstaPay</option><option value="Vodafone Cash">Vodafone Cash</option></select><span id="paymentHint" style="display:block;font-weight:400;color:#6f6152;margin-top:8px">Pay in cash when your order arrives. Delivery 2-5 days across Egypt.</span>';
   cod.style.cssText = "font-weight:700;color:#b4552d;margin:10px 0";
-  drawer.appendChild(cod);
+  const placeOrderBtn = document.getElementById("checkoutBtn");
+  if (placeOrderBtn) drawer.insertBefore(cod, placeOrderBtn);
+  else drawer.appendChild(cod);
+  const paymentSelect = document.getElementById("paymentMethod");
+  const paymentHint = document.getElementById("paymentHint");
+  const updatePaymentHint = () => {
+    paymentHint.textContent = paymentSelect.value === "Cash on delivery"
+      ? "Pay in cash when your order arrives. Shipping fee is shown above by governorate before you pay. Free over 5,000 EGP."
+      : "Send the total to " + paymentSelect.value + " 01024890864 after placing the order, then send the receipt on WhatsApp. Your payment choice is saved with the order.";
+  };
+  paymentSelect.addEventListener("change", updatePaymentHint);
+  updatePaymentHint();
 }
 
 if (!document.querySelector('meta[name="description"]')) {
@@ -1040,4 +1129,41 @@ if (!document.querySelector('meta[name="description"]')) {
   document.head.appendChild(m);
   const og=document.createElement("meta"); og.setAttribute("property","og:title"); og.content=document.title; document.head.appendChild(og);
 }
-document.querySelectorAll('a[href="trousers.html"],a[href="/trousers.html"]').forEach(a=>a.href="casual.html");
+
+const drawerEl = document.querySelector(".cart-drawer, #cartDrawer");
+if (drawerEl && !document.getElementById("clearCartBtn")) {
+  const b = document.createElement("button");
+  b.id = "clearCartBtn"; b.textContent = "Clear cart";
+  b.style.cssText = "width:100%;padding:12px;border:1px solid #d8cbb8;border-radius:12px;background:#fffaf2;font-weight:700;cursor:pointer;margin-top:10px";
+  b.onclick = () => {
+    cart = [];
+    try { Object.keys(localStorage).filter(k=>k.startsWith("atelier-cart")).forEach(k=>localStorage.removeItem(k)); } catch {}
+    if (typeof renderCart === "function") renderCart();
+    toast("Cart cleared");
+  };
+  drawerEl.appendChild(b);
+}
+
+
+// Escape closes cart; checkout button after totals/payment; hamburger; pagination
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&typeof openCart==="function")openCart(false);});
+const drawer2=document.getElementById("cartDrawer"), coBtn=document.getElementById("checkoutBtn");
+if(drawer2&&coBtn) drawer2.appendChild(coBtn);
+const menu=document.querySelector(".page-menu");
+if(menu&&!document.getElementById("hamburger")){const h=document.createElement("button");h.id="hamburger";h.textContent="☰";h.setAttribute("aria-label","Menu");h.style.cssText="display:none;background:none;border:0;font-size:24px;cursor:pointer;padding:8px";menu.parentNode.insertBefore(h,menu);h.onclick=()=>menu.classList.toggle("open");
+const st=document.createElement("style");st.textContent="@media(max-width:768px){#hamburger{display:block!important}.page-menu{display:none!important}.page-menu.open{display:flex!important;flex-direction:column;position:absolute;top:var(--header-h,72px);left:0;right:0;background:#fffaf2;padding:16px;z-index:50}}";document.head.appendChild(st);}
+let shownCount=24;
+function paginate(){const cards=[...document.querySelectorAll(".product")];if(cards.length<=24)return;cards.forEach((c,i)=>c.style.display=i<shownCount?"":"none");
+let btn=document.getElementById("loadMore");if(!btn){btn=document.createElement("button");btn.id="loadMore";btn.textContent="Load more";btn.style.cssText="display:block;margin:24px auto;padding:13px 30px;border-radius:12px;border:1px solid #d8cbb8;background:#fffaf2;font-weight:700;cursor:pointer";btn.onclick=()=>{shownCount+=24;paginate();};document.querySelector("main")?.appendChild(btn);}
+btn.style.display=shownCount>=cards.length?"none":"block";}
+setTimeout(paginate,800);
+const og=document.createElement("meta");og.setAttribute("property","og:image");og.content=location.origin+"/images/hero-home.jpg";document.head.appendChild(og);
+// Price filter
+const sortEl=document.querySelector("select");
+if(sortEl&&!document.getElementById("priceFilter")){const f=document.createElement("select");f.id="priceFilter";
+f.innerHTML='<option value="">All prices</option><option value="1000">Under 1,000 EGP</option><option value="3000">Under 3,000 EGP</option><option value="999999">3,000+ EGP</option>';
+f.onchange=()=>{document.querySelectorAll(".product").forEach(c=>{const m=c.textContent.replace(/,/g,"").match(/(\d+)\s*EGP/);const price=m?+m[1]:0;
+c.style.display=!f.value||(f.value==="999999"?price>=3000:price<=+f.value)?"":"none";});};
+sortEl.parentNode.insertBefore(f,sortEl.nextSibling);}
+
+
