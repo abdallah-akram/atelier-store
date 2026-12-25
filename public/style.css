@@ -1990,3 +1990,9 @@ html:not(.auth-ready) .nav-actions #accountLink::before{opacity:0}
 html:not(.auth-ready) #logoutLink{visibility:hidden}
 @media(max-width:900px){.nav-actions{min-width:118px}}
 
+/* Account group alignment fix */
+.nav-actions{align-items:center!important}
+#avatarCircle{transform:none!important;align-self:center}
+.account-name{transform:none!important;align-self:center;line-height:1}
+#logoutLink{transform:none!important;align-self:center;display:inline-flex!important;align-items:center;height:40px;box-sizing:border-box;padding:0 16px;border:1.5px solid #c9b99f;border-radius:999px;background:#fff;color:var(--ink)!important;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none!important;white-space:nowrap}
+#logoutLink:hover{border-color:var(--terra);color:var(--terra)!important;background:#fdf1e7}
