@@ -810,12 +810,12 @@ if($("checkoutBtn"))$("checkoutBtn").onclick = async () => {
   }
   // Auth display without a LOG IN flash: CSS keeps the static login
   // pill as a neutral same-size placeholder until auth is known. A
-  // display-only cache (first name + avatar, never a token/id) lets a
+  // display-only cache (full name + avatar, never a token/id) lets a
   // signed-in header render instantly on refresh; /api/auth/me then
   // verifies it and corrects or clears it.
-  const AUTH_DISPLAY_KEY = "atelier-auth-display-v1";
+  const AUTH_DISPLAY_KEY = "atelier-auth-display-v2";
   const clearAuthDisplay = () => {
-    try { localStorage.removeItem(AUTH_DISPLAY_KEY); } catch {}
+    try { localStorage.removeItem(AUTH_DISPLAY_KEY); localStorage.removeItem("atelier-auth-display-v1"); localStorage.removeItem("atelier-auth-display"); } catch {}
   };
   const readAuthDisplay = () => {
     try {

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orders — ELLIOT STORE Admin</title>
 <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=20261225b">
 <style>
 body{background:#f7f1e6}.orders-wrap{max-width:none;margin:0;padding:36px 40px 70px}
 .orders-wrap h1{font-family:Fraunces,Georgia,serif;font-size:40px;margin:8px 0}
@@ -30,6 +30,7 @@ tr:last-child td{border-bottom:0}
 .save-status{border-radius:999px!important;transition:.2s}
 .save-status:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(180,85,45,.35)}
 .delete-order{padding:11px 18px;border:1px solid #e3b7a5;border-radius:999px;background:#fff;color:#b4552d;font:inherit;font-weight:700;cursor:pointer;transition:.2s}
+.pay-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px;margin-left:8px}.pay-unpaid{background:#fbe9e0;color:#b4552d}.pay-receipt_uploaded{background:#fdf3d7;color:#8a6d00}.pay-verified{background:#e2f2e4;color:#2e7d32}.pay-rejected{background:#fde3e3;color:#b3261e}.pay-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pay-actions button{padding:9px 16px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;border:1px solid #d8cbb8;background:#fff}.pay-verify{background:#2e7d32!important;color:#fff;border-color:#2e7d32!important}.pay-reject{color:#b3261e}.receipt-img{max-width:min(520px,100%);border-radius:12px;border:1px solid #e4d8c4;margin-top:12px;display:block}
 .delete-order:hover{background:#b4552d;color:#fff;transform:translateY(-1px);box-shadow:0 8px 20px rgba(180,85,45,.35)}
 </style></head><body>
 <div class="orders-wrap">
@@ -83,7 +84,7 @@ const card=(o)=>`
         <strong>${esc(o.customer?.name)}</strong><br>
         ${esc(o.customer?.phone)}${o.customer?.phone2 ? " / " + esc(o.customer.phone2) : ""}<br>
         <span class="muted">${esc(o.customer?.address)}, ${esc(o.customer?.city)}${o.customer?.notes?" · Note: "+esc(o.customer.notes):""}<br>
-        Payment: <strong>${esc(o.paymentMethod||"Cash on delivery")}</strong><br>
+        Payment: <strong>${esc(o.paymentMethod||"Cash on delivery")}</strong>${["Vodafone Cash","InstaPay"].includes(o.paymentMethod)?`<span class="pay-badge pay-${esc(o.paymentStatus||"unpaid")}">${esc({unpaid:"Not paid yet",receipt_uploaded:"Receipt — awaiting verification",verified:"Payment verified ✓",rejected:"Receipt rejected"}[o.paymentStatus||"unpaid"])}</span>${o.paymentReference?` <span class="muted">Ref ${esc(o.paymentReference)}</span>`:""}${o.hasPaymentProof?`<span class="pay-actions"><button class="view-receipt" data-id="${esc(o._id)}">View receipt</button>${(o.paymentStatus||"unpaid")==="receipt_uploaded"?`<button class="pay-verify" data-id="${esc(o._id)}">Verify payment</button><button class="pay-reject" data-id="${esc(o._id)}">Reject</button>`:""}</span><span class="receipt-slot" id="receipt-${esc(o._id)}"></span>`:""}`:""}<br>
         <span class="pill" style="background:${BGS[o.status]||"#eee"};color:${COLORS[o.status]||"#333"}">${esc(o.status)}</span>${o.status==="cancelled"&&o.cancelReason?" · Reason: "+esc(o.cancelReason):""}</span>
       </div>
       <span style="display:flex;gap:10px;align-items:flex-start">
@@ -121,6 +122,29 @@ function render(){
   bindSave();
 }
 function bindSave(){
+  document.querySelectorAll(".view-receipt").forEach(btn=>{
+    btn.onclick=async()=>{
+      const slot=document.getElementById("receipt-"+btn.dataset.id);
+      if(slot.innerHTML){slot.innerHTML="";btn.textContent="View receipt";return;}
+      btn.textContent="Loading…";
+      const res=await fetch("/api/orders/"+btn.dataset.id+"/payment-proof");
+      if(!res.ok){btn.textContent="View receipt";alert("Could not load receipt");return;}
+      const data=await res.json();
+      const img=document.createElement("img");
+      img.className="receipt-img";img.alt="Payment receipt";img.src=data.proof;
+      slot.replaceChildren(img);btn.textContent="Hide receipt";
+    };
+  });
+  document.querySelectorAll(".pay-verify,.pay-reject").forEach(btn=>{
+    btn.onclick=async()=>{
+      const paymentStatus=btn.classList.contains("pay-verify")?"verified":"rejected";
+      if(!confirm(paymentStatus==="verified"?"Mark this payment as verified?":"Reject this receipt? The customer will be asked to upload again."))return;
+      btn.disabled=true;
+      const res=await fetch("/api/orders/"+btn.dataset.id+"/payment-status",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentStatus})});
+      if(!res.ok){const d=await res.json().catch(()=>({}));alert(d.error||"Could not update payment");btn.disabled=false;return;}
+      load();
+    };
+  });
   document.querySelectorAll(".delete-order").forEach(btn=>{
     btn.onclick=async()=>{
       if(!confirm("Delete this order permanently? Stock returns if it was not delivered or cancelled."))return;

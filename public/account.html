@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=cream1"><title>Account — ELLIOT STORE</title><meta name="description" content="ELLIOT STORE menswear, delivered across Egypt."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"/><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=cream1"><title>Account — ELLIOT STORE</title><meta name="description" content="ELLIOT STORE menswear, delivered across Egypt."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261225b"/><style>
 .auth-hero{position:relative;min-height:calc(100vh - 72px);display:grid;place-items:center;padding:48px 20px;background-color:#241c15;background-image:radial-gradient(900px 480px at 88% -60px,rgba(180,85,45,.35),transparent 60%),linear-gradient(160deg,rgba(36,28,21,.92),rgba(74,52,35,.88) 55%,rgba(33,29,24,.94)),url("images/hero-formal.jpg");background-position:center,center,center;background-size:cover,cover,cover;background-repeat:no-repeat}
 .auth-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,16,10,.78),rgba(24,16,10,.45) 55%,rgba(24,16,10,.25))}
 .auth-shell{position:relative;width:min(1020px,100%);display:grid;grid-template-columns:1.05fr .95fr;background:#fffaf2;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
@@ -150,7 +150,7 @@
 <p class="muted small">Placing an order confirms it and updates stock.</p>
 </aside>
 <div class="toast" id="toast"></div>
-<script src="script.js"></script>
+<script src="script.js?v=20261225b"></script>
 <script>
 const $id = (id) => document.getElementById(id);
 const escA = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -213,7 +213,7 @@ async function showAccount() {
           <small>${new Date(o.createdAt).toLocaleDateString()} · ${o.items.map(i=>i.quantity+" × "+escA(i.name)+" ("+escA(i.size||"One size")+")").join(", ")}</small><br>
           <small>${escA(o.customer.address)}, ${escA(o.customer.city)} · shipping ${escA(o.shippingFee)} EGP · ${escA(o.paymentMethod||"Cash on delivery")}</small></span>
           <strong class="track-total">${o.total.toLocaleString()} EGP</strong>
-        </div>${track}
+        </div>${(()=>{const ps=o.paymentStatus||"unpaid";const manual=["Vodafone Cash","InstaPay"].includes(o.paymentMethod);if(!manual)return "";const labels={unpaid:"Payment: not paid yet",receipt_uploaded:"Payment: receipt uploaded — awaiting verification",verified:"Payment: verified ✓",rejected:"Payment: receipt rejected — please upload a clear receipt"};return `<div class="pay-status pay-status-${ps}">${labels[ps]||labels.unpaid}${o.paymentReference?" · Ref "+escA(o.paymentReference):""}${(ps==="unpaid"||ps==="rejected")&&o.status!=="cancelled"?` · <a href="payment.html" onclick="sessionStorage.setItem('lastOrder',JSON.stringify({id:'${o._id}',total:${Number(o.total)||0},paymentMethod:'${escA(o.paymentMethod)}'}))">Upload receipt</a>`:""}</div>`;})()}${track}
         ${o.status==="pending" && Date.now()-new Date(o.createdAt).getTime() < 2*60*60*1000
           ? `<button class="btn" style="margin-top:12px;border:1px solid #b4552d;color:#b4552d;background:#fff;padding:10px 16px;border-radius:9px;cursor:pointer" onclick="cancelOrder('${o._id}')">Cancel order</button>
              <small style="display:block;margin-top:6px;color:#7d7466">You can edit or cancel within 2 hours of ordering. After that, contact support.</small>
@@ -309,7 +309,7 @@ async function authPost(url, body) {
   // Display-only cache (name/avatar, no token) so the next page
   // renders the signed-in header instantly without a LOG IN flash.
   try {
-    localStorage.setItem("atelier-auth-display-v1", JSON.stringify({
+    localStorage.setItem("atelier-auth-display-v2", JSON.stringify({
       name: String(data.name || "").trim().slice(0, 80),
       avatar: typeof data.avatar === "string" && data.avatar.length <= 100000 ? data.avatar : "",
     }));
@@ -365,7 +365,7 @@ showAccount();
 <script>
 document.getElementById("profileLogout")?.addEventListener("click", async () => {
   await fetch("/api/auth/logout", { method: "POST" });
-  try { localStorage.removeItem("atelier-auth-display"); } catch {}
+  try { localStorage.removeItem("atelier-auth-display-v2"); localStorage.removeItem("atelier-auth-display-v1"); localStorage.removeItem("atelier-auth-display"); } catch {}
   location.href = "index.html";
 });
 document.getElementById("profileForm")?.addEventListener("submit", async (e) => {
