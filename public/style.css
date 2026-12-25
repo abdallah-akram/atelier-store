@@ -1780,13 +1780,15 @@ table.size td{padding:13px 14px;border-top:1px solid #e4d8c4}
 
 .promise-bar{background:var(--walnut);color:var(--paper);text-align:center;padding:8px 16px;font-size:13px}
 
-/* Agreed size selection: circles always visible, never hover-only */
-.size-circles{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
-.size-circle{min-width:42px;height:42px;padding:0 10px;border-radius:999px;border:1px solid #4a382a;background:#fff;color:#26221d;font:inherit;font-weight:700;cursor:pointer}
-.size-circle.one-size{padding:0 16px}
+/* Agreed size selection: circles always visible, never hover-only.
+   Compact circles per Abdallah 2026-12-25: 32px desktop, 36px touch on mobile. */
+.size-circles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.size-circle{min-width:32px;height:32px;padding:0 7px;border-radius:999px;border:1px solid #4a382a;background:#fff;color:#26221d;font:inherit;font-size:12.5px;line-height:1;font-weight:700;cursor:pointer}
+.size-circle.one-size{padding:0 12px}
 .size-circle.selected{background:#26221d;color:#fff}
 .size-circle:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
 .size-circle:focus-visible{outline:3px solid rgba(180,85,45,.35);outline-offset:2px}
+@media(max-width:700px){.size-circles{gap:7px}.size-circle{min-width:36px;height:36px;font-size:13px}}
 .size-hint{font-size:12px;color:#6b6255;margin-top:8px}
 .ci-size{font-size:13px;color:#6b6255;margin:2px 0}
 
@@ -1842,3 +1844,38 @@ table.size td{padding:13px 14px;border-top:1px solid #e4d8c4}
   .nav-search{flex:1 1 0;min-width:0}
   .back-arrow{top:190px!important}
 }
+
+/* Footer — thimble logo brand (2026-12-25): dark charcoal like the mockup
+   panel / promise bar, cream text, terracotta accent. Overrides earlier
+   footer rules; one consistent footer on every page that has one. */
+.site-footer{margin-top:70px;background:#26221d;color:#f4efe7;border-top:3px solid var(--terra);max-width:none;padding:0;display:block;font-size:14px}
+.site-footer .footer-grid{max-width:1280px;margin:0 auto;padding:52px 30px 36px;display:grid;grid-template-columns:1.7fr 1fr 1fr 1.4fr;gap:40px}
+.site-footer .footer-logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:#fbf8f2;font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:.07em;white-space:nowrap;margin:0}
+.site-footer .footer-logo img{display:block;width:auto;height:40px;flex:none}
+.site-footer .footer-store{color:#d98a63}
+.site-footer .footer-tag{margin:12px 0 10px;font-size:11px;font-weight:700;letter-spacing:.28em;color:#c9b99f}
+.site-footer p{color:#d8cfc0;font-size:13.5px;line-height:1.7;max-width:34ch;margin:0}
+.site-footer h4{margin:4px 0 16px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#c9b99f;font-family:var(--sans)}
+.site-footer nav a,.site-footer .footer-contact a{display:block;color:#f4efe7;text-decoration:none;font-size:14px;margin:0 0 10px;overflow-wrap:anywhere}
+.site-footer a:hover,.site-footer a:focus-visible{color:#e8a37c;text-decoration:underline;text-underline-offset:3px}
+.site-footer .footer-contact span{display:block;color:#d8cfc0;font-size:13.5px;line-height:1.6;margin:0 0 10px}
+.site-footer .footer-bottom{max-width:1280px;margin:0 auto;padding:18px 30px;border-top:1px solid #453d33;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;font-family:var(--sans)}
+.site-footer .footer-bottom span{color:#c9b99f;font-size:13px}
+.site-footer .footer-bottom a{color:#f4efe7;text-decoration:none;font-size:13px;margin:0}
+@media(max-width:900px){
+  .site-footer .footer-grid{grid-template-columns:1fr 1fr;padding:44px 24px 30px;gap:34px 28px}
+  .site-footer .footer-about{grid-column:1/-1}
+}
+@media(max-width:560px){
+  .site-footer .footer-grid{grid-template-columns:1fr;padding:40px 20px 26px;gap:30px}
+  .site-footer .footer-logo{font-size:21px}
+  .site-footer .footer-logo img{height:34px}
+  .site-footer .footer-bottom{padding:16px 20px;justify-content:flex-start}
+}
+.site-footer .footer-logo span{color:#fbf8f2;font-size:inherit;line-height:1}
+.site-footer .footer-logo .footer-store{color:#d98a63}
+.site-footer .footer-bottom span{color:#c9b99f!important;font-size:13px!important}
+/* Footer brand alignment (Abdallah): logo+name slightly left, text under indented */
+.site-footer .footer-logo{margin-left:-14px}
+.site-footer .footer-tag,.site-footer .footer-about p{padding-left:51px}
+@media(max-width:700px){.site-footer .footer-logo{margin-left:0}.site-footer .footer-tag,.site-footer .footer-about p{padding-left:0}}
