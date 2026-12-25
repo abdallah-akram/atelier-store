@@ -448,3 +448,36 @@ test("favicon is the cream thimble on a dark rounded background", () => {
   assert.equal(png.readUInt32BE(16), 64); // IHDR width
   assert.equal(png.readUInt32BE(20), 64); // IHDR height
 });
+
+test("payment proof validation: real image only, size capped", () => {
+  const png = "data:image/png;base64," + Buffer.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a,1,2,3]).toString("base64");
+  assert.equal(helpers.validatePaymentProof(png), png);
+  const jpg = "data:image/jpeg;base64," + Buffer.from([0xff,0xd8,0xff,0xe0,1,2]).toString("base64");
+  assert.equal(helpers.validatePaymentProof(jpg), jpg);
+  // Declared PNG but not PNG bytes, and non-images, are rejected.
+  assert.throws(() => helpers.validatePaymentProof("data:image/png;base64," + Buffer.from("hello world").toString("base64")));
+  assert.throws(() => helpers.validatePaymentProof("data:text/html;base64,PHNjcmlwdD4="));
+  assert.throws(() => helpers.validatePaymentProof(""));
+  const big = Buffer.alloc(Math.floor(2.8 * 1024 * 1024) + 10);
+  big[0] = 0xff; big[1] = 0xd8; big[2] = 0xff;
+  assert.throws(() => helpers.validatePaymentProof("data:image/jpeg;base64," + big.toString("base64")), /too large/);
+});
+
+test("payment proof never leaks into order lists; flow wired end to end", () => {
+  const safe = helpers.publicOrder({ _id: "x", paymentStatus: "receipt_uploaded", paymentProof: "data:image/png;base64,AAA", paymentProofUploadedAt: new Date() });
+  assert.equal(safe.paymentProof, undefined);
+  assert.equal(safe.hasPaymentProof, true);
+  const backend = read("backend.js");
+  assert.match(backend, /app\.post\("\/api\/orders\/:id\/payment-proof"/);
+  assert.match(backend, /app\.get\("\/api\/orders\/:id\/payment-proof"/);
+  assert.match(backend, /app\.patch\("\/api\/orders\/:id\/payment-status", requireAdmin/);
+  assert.match(read("models.js"), /paymentProof: \{ type: String, default: "", select: false \}/);
+  const payment = read("public/payment.html");
+  assert.match(payment, /id="proofForm"/);
+  assert.match(payment, /2\.8\*1024\*1024/);
+  assert.match(payment, /Send receipt on WhatsApp/);
+  assert.match(read("public/account.html"), /awaiting verification/);
+  const admin = read("admin/orders.html");
+  assert.match(admin, /View receipt/);
+  assert.match(admin, /Verify payment/);
+});
