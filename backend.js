@@ -157,7 +157,7 @@ app.get("/register", (req, res) => {
 app.get("/admin/login", (req, res) => {
   // No auto-redirect when a cookie exists: dashboard script may bounce
   // back here, which caused ERR_TOO_MANY_REDIRECTS. Show form instead.
-  res.send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Login — ELLIOT STORE</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+  res.send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Login — ELLIOT STORE</title><link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=cream1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box}body{font-family:Inter,Arial,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;padding:40px 20px;background:url("/images/hero-formal.jpg") center/cover no-repeat;position:relative}
 body::before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(24,16,10,.78),rgba(24,16,10,.45) 55%,rgba(24,16,10,.25))}
 .shell{position:relative;width:min(1020px,100%);display:grid;grid-template-columns:1.05fr .95fr;background:#fffaf2;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
@@ -181,7 +181,7 @@ button:hover{background:#9c4825}
 <div class="shell">
 <div class="photo"><div class="photo-copy"><h2>Store dashboard,<br/>under your control.</h2><p>Manage products, prices, stock and customer orders from one place.</p></div></div>
 <div class="panel">
-<p class="eyebrow">ELLIOT STORE · Admin</p>
+<p class="eyebrow"><img src="/thimble-icon.png" alt="" width="372" height="336" style="height:38px;width:auto;vertical-align:-11px;margin-right:9px">ELLIOT STORE · Admin</p>
 <h1>Welcome back</h1>
 <p class="sub">Log in to the admin dashboard to manage the store.</p>
 <form method="post" action="/admin/login">

@@ -466,13 +466,49 @@ function stopEditing() {
 if ($("cancelBtn")) $("cancelBtn").onclick = stopEditing;
 
 if ($("productForm") && !$("sizes")) {
-  const wrap = document.createElement("label");
-  wrap.innerHTML = 'Sizes and stock per size <textarea id="sizes" rows="3" placeholder="S: 2, M: 5, L: 3" style="width:100%"></textarea><small>Suggested sizes are filled by category; edit labels/stock per product. Total stock is derived.</small>';
+  const wrap = document.createElement("div");
+  wrap.className = "sizes-field";
+  wrap.innerHTML = '<span class="sizes-title">Sizes and stock per size</span>'
+    + '<div class="size-chips" id="sizeChips"></div>'
+    + '<button type="button" class="size-add" id="sizeAdd">+ Add size</button>'
+    + '<textarea id="sizes" hidden aria-hidden="true"></textarea>'
+    + '<small class="sizes-help">Suggested sizes are filled by category. Edit each label and its stock; total stock is derived automatically.</small>';
   $("productForm").appendChild(wrap);
+  const chips = wrap.querySelector("#sizeChips");
+  const syncSizes = () => {
+    $("sizes").value = [...chips.querySelectorAll(".size-chip")].map((chip) => {
+      const label = chip.querySelector(".size-label").value.trim();
+      const stock = Math.max(0, Number(chip.querySelector(".size-stock").value) || 0);
+      return label ? label + ": " + stock : "";
+    }).filter(Boolean).join(", ");
+  };
+  const addChip = (label = "", stock = 0) => {
+    const chip = document.createElement("span");
+    chip.className = "size-chip";
+    chip.innerHTML = '<input class="size-label" aria-label="Size label"><span class="size-colon">:</span>'
+      + '<input class="size-stock" type="number" min="0" step="1" aria-label="Stock for size">'
+      + '<button type="button" class="size-remove" aria-label="Remove size" title="Remove size">&times;</button>';
+    chip.querySelector(".size-label").value = label;
+    chip.querySelector(".size-stock").value = stock;
+    chip.addEventListener("input", syncSizes);
+    chip.querySelector(".size-remove").onclick = () => { chip.remove(); syncSizes(); };
+    chips.appendChild(chip);
+  };
+  window.__renderSizeChips = () => {
+    chips.innerHTML = "";
+    ($("sizes").value || "").split(/[,\n]/).map((x) => x.trim()).filter(Boolean).forEach((part) => {
+      const [label, stock] = part.split(":").map((x) => (x || "").trim());
+      if (label) addChip(label, Number(stock) || 0);
+    });
+    if (!chips.children.length) addChip("One size", 0);
+    syncSizes();
+  };
+  wrap.querySelector("#sizeAdd").onclick = () => { addChip("", 0); syncSizes(); chips.lastChild.querySelector(".size-label").focus(); };
   const suggest = () => {
-    if ($("sizes").value.trim()) return;
+    if ($("sizes").value.trim()) { window.__renderSizeChips(); return; }
     const labels = suggestedLabels({ category: $("category").value, name: $("name").value });
     $("sizes").value = labels.map((label) => label + ": 0").join(", ");
+    window.__renderSizeChips();
   };
   $("category").addEventListener("change", () => { $("sizes").value = ""; suggest(); });
   suggest();
@@ -525,7 +561,7 @@ function editProduct(id) {
   $("price").value = p.price;
   $("category").value = p.category;
   $("stock").value = typeof p.stock === "number" ? p.stock : "";
-  if ($("sizes")) $("sizes").value = productSizes(p).map((x) => x.label + ": " + (x.stock ?? 0)).join(", ");
+  if ($("sizes")) { $("sizes").value = productSizes(p).map((x) => x.label + ": " + (x.stock ?? 0)).join(", "); window.__renderSizeChips?.(); }
   $("image").value = p.image || "";
   $("formTitle").textContent = "Update Product";
   $("submitBtn").textContent = "Save changes";
