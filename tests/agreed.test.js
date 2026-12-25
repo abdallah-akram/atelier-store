@@ -382,3 +382,69 @@ test("ledger tokens live outside the product with TTL retention", () => {
   const src = read("backend.js");
   assert.match(src, /appliedStockOps \|\| \[\]\)\.includes\(token\)/);
 });
+
+// --- Login-required checkout (2026-12-25) ---
+test("safeNextPath only allows same-site return paths", () => {
+  assert.equal(helpers.safeNextPath("/formal.html?cart=open"), "/formal.html?cart=open");
+  assert.equal(helpers.safeNextPath("/account.html?cart=open#orders"), "/account.html?cart=open#orders");
+  assert.equal(helpers.safeNextPath("https://evil.example/phish"), "/index.html");
+  assert.equal(helpers.safeNextPath("//evil.example/phish"), "/index.html");
+  assert.equal(helpers.safeNextPath("/\\evil.example"), "/index.html");
+  assert.equal(helpers.safeNextPath("javascript:alert(1)"), "/index.html");
+  assert.equal(helpers.safeNextPath("/login?next=/formal.html"), "/index.html");
+  assert.equal(helpers.safeNextPath("", ""), "");
+});
+
+test("checkout requires login in the UI and on the server", () => {
+  const script = read("public/script.js");
+  assert.match(script, /await requireLoginForCheckout\(\)/);
+  assert.match(script, /fetch\("\/api\/auth\/me"/);
+  assert.match(script, /Please log in to place your order/);
+  assert.match(script, /"\/login\?next=" \+ encodeURIComponent\(checkoutReturnPath\(\)\)/);
+  assert.match(script, /url\.searchParams\.set\("cart", "open"\)/);
+  assert.match(script, /res\.status === 401\) return redirectToLoginForCheckout\(\)/);
+
+  const account = read("public/account.html");
+  assert.match(account, /function safeNextPath\(value/);
+  assert.match(account, /location\.href = nextAfterLogin \|\| "index\.html"/);
+  assert.match(account, /url\.origin !== location\.origin/);
+
+  const backend = read("backend.js");
+  assert.match(backend, /app\.post\("\/api\/orders", async \(req, res\) => \{\s+const userId = currentUserId\(req\);\s+if \(!userId\)\s+return res\.status\(401\)/);
+  assert.match(backend, /code: "LOGIN_REQUIRED"/);
+  assert.match(backend, /order = await Order\.create\(\{\s+user: user\._id,/);
+  assert.doesNotMatch(backend, /user: user \? user\._id : undefined/);
+  assert.match(backend, /if \(!existing\.user \|\| String\(existing\.user\) !== String\(user\._id\)\)/);
+});
+
+// --- Auth flash + cream favicon (2026-12-25) ---
+test("header auth state does not flash LOG IN on refresh", () => {
+  const css = read("public/style.css");
+  assert.match(css, /html:not\(\.auth-ready\) \.nav-actions #accountLink\{color:transparent/);
+  assert.match(css, /\.nav-actions\{min-width:252px;justify-content:flex-end\}/);
+  assert.match(css, /\.nav-actions #accountLink\{min-width:118px/);
+
+  const script = read("public/script.js");
+  assert.match(script, /atelier-auth-display-v1/);
+  assert.match(script, /if \(cachedDisplay\) renderLoggedInHeader\(cachedDisplay\)/);
+  assert.match(script, /cacheAuthDisplay\(user\)/);
+  assert.match(script, /clearAuthDisplay\(\);\s+renderLoggedOutHeader\(\)/);
+  // Display cache holds name/avatar only, never credentials or ids.
+  const cacheBlock = script.match(/const cacheAuthDisplay = \(user\) => \{[\s\S]*?\n  \};/)[0];
+  assert.match(cacheBlock, /name:/);
+  assert.match(cacheBlock, /avatar:/);
+  assert.doesNotMatch(cacheBlock, /token|password|user\.id|email/);
+  assert.match(read("public/account.html"), /atelier-auth-display-v1/);
+});
+
+test("favicon is the cream thimble on a dark rounded background", () => {
+  const manifest = JSON.parse(read("public/site.webmanifest"));
+  assert.equal(manifest.theme_color, "#26221d");
+  assert.match(manifest.icons[0].src, /^favicon\.png\?v=cream1$/);
+  assert.equal(manifest.icons[1].src, "thimble-icon-cream.png");
+  assert.match(read("public/index.html"), /href="favicon\.png\?v=cream1"/);
+  assert.match(read("public/script.js"), /fav\.href = "\/favicon\.png\?v=cream1"/);
+  const png = fs.readFileSync(path.join(__dirname, "..", "public", "favicon.png"));
+  assert.equal(png.readUInt32BE(16), 64); // IHDR width
+  assert.equal(png.readUInt32BE(20), 64); // IHDR height
+});

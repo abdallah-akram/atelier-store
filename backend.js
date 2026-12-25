@@ -112,9 +112,47 @@ const rateLimit = (key, max, windowMs) => (req, res, next) => {
 };
 const cleanText = (v, max = 500) =>
   String(v ?? "").replace(/[<>"\\]/g, "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
-// Clean login/register paths for the storefront
-app.get("/login", (req, res) => res.redirect("/account.html"));
-app.get("/register", (req, res) => res.redirect("/account.html#register"));
+// Only same-site return paths may follow a login. Absolute URLs,
+// protocol-relative URLs, backslashes and control characters are
+// rejected so ?next= can never become an open redirect.
+const safeNextPath = (value, fallback = "/index.html") => {
+  const raw = String(value || "").trim();
+  if (
+    !raw ||
+    raw.length > 2048 ||
+    raw[0] !== "/" ||
+    raw.startsWith("//") ||
+    raw.includes("\\") ||
+    /[\u0000-\u001f\u007f]/.test(raw)
+  )
+    return fallback;
+  try {
+    const url = new URL(raw, "https://elliot-store.invalid");
+    if (
+      url.origin !== "https://elliot-store.invalid" ||
+      url.pathname === "/login" ||
+      url.pathname === "/register"
+    )
+      return fallback;
+    return url.pathname + url.search + url.hash;
+  } catch {
+    return fallback;
+  }
+};
+// Clean login/register paths for the storefront. Preserve a safe
+// same-site ?next= so checkout can return to the page/cart after login.
+app.get("/login", (req, res) => {
+  const next = safeNextPath(req.query.next, "");
+  res.redirect(next ? "/account.html?next=" + encodeURIComponent(next) : "/account.html");
+});
+app.get("/register", (req, res) => {
+  const next = safeNextPath(req.query.next, "");
+  res.redirect(
+    next
+      ? "/account.html?next=" + encodeURIComponent(next) + "#register"
+      : "/account.html#register",
+  );
+});
 
 app.get("/admin/login", (req, res) => {
   if (isAdmin(req)) return res.redirect("/admin");
@@ -1158,7 +1196,17 @@ app.get("/api/stats", requireAdmin, async (req, res) => {
 // ---------- Orders API (Checkout) ----------
 app.post("/api/orders", async (req, res) => {
   const userId = currentUserId(req);
-  const user = userId ? await User.findById(userId) : null;
+  if (!userId)
+    return res.status(401).json({
+      error: "Please log in to place your order",
+      code: "LOGIN_REQUIRED",
+    });
+  const user = await User.findById(userId);
+  if (!user)
+    return res.status(401).json({
+      error: "Please log in to place your order",
+      code: "LOGIN_REQUIRED",
+    });
   const { items } = req.body;
   const delivery = req.body.delivery || {};
   const customer = {
@@ -1193,7 +1241,10 @@ app.post("/api/orders", async (req, res) => {
     for (let attempt = 0; attempt < 40; attempt++) {
       const existing = await Order.findOne({ clientCheckoutKey }).lean();
       if (!existing) return null;
-      if (existing.user && user && String(existing.user) !== String(user._id))
+      // A checkout key can only be resumed by the account that owns it.
+      // In particular, a pre-login guest journal is never handed to (or
+      // silently linked to) whichever account happens to retry its key.
+      if (!existing.user || String(existing.user) !== String(user._id))
         throw new Error("This checkout was already used");
       if (!existing.checkoutState) return existing;
       if (existing.checkoutState === "compensating") {
@@ -1242,7 +1293,7 @@ app.post("/api/orders", async (req, res) => {
     // from here every failure is resumable, never a stranded deduction.
     try {
       order = await Order.create({
-        user: user ? user._id : undefined,
+        user: user._id,
         paymentMethod,
         customer,
         items: orderItems,
@@ -1635,7 +1686,7 @@ async function main() {
 
 if (require.main === module) main();
 module.exports = app;
-module.exports.helpers = { SIZE_LABELS, PAYMENT_METHODS, ORDER_TRANSITIONS, suggestedSizeLabels, distributeStock, normalizeSizes, totalStock, publicProduct, productFields, buildNewProduct, cleanText, parsePagination, csvCell, buildOrdersCsv, validatePaymentMethod, parseCheckoutItems, planOrderEdit, makeStockOps, runStockOps, insufficientStock, stockOpToken, noStockClaimInFlight, noStockOpsInFlight, planCompensationOps, recoverCheckoutOrders, mongoStockAdapter, applyOrderStockOps, compensateCheckoutOrder, sealCompensationJournal, stockOpAlreadyApplied,
+module.exports.helpers = { SIZE_LABELS, PAYMENT_METHODS, ORDER_TRANSITIONS, suggestedSizeLabels, distributeStock, normalizeSizes, totalStock, publicProduct, productFields, buildNewProduct, cleanText, safeNextPath, parsePagination, csvCell, buildOrdersCsv, validatePaymentMethod, parseCheckoutItems, planOrderEdit, makeStockOps, runStockOps, insufficientStock, stockOpToken, noStockClaimInFlight, noStockOpsInFlight, planCompensationOps, recoverCheckoutOrders, mongoStockAdapter, applyOrderStockOps, compensateCheckoutOrder, sealCompensationJournal, stockOpAlreadyApplied,
   // Test-only: pause points inside applyOp for the MongoDB fencing
   // integration test. Pass null to clear.
   __setStockOpTestHooks: (hooks) => { stockOpTestHooks = hooks; } };

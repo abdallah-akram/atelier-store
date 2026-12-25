@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Product — ELLIOT STORE</title><meta name="description" content="ELLIOT STORE menswear product, delivered across Egypt.">
-<meta property="og:image" content="/images/hero-home.jpg"><link rel="stylesheet" href="style.css"><link rel="icon" type="image/png" sizes="64x64" href="favicon.png"></head><body>
+<meta property="og:image" content="/images/hero-home.jpg"><link rel="stylesheet" href="style.css"><link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=cream1"></head><body>
 <nav class="nav"><div class="nav-inner"><a class="brand" href="index.html" aria-label="ELLIOT STORE home"><img class="logo" src="thimble-icon.png" alt="" width="372" height="336"><span class="brand-name">ELLIOT <span class="brand-store">STORE</span></span></a><div class="nav-actions"><a class="account-link" id="accountLink" href="/login">Log in</a><button class="cart-btn" id="cartBtn">Cart<span class="cart-count" id="cartCount">0</span></button></div><div class="page-menu"><a href="index.html">Home</a><a href="formal.html">Formal</a><a href="semi-formal.html">Semi Formal</a><a href="casual.html">Casual</a><a href="sports.html">Sports</a><a href="bags.html">Bags</a><a href="accessories.html">Accessories</a></div></div></nav>
 <main style="max-width:1100px;margin:0 auto;padding:40px 24px 90px"><div id="productDetail">Loading…</div><div id="sizeGuide"></div></main>
 <script>
@@ -49,7 +49,7 @@ fetch("/api/products/"+encodeURIComponent(id)).then(r=>{if(!r.ok)throw new Error
  +sizes.map(x=>{const available=x.available!==false;return '<button type="button" class="size-circle'+(x.label==="One size"?" one-size":"")+'" data-size="'+escP(x.label)+'" aria-pressed="false" '+(available?"":"disabled")+' onclick="chooseSize(\''+escP(x.label)+'\',this)">'+escP(x.label)+'</button>';}).join("")
  +'</div><p id="sizeHint" class="size-hint">'+(inStock?"Choose a size first":"Out of stock")+'</p>'
  +'<button id="addCurrent" onclick="addCurrent()" disabled style="display:block;margin-top:20px;border:0;padding:14px 28px;border-radius:12px;font-weight:700">Add to cart</button>'
- +'<button onclick="location.href=\''+catPage(p)+'\'" style="display:block;margin-top:12px;background:#fbf8f2;border:1px solid #ddd2c2;padding:14px 28px;border-radius:12px;font-weight:700;cursor:pointer">Continue shopping</button>'
+ +'<button onclick="location.href=\''+catPage(p)+'\'" style="display:block;margin-top:12px;background:#fbf8f2;border:1px solid #ddd2c2;padding:14px 28px;border-radius:12px;font-weight:700;">Continue shopping</button>'
  +'<p style="color:#6b6255">Delivery 2-5 days across Egypt · Cash on delivery, InstaPay, Vodafone Cash</p></div></div>';
  const first=sizes[0]&&sizes[0].label;
  if(first==="S")document.getElementById("sizeGuide").innerHTML="<h2>Size guide</h2><p>S 88-92 cm chest · M 96-100 · L 104-108 · XL 112-116</p>";

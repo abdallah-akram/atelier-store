@@ -3,7 +3,8 @@ if (!document.querySelector('link[rel="icon"]')) {
   const fav = document.createElement("link");
   fav.rel = "icon";
   fav.type = "image/png";
-  fav.href = "/favicon.png";
+  fav.sizes = "64x64";
+  fav.href = "/favicon.png?v=cream1";
   document.head.appendChild(fav);
 }
 let editingId = null;
@@ -641,6 +642,47 @@ function openCart(open) {
   $("cartDrawer").classList.toggle("open", open);
   $("drawerOverlay").classList.toggle("open", open);
 }
+// Orders require an account. Send guests to login with a same-site
+// return path; cart=open reopens the drawer after they sign in, and
+// the existing guest-cart merge keeps their items.
+function checkoutReturnPath() {
+  const url = new URL(location.href);
+  url.searchParams.set("cart", "open");
+  return url.pathname + url.search + url.hash;
+}
+function redirectToLoginForCheckout() {
+  const message = "Please log in to place your order";
+  try { sessionStorage.setItem("atelier-toast", message); } catch {}
+  toast(message);
+  location.href = "/login?next=" + encodeURIComponent(checkoutReturnPath());
+}
+async function requireLoginForCheckout() {
+  try {
+    const res = await fetch("/api/auth/me", {
+      headers: { Accept: "application/json" },
+    });
+    if (res.ok) {
+      currentUser = await res.json();
+      return true;
+    }
+    if (res.status === 401) {
+      currentUser = null;
+      redirectToLoginForCheckout();
+      return false;
+    }
+  } catch {}
+  toast("Could not verify your login. Please try again.");
+  return false;
+}
+// Returning from login after a checkout redirect: reopen the cart.
+if (new URLSearchParams(location.search).get("cart") === "open" && $("cartDrawer")) {
+  setTimeout(() => openCart(true), 0);
+  try {
+    const url = new URL(location.href);
+    url.searchParams.delete("cart");
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+  } catch {}
+}
 if($("cartBtn")){document.body.appendChild($("cartBtn"));$("cartBtn").onclick = () => openCart(true);}
 if($("closeCart"))$("closeCart").onclick = () => openCart(false);
 if($("drawerOverlay"))$("drawerOverlay").onclick = () => openCart(false);
@@ -648,6 +690,7 @@ if($("drawerOverlay"))$("drawerOverlay").onclick = () => openCart(false);
 if($("checkoutBtn"))$("checkoutBtn").onclick = async () => {
   if (!cart.length) return toast("Your cart is empty");
   if (cart.some((i) => !i.size)) return toast("Choose a size for every item");
+  if (!(await requireLoginForCheckout())) return;
   const delivery = {
     name: $("deliveryName").value.trim(),
     phone: $("deliveryPhone").value.trim(),
@@ -685,7 +728,8 @@ if($("checkoutBtn"))$("checkoutBtn").onclick = async () => {
       checkoutKey,
     }),
   });
-  const data = await res.json();
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401) return redirectToLoginForCheckout();
   if (!res.ok) return toast(data.error);
   sessionStorage.removeItem("checkoutKey");
   cart = [];
@@ -764,79 +808,165 @@ if($("checkoutBtn"))$("checkoutBtn").onclick = async () => {
         try { localStorage.setItem(window.__deliveryKey || "atelier-delivery-guest", JSON.stringify(data)); } catch {}
       });
   }
-  fetch("/api/auth/me")
-    .then((r) => (r.ok ? r.json() : null))
-    .then((user) => {
-      currentUser = user;
+  // Auth display without a LOG IN flash: CSS keeps the static login
+  // pill as a neutral same-size placeholder until auth is known. A
+  // display-only cache (first name + avatar, never a token/id) lets a
+  // signed-in header render instantly on refresh; /api/auth/me then
+  // verifies it and corrects or clears it.
+  const AUTH_DISPLAY_KEY = "atelier-auth-display-v1";
+  const clearAuthDisplay = () => {
+    try { localStorage.removeItem(AUTH_DISPLAY_KEY); } catch {}
+  };
+  const readAuthDisplay = () => {
+    try {
+      const cached = JSON.parse(localStorage.getItem(AUTH_DISPLAY_KEY) || "null");
+      if (!cached || typeof cached.name !== "string" || !cached.name.trim()) return null;
+      return {
+        name: cached.name.trim().slice(0, 80),
+        avatar: typeof cached.avatar === "string" && cached.avatar.length <= 100000
+          ? cached.avatar : "",
+      };
+    } catch { return null; }
+  };
+  const cacheAuthDisplay = (user) => {
+    try {
+      localStorage.setItem(AUTH_DISPLAY_KEY, JSON.stringify({
+        name: String(user.name || "").trim().slice(0, 80),
+        avatar: typeof user.avatar === "string" && user.avatar.length <= 100000
+          ? user.avatar : "",
+      }));
+    } catch {}
+  };
+  const renderLoggedInHeader = (display) => {
+    const firstName = String(display.name || "").trim().split(/\s+/)[0] || "Account";
+    let av = $("avatarCircle");
+    if (!av) {
+      av = document.createElement("a");
+      av.id = "avatarCircle";
+      av.href = "/account.html";
+      av.title = "My profile";
+      av.style.cssText = "width:36px;height:36px;border-radius:50%;background:#b4552d;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;overflow:hidden;flex:none;text-decoration:none";
+      const actions = document.querySelector(".nav-actions");
       const link = $("accountLink");
-      if (link)
-        link.textContent = user ? "Hi, " + user.name.split(" ")[0] : "Log in";
-        if (user && !$("avatarCircle")) {
-          const av = document.createElement("a");
-          av.id = "avatarCircle";
-          av.href = "/account.html";
-          av.title = "My profile";
-          av.style.cssText = "margin-left:14px;margin-right:-8px;width:34px;height:34px;border-radius:50%;background:#b4552d;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;overflow:hidden;flex:none;text-decoration:none";
-          av.innerHTML = user.avatar
-            ? `<img src="${esc(user.avatar)}" alt="" style="width:100%;height:100%;object-fit:cover">`
-            : esc(user.name.trim()[0].toUpperCase());
-          const brand = document.querySelector(".brand");
-          const nameLink = document.createElement("a");
-          nameLink.href = "/account.html";
-          nameLink.className = "account-name";
-          nameLink.textContent = user.name.split(" ")[0];
-          nameLink.style.cssText = "margin-right:-10px;font-weight:700;color:inherit;text-decoration:none;white-space:nowrap";
-          const menu = document.querySelector(".page-menu");
-          if (menu) { link.before(av); av.after(nameLink); }
-          else link.before(av);
-          link.remove();
+      if (link) link.before(av);
+      else if (actions) actions.prepend(av);
+    }
+    av.innerHTML = display.avatar
+      ? `<img src="${esc(display.avatar)}" alt="" style="width:100%;height:100%;object-fit:cover">`
+      : esc(firstName[0].toUpperCase());
+    let nameLink = document.querySelector(".account-name");
+    if (!nameLink) {
+      nameLink = document.createElement("a");
+      nameLink.href = "/account.html";
+      nameLink.className = "account-name";
+      av.after(nameLink);
+    }
+    nameLink.textContent = firstName;
+    $("accountLink")?.remove();
+    if (!$("logoutLink")) {
+      const out = document.createElement("a");
+      out.id = "logoutLink";
+      out.className = "account-link";
+      out.href = "#";
+      out.textContent = "Log out";
+      out.onclick = async (e) => {
+        e.preventDefault();
+        clearAuthDisplay();
+        await fetch("/api/auth/logout", { method: "POST" });
+        try {
+          Object.keys(localStorage)
+            .filter((k) => k.startsWith("atelier-delivery"))
+            .forEach((k) => localStorage.removeItem(k));
+        } catch {}
+        try { sessionStorage.setItem("atelier-toast", "Logged out"); } catch {}
+        location.href = imgPrefix + "index.html";
+      };
+      (document.querySelector(".nav-actions") || document.querySelector(".page-menu"))?.appendChild(out);
+    }
+    document.documentElement.classList.add("auth-ready");
+  };
+  const renderLoggedOutHeader = () => {
+    $("avatarCircle")?.remove();
+    document.querySelector(".account-name")?.remove();
+    // Account page has a static logout link in the menu; hide it for
+    // guests instead of removing page markup.
+    const logout = $("logoutLink");
+    if (logout) {
+      if (logout.closest(".nav-actions")) logout.remove();
+      else logout.style.display = "none";
+    }
+    if (!$("accountLink")) {
+      const a = document.createElement("a");
+      a.id = "accountLink";
+      a.className = "account-link";
+      a.href = "/login";
+      a.textContent = "Log in";
+      (document.querySelector(".nav-actions") || document.querySelector(".page-menu"))?.prepend(a);
+    } else {
+      $("accountLink").textContent = "Log in";
+    }
+    document.documentElement.classList.add("auth-ready");
+  };
+  // Any logout control (including account.html's static one) clears
+  // the display cache before navigation, so the next page cannot
+  // briefly resurrect the signed-in header.
+  document.addEventListener("click", (e) => {
+    if (e.target.closest?.("#logoutLink")) clearAuthDisplay();
+  });
+
+  if (!location.pathname.startsWith("/admin")) {
+    const cachedDisplay = readAuthDisplay();
+    if (cachedDisplay) renderLoggedInHeader(cachedDisplay);
+
+    const authController = typeof AbortController !== "undefined"
+      ? new AbortController() : null;
+    const authTimeout = authController
+      ? setTimeout(() => authController.abort(), 3500) : null;
+    fetch("/api/auth/me", authController ? { signal: authController.signal } : undefined)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((user) => {
+        currentUser = user;
+        if (user) {
+          cacheAuthDisplay(user);
+          renderLoggedInHeader(user);
+        } else {
+          clearAuthDisplay();
+          renderLoggedOutHeader();
         }
-      if (user && link && !$("logoutLink") && !location.pathname.startsWith("/admin")) {
-        const out = document.createElement("a");
-        out.id = "logoutLink";
-        out.className = "account-link";
-        out.href = "#";
-        out.textContent = "Log out";
-        out.onclick = async (e) => {
-          e.preventDefault();
-          await fetch("/api/auth/logout", { method: "POST" });
+        if (!user) {
+          for (const id of ["deliveryName","deliveryPhone","deliveryPhone2","deliveryAddress","deliveryNotes"])
+            if ($(id)) $(id).value = "";
+        }
+        if (user) {
+          window.__deliveryKey = "atelier-delivery-" + user.id;
           try {
-            Object.keys(localStorage)
-              .filter((k) => k.startsWith("atelier-delivery"))
-              .forEach((k) => localStorage.removeItem(k));
+            const saved = JSON.parse(localStorage.getItem(window.__deliveryKey) || "{}");
+            for (const id of ["deliveryName","deliveryPhone","deliveryPhone2","deliveryAddress","deliveryCity","deliveryNotes"])
+              if (saved[id] && $(id)) $(id).value = saved[id];
           } catch {}
-          try { sessionStorage.setItem("atelier-toast", "Logged out"); } catch {}
-          location.href = imgPrefix + "index.html";
-        };
-        (document.querySelector(".nav-actions") || document.querySelector(".page-menu") || link.parentNode).appendChild(out);
-      }
-      if (!user) {
-        for (const id of ["deliveryName","deliveryPhone","deliveryPhone2","deliveryAddress","deliveryNotes"])
-          if ($(id)) $(id).value = "";
-      }
-      if (user) {
-        window.__deliveryKey = "atelier-delivery-" + user.id;
-        try {
-          const saved = JSON.parse(localStorage.getItem(window.__deliveryKey) || "{}");
-          for (const id of ["deliveryName","deliveryPhone","deliveryPhone2","deliveryAddress","deliveryCity","deliveryNotes"])
-            if (saved[id] && $(id)) $(id).value = saved[id];
-        } catch {}
-        cartKey = "atelier-cart-" + user.id;
-        const own = readCart(cartKey);
-        // Merge the guest cart into the account cart so nothing is lost
-        for (const item of cart) {
-          const existing = own.find((x) => x._id === item._id && (x.size || "") === (item.size || ""));
-          if (existing) existing.quantity += item.quantity;
-          else own.push(item);
+          cartKey = "atelier-cart-" + user.id;
+          const own = readCart(cartKey);
+          // Merge the guest cart into the account cart so nothing is lost
+          for (const item of cart) {
+            const existing = own.find((x) => x._id === item._id && (x.size || "") === (item.size || ""));
+            if (existing) existing.quantity += item.quantity;
+            else own.push(item);
+          }
+          cart = own;
+          try {
+            localStorage.removeItem("atelier-cart-guest");
+          } catch {}
+          renderCart();
         }
-        cart = own;
-        try {
-          localStorage.removeItem("atelier-cart-guest");
-        } catch {}
-        renderCart();
-      }
-    })
-    .catch(() => {});
+      })
+      .catch(() => {
+        // Network/timeout: keep a cached signed-in header if we have
+        // one; otherwise reveal LOG IN rather than a stuck placeholder.
+        if (!cachedDisplay) renderLoggedOutHeader();
+        else document.documentElement.classList.add("auth-ready");
+      })
+      .finally(() => { if (authTimeout) clearTimeout(authTimeout); });
+  }
 })();
 
 // ---------- Seed ----------
