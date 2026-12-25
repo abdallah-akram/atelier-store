@@ -248,9 +248,104 @@ test("upload limit stays under Vercel 4.5 MB with friendly 413", () => {
   const src = read("backend.js");
   assert.match(src, /express\.json\(\{ limit: "4mb" \}\)/);
   assert.match(src, /entity\.too\.large/);
-  assert.match(read("public/script.js"), /f\.size > 3 \* 1024 \* 1024/);
+  assert.match(read("public/script.js"), /f\.size > 2\.8 \* 1024 \* 1024/);
 });
 
 test("package.json pins Node 22.x LTS", () => {
   assert.equal(JSON.parse(read("package.json")).engines.node, "22.x");
+});
+
+// --- Manus journal NO-GO fixes (2026-12-25) ---
+test("appliedOps idempotency: crash before markDone, retry moves stock once", async () => {
+  const ops = helpers.makeStockOps("deduct", [{ product: "p1", size: "M", quantity: 2 }]);
+  const product = { stock: 5, appliedStockOps: [] };
+  // Mirrors deductSize: conditional on token absent + enough stock, $inc
+  // and $addToSet in one atomic update.
+  const applyWithToken = (op) => {
+    const token = helpers.stockOpToken("order1", op);
+    if (product.appliedStockOps.includes(token)) return; // replay = no-op
+    assert.ok(product.stock >= op.quantity);
+    product.stock -= op.quantity;
+    product.appliedStockOps.push(token);
+  };
+  let crashOnce = true;
+  const store = { ops: ops.map((o) => ({ ...o })) };
+  const adapter = {
+    async claim(op) {
+      const row = store.ops.find((o) => o.key === op.key);
+      if (!row || row.state === "done") return false;
+      if (row.state === "applying" && crashOnce) return false; // stale reclaim after crash
+      row.state = "applying"; return true;
+    },
+    async markDone(op) {
+      if (crashOnce) { crashOnce = false; throw new Error("crash before markDone"); }
+      store.ops.find((o) => o.key === op.key).state = "done";
+    },
+    async markPending() {},
+    async readOps() { return store.ops.map((o) => ({ ...o })); },
+    async applyOp(op) { applyWithToken(op); },
+  };
+  await assert.rejects(() => helpers.runStockOps(ops, adapter), /crash before markDone/);
+  assert.equal(product.stock, 3); // movement landed
+  await helpers.runStockOps(store.ops, adapter); // reclaim + replay
+  assert.equal(product.stock, 3); // not deducted twice
+  assert.equal(store.ops[0].state, "done");
+  const src = read("backend.js");
+  assert.match(src, /filter\.appliedStockOps = \{ \$ne: token \}/);
+  assert.match(src, /update\.\$addToSet = \{ appliedStockOps: token \}/);
+  assert.match(src, /delete p\.appliedStockOps/);
+});
+
+test("edit/cancel claim exclusivity: only one claim wins", () => {
+  // Mirrors the atomic claim filters: both require noStockClaimInFlight,
+  // edit also requires status pending, cancel sets status cancelled.
+  const order = { status: "pending", editState: "", checkoutState: "" };
+  const noClaim = (o) => !o.editState && !o.checkoutState;
+  const claimEdit = (o) => {
+    if (o.status !== "pending" || !noClaim(o)) return false;
+    o.editState = "applying"; return true;
+  };
+  const claimCancel = (o) => {
+    if (o.status === "cancelled" || !noClaim(o)) return false;
+    o.status = "cancelled"; return true;
+  };
+  assert.equal(claimEdit(order), true);
+  assert.equal(claimCancel(order), false); // cancel cannot replace edit journal
+  const order2 = { status: "pending", editState: "", checkoutState: "" };
+  assert.equal(claimCancel(order2), true);
+  assert.equal(claimEdit(order2), false); // edit cannot start after cancel
+  const src = read("backend.js");
+  assert.ok((src.match(/\.\.\.noStockClaimInFlight/g) || []).length >= 4);
+});
+
+test("checkout compensation: durable journal, retry restores once", async () => {
+  const deducts = helpers.makeStockOps("deduct", [{ product: "p1", size: "M", quantity: 2 }]);
+  deducts[0].state = "done";
+  const comp = helpers.planCompensationOps("order1", deducts, deducts);
+  assert.equal(comp.length, 1);
+  assert.equal(comp[0].kind, "restore");
+  assert.equal(comp[0].compensates, helpers.stockOpToken("order1", deducts[0]));
+  // Already-compensated landed ops are not planned again.
+  assert.equal(helpers.planCompensationOps("order1", deducts, [...deducts, ...comp]).length, 0);
+  let stock = 3, failOnce = true;
+  const applied = new Set();
+  const { store, adapter } = memoryJournal(comp, async (op) => {
+    if (failOnce) { failOnce = false; throw new Error("db down"); }
+    const token = helpers.stockOpToken("order1", op);
+    if (!applied.has(token)) { applied.add(token); stock += op.quantity; }
+  });
+  await assert.rejects(() => helpers.runStockOps(comp, adapter), /db down/);
+  await helpers.runStockOps(store.ops, adapter); // recovery retry
+  assert.equal(stock, 5);
+  const src = read("backend.js");
+  assert.match(src, /checkoutState: "applying",\s+clientCheckoutKey,\s+stockOps: makeStockOps\("deduct"/);
+  assert.match(src, /recoverCheckoutOrders\(\)\.catch/);
+  assert.match(src, /setInterval\(/);
+  assert.match(src, /runCompensationJournal/);
+});
+
+test("image cap leaves base64 headroom under the 4mb JSON limit", () => {
+  assert.match(read("public/script.js"), /f\.size > 2\.8 \* 1024 \* 1024/);
+  assert.match(read("backend.js"), /under 2\.8 MB/);
+  assert.ok(2.8 * 4 / 3 < 4); // base64 expansion stays under 4 MiB
 });
