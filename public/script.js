@@ -1092,15 +1092,11 @@ document.querySelectorAll("footer a").forEach((a) => {
 
 
 
-document.querySelectorAll('a[href^="mailto:"]').forEach((a) => { a.href = (location.pathname.startsWith("/admin") ? "../" : "") + "support.html"; });
 
 document.querySelectorAll('a[href^="tel:"]').forEach((a) => { a.href = "https://wa.me/201024890864"; a.target = "_blank"; a.rel = "noopener"; });
 
 // Review fixes
 document.querySelectorAll("footer *").forEach((el) => {
-  if (el.children.length === 0 && /Privacy|Terms|Shipping/.test(el.textContent)) {
-    el.innerHTML = '<a href="support.html">Privacy</a> · <a href="support.html">Terms</a> · <a href="support.html">Shipping & returns</a>';
-  }
   if (el.children.length === 0 && el.textContent.includes("daysReturns")) el.textContent = el.textContent.replace("daysReturns", "days · Returns");
 });
 const drawer = document.querySelector(".cart-drawer, #cartDrawer");
