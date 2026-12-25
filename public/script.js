@@ -861,7 +861,7 @@ if($("checkoutBtn"))$("checkoutBtn").onclick = async () => {
       nameLink.className = "account-name";
       av.after(nameLink);
     }
-    nameLink.textContent = firstName;
+    nameLink.textContent = display.name;
     $("accountLink")?.remove();
     if (!$("logoutLink")) {
       const out = document.createElement("a");
@@ -1061,6 +1061,7 @@ if (location.pathname.startsWith("/admin")) {
 function enhanceSelect(sel) {
   if (sel.classList.contains("enhanced") || sel.id === "sort") return;
   sel.classList.add("enhanced");
+  sel.addEventListener("change",()=>{const b=sel.parentNode?.querySelector(".custom-select-btn"); if(b) b.textContent=sel.options[sel.selectedIndex]?.textContent||"Choose";});
   const wrap = document.createElement("div");
   wrap.className = "custom-select";
   const btn = document.createElement("button");
@@ -1123,16 +1124,7 @@ if (location.pathname.startsWith("/admin")) {
   }
 }
 
-// Floating back arrow (hidden on the homepage)
-if (!["/", "/index.html"].includes(location.pathname)) {
-  const back = document.createElement("button");
-  back.className = "back-arrow";
-  back.style.cssText = "position:fixed;top:96px;left:22px;z-index:999;width:46px;height:46px;border-radius:50%;border:0;background:#2b211a;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 16px 36px rgba(24,16,10,.35);display:grid;place-items:center";
-  back.textContent = "←";
-  back.title = "Back";
-  back.onclick = () => (history.length > 1 ? history.back() : (location.href = "/"));
-  document.body.appendChild(back);
-}
+// Back arrow removed at owner request
 
 // Rating card after confirming an order + average badge at the top
 function showRatingCard() {
@@ -1285,7 +1277,8 @@ btn.style.display=shownCount>=cards.length?"none":"block";}
 setTimeout(paginate,800);
 const og=document.createElement("meta");og.setAttribute("property","og:image");og.content=location.origin+"/images/hero-home.jpg";document.head.appendChild(og);
 // Price filter
-const sortEl=document.querySelector("select");
+let sortEl=document.getElementById("sort");
+if(sortEl && !document.getElementById("productsGrid")) sortEl=null;
 if(sortEl&&!document.getElementById("priceFilter")){const f=document.createElement("select");f.id="priceFilter";
 f.innerHTML='<option value="">All prices</option><option value="1000">Under 1,000 EGP</option><option value="3000">Under 3,000 EGP</option><option value="999999">3,000+ EGP</option>';
 f.onchange=()=>{document.querySelectorAll(".product").forEach(c=>{const m=c.textContent.replace(/,/g,"").match(/(\d+)\s*EGP/);const price=m?+m[1]:0;
