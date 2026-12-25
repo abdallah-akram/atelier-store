@@ -2,8 +2,8 @@
 if (!document.querySelector('link[rel="icon"]')) {
   const fav = document.createElement("link");
   fav.rel = "icon";
-  fav.type = "image/svg+xml";
-  fav.href = "/images/favicon.svg?v=2";
+  fav.type = "image/png";
+  fav.href = "/favicon.png";
   document.head.appendChild(fav);
 }
 let editingId = null;
@@ -706,15 +706,14 @@ if($("checkoutBtn"))$("checkoutBtn").onclick = async () => {
 // ---------- Account link + delivery form (injected, all pages) ----------
 (function setupAccount() {
   const cartBtn = $("cartBtn");
-  // Move cart out of the blurred nav so position:fixed floats over the page
-  if (cartBtn) document.body.appendChild(cartBtn);
+  // Cart stays in the header (mockup layout), next to search/account.
   if (cartBtn && !$("accountLink")) {
     const a = document.createElement("a");
     a.id = "accountLink";
     a.className = "account-link";
     a.href = "/login";
     a.textContent = "Log in";
-    (document.querySelector(".page-menu") || document.querySelector(".nav-actions"))?.prepend(a);
+    (document.querySelector(".nav-actions") || document.querySelector(".page-menu"))?.prepend(a);
   }
   const drawer = $("cartDrawer");
   if (drawer && $("checkoutBtn") && !$("deliveryForm")) {
@@ -808,7 +807,7 @@ if($("checkoutBtn"))$("checkoutBtn").onclick = async () => {
           try { sessionStorage.setItem("atelier-toast", "Logged out"); } catch {}
           location.href = imgPrefix + "index.html";
         };
-        (document.querySelector(".page-menu") || link.parentNode).appendChild(out);
+        (document.querySelector(".nav-actions") || document.querySelector(".page-menu") || link.parentNode).appendChild(out);
       }
       if (!user) {
         for (const id of ["deliveryName","deliveryPhone","deliveryPhone2","deliveryAddress","deliveryNotes"])
