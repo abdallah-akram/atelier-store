@@ -1972,3 +1972,10 @@ table.size td{padding:13px 14px;border-top:1px solid #e4d8c4}
 .account-name:hover{color:var(--terra)}
 #logoutLink{transform:translateY(3px)}
 .nav-actions{gap:12px}
+
+/* Add-to-cart colour before a size is chosen (Abdallah 2026-12-25):
+   muted and clearly locked until a size is selected, full colour after. */
+.pbtn.add:disabled{background:#e9dfd0;color:#8a7a68;border-color:#d8cbb8;opacity:1;cursor:not-allowed}
+.pbtn.add:disabled:hover{background:#e9dfd0;border-color:#d8cbb8}
+#addCurrent{background:#b4552d;color:#fff;cursor:pointer}
+#addCurrent:disabled{background:#e9dfd0;color:#8a7a68;cursor:not-allowed}
