@@ -14,13 +14,34 @@
 <script>
 const o=JSON.parse(sessionStorage.getItem("lastOrder")||"{}");
 const method=o.paymentMethod||"Cash on delivery";
-let pay="";
-if(method==="Cash on delivery") pay="<p>Pay in cash when your order arrives.</p>";
-else if(method==="Vodafone Cash") pay="<p>Send the total to Vodafone Cash <b>01024890864</b>, then send the receipt on WhatsApp.</p>";
-else if(method==="InstaPay") pay="<p>Transfer the total via InstaPay to <b>01024890864</b>, then send the receipt on WhatsApp.</p>";
 const safeMethod=["Cash on delivery","InstaPay","Vodafone Cash"].includes(method)?method:"Cash on delivery";
-const wa=safeMethod==="Cash on delivery"?"":`<p class="confirm-wa"><a href="https://wa.me/201024890864" target="_blank" rel="noopener">Send payment receipt on WhatsApp</a></p>`;
-document.getElementById("box").innerHTML=`<p class="confirm-order">Order number <strong>#${(o.id||"").slice(-6).toUpperCase()}</strong></p><dl class="confirm-rows"><div class="confirm-row"><dt>Total</dt><dd>${(o.total||0).toLocaleString()} EGP</dd></div><div class="confirm-row"><dt>Payment method</dt><dd>${safeMethod}</dd></div><div class="confirm-row"><dt>Shipping</dt><dd>Aramex / Bosta</dd></div></dl><div class="confirm-note">${pay}<p>Delivery in 2–5 working days depending on governorate. Fees are shown at checkout before payment.</p></div>${wa}`;
+const orderNo=(o.id||"").slice(-6).toUpperCase();
+const total=(o.total||0).toLocaleString();
+const PAY_NUMBER="01024890864";
+let pay="";
+if(safeMethod==="Cash on delivery"){
+  pay=`<div class="pay-steps"><h2>Pay on delivery</h2><p class="pay-lead">No payment needed now. Please pay <strong>${total} EGP</strong> in cash when your order arrives.</p></div>`;
+} else {
+  const app=safeMethod==="Vodafone Cash"?"Vodafone Cash":"InstaPay";
+  const waText=encodeURIComponent(`Hello ELLIOT STORE, I paid for order #${orderNo} (${total} EGP) via ${app}. Here is my payment receipt.`);
+  pay=`<div class="pay-steps">
+  <h2>Complete your ${app} payment</h2>
+  <p class="pay-lead">Payment is manual — there is no automatic redirect to ${app}. Follow these steps:</p>
+  <ol class="pay-list">
+    <li><span class="pay-num">1</span><div>Open the <strong>${app}</strong> app on your phone.</div></li>
+    <li><span class="pay-num">2</span><div>Send exactly <strong>${total} EGP</strong> to this number:<div class="pay-number-row"><span class="pay-number" id="payNumber">${PAY_NUMBER}</span><button type="button" class="pay-copy" id="copyPayNumber">Copy number</button></div></div></li>
+    <li><span class="pay-num">3</span><div>Take a screenshot of the payment receipt and send it to us on WhatsApp.<div class="pay-wa-row"><a class="pay-wa-btn" href="https://wa.me/201024890864?text=${waText}" target="_blank" rel="noopener">Send receipt on WhatsApp</a></div></div></li>
+    <li><span class="pay-num">4</span><div>Your order is confirmed once we receive the receipt. We will prepare it for delivery.</div></li>
+  </ol>
+  </div>`;
+}
+document.getElementById("box").innerHTML=`<p class="confirm-order">Order number <strong>#${orderNo}</strong></p><dl class="confirm-rows"><div class="confirm-row"><dt>Total</dt><dd>${total} EGP</dd></div><div class="confirm-row"><dt>Payment method</dt><dd>${safeMethod}</dd></div><div class="confirm-row"><dt>Shipping</dt><dd>Aramex / Bosta, 2–5 working days depending on governorate</dd></div></dl>${pay}`;
+const copyBtn=document.getElementById("copyPayNumber");
+if(copyBtn) copyBtn.addEventListener("click",async()=>{
+  try{ await navigator.clipboard.writeText(PAY_NUMBER); copyBtn.textContent="Copied"; }
+  catch{ const r=document.createRange(); r.selectNodeContents(document.getElementById("payNumber")); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); copyBtn.textContent="Select & copy"; }
+  setTimeout(()=>copyBtn.textContent="Copy number",2200);
+});
 </script><footer class="site-footer">
 <div class="footer-grid">
 <div class="footer-about">
