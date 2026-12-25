@@ -2147,3 +2147,6 @@ body .auth-shell.wide #accountPanel>*{grid-column:1;min-width:0!important;max-wi
 body .auth-shell.wide #accountPanel>#ordersBlock{grid-column:2!important;grid-row:1/span 30;min-width:0!important;max-width:100%!important;overflow:hidden}
 body .auth-shell.wide #accountPanel .track-card,body .auth-shell.wide #accountPanel .track-band{max-width:100%!important;box-sizing:border-box}
 @media(max-width:900px){body .auth-shell.wide #accountPanel{grid-template-columns:minmax(0,1fr)!important}body .auth-shell.wide #accountPanel>#ordersBlock{grid-column:1!important;grid-row:auto}}
+/* Account shell fit inside padded hero */
+body .auth-hero{padding-left:2vw!important;padding-right:2vw!important;box-sizing:border-box;max-width:100vw;overflow:hidden}
+body .auth-shell,body .auth-shell.wide{width:100%!important;max-width:1400px!important;margin-left:auto!important;margin-right:auto!important}

@@ -32,10 +32,37 @@ tr:last-child td{border-bottom:0}
 .delete-order{padding:11px 18px;border:1px solid #e3b7a5;border-radius:999px;background:#fff;color:#b4552d;font:inherit;font-weight:700;cursor:pointer;transition:.2s}
 .pay-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px;margin-left:8px}.pay-unpaid{background:#fbe9e0;color:#b4552d}.pay-receipt_uploaded{background:#fdf3d7;color:#8a6d00}.pay-verified{background:#e2f2e4;color:#2e7d32}.pay-rejected{background:#fde3e3;color:#b3261e}.pay-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pay-actions button{padding:9px 16px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;border:1px solid #d8cbb8;background:#fff}.pay-verify{background:#2e7d32!important;color:#fff;border-color:#2e7d32!important}.pay-reject{color:#b3261e}.receipt-img{max-width:min(520px,100%);border-radius:12px;border:1px solid #e4d8c4;margin-top:12px;display:block}
 .delete-order:hover{background:#b4552d;color:#fff;transform:translateY(-1px);box-shadow:0 8px 20px rgba(180,85,45,.35)}
+
+.admin-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#26221d;color:#fff;padding:14px 40px;border-bottom:3px solid #b4552d}
+.admin-nav .brand{font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:700;letter-spacing:.04em;margin-right:18px;color:#fff;text-decoration:none}
+.admin-nav .brand em{color:#e08a5f;font-style:normal}
+.admin-nav a.navlink{color:#f3ead9;text-decoration:none;font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px;border:1px solid transparent}
+.admin-nav a.navlink:hover{border-color:#c9b99f;color:#fff}
+.admin-nav a.navlink.active{background:#b4552d;color:#fff}
+.admin-nav .spacer{flex:1}
+.admin-nav form{margin:0}
+.admin-nav .logout{background:transparent;color:#f3ead9;border:1.5px solid #c9b99f;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.admin-nav .logout:hover{background:#b4552d;border-color:#b4552d;color:#fff}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0 6px}
+#orderSearch{flex:1;min-width:240px;height:50px;box-sizing:border-box;padding:0 20px;border:1.5px solid #d8cbb8;border-radius:999px;background:#fff;font:inherit;font-size:15px;color:#26221d}
+#orderSearch:focus{outline:2px solid rgba(180,85,45,.25);border-color:#b4552d}
+.export-csv{height:50px;padding:0 26px;border:0;border-radius:999px;background:#26221d;color:#fff;font:inherit;font-weight:700;font-size:14px;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 20px rgba(38,34,29,.18);transition:.2s}
+.export-csv:hover{background:#b4552d;transform:translateY(-1px)}
+.tab{transition:.2s}.tab:hover{border-color:#b4552d;color:#b4552d;transform:translateY(-1px)}
+.tab.active:hover{color:#fff}
+@media(max-width:820px){.admin-nav{padding:12px 14px}.admin-nav .brand{margin-right:6px;font-size:17px}.toolbar{flex-direction:column;align-items:stretch}.export-csv{width:100%}}
 </style></head><body>
+<nav class="admin-nav">
+<a class="brand" href="/admin/index.html">ELLIOT <em>STORE</em> Admin</a>
+<a class="navlink" href="/admin/index.html">Dashboard</a>
+<a class="navlink active" href="/admin/orders.html">Orders</a>
+<a class="navlink" href="/admin/index.html#products">Products</a>
+<a class="navlink" href="/" target="_blank" rel="noopener">View store</a>
+<span class="spacer"></span>
+<form method="post" action="/admin/logout"><button class="logout" type="submit">Log out</button></form>
+</nav>
 <div class="orders-wrap">
-<a class="back" href="/admin">← Back to dashboard</a>
-<h1>Orders</h1><input id="orderSearch" placeholder="Search phone or customer" oninput="queueSearch()"><button onclick="exportCsv()">Export CSV</button><p class="muted">Each customer order in its own table. Change the status and the customer sees it in Track my orders.</p>
+<h1>Orders</h1><div class="toolbar"><input id="orderSearch" placeholder="Search phone or customer" oninput="queueSearch()"><button class="export-csv" onclick="exportCsv()">Export CSV</button></div><p class="muted">Each customer order in its own table. Change the status and the customer sees it in Track my orders.</p>
 <div id="orders"><p class="muted">Loading orders…</p></div>
 </div>
 <script>
