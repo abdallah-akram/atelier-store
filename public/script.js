@@ -1060,7 +1060,7 @@ async function loadSiteRating() {
       badge = document.createElement("span");
       badge.id = "siteRatingBadge";
       badge.style.cssText = "font-size:13px;font-weight:600;color:#b4552d;white-space:nowrap";
-      document.querySelector(".brand")?.after(badge);
+      (document.querySelector(".nav-actions") || document.querySelector(".brand"))?.prepend(badge);
     }
     badge.textContent = "★ " + r.average + " (" + r.count + ")";
   } catch {}
