@@ -1966,3 +1966,9 @@ table.size td{padding:13px 14px;border-top:1px solid #e4d8c4}
 .track-total{font-size:19px;color:var(--terra-dark);white-space:nowrap}
 @media(max-width:560px){.track-band small{display:none}.track-band{padding:14px 16px}.track-title{font-size:25px}}
 .cart-btn{display:inline-flex!important;visibility:visible!important;opacity:1!important}
+/* Logged-in account group: avatar + name + log out, nudged down (Abdallah) */
+#avatarCircle{width:36px!important;height:36px!important;margin:0!important;border:2px solid #c9b99f;box-shadow:0 2px 8px rgba(38,34,29,.15);transform:translateY(3px)}
+.account-name{font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;margin:0!important;transform:translateY(3px)}
+.account-name:hover{color:var(--terra)}
+#logoutLink{transform:translateY(3px)}
+.nav-actions{gap:12px}
