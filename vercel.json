@@ -48,24 +48,29 @@
   ],
   "rewrites": [
     {
+      "source": "/api/:path*",
+      "destination": "/api"
+    },
+    {
       "source": "/admin",
-      "destination": "/backend.js"
+      "destination": "/api"
     },
     {
       "source": "/admin/:path*",
-      "destination": "/backend.js"
-    },
-    {
-      "source": "/api/:path*",
-      "destination": "/backend.js"
+      "destination": "/api"
     },
     {
       "source": "/login",
-      "destination": "/backend.js"
+      "destination": "/api"
     },
     {
       "source": "/register",
-      "destination": "/backend.js"
+      "destination": "/api"
     }
-  ]
+  ],
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{admin,public}/**"
+    }
+  }
 }
