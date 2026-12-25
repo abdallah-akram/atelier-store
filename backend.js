@@ -21,13 +21,23 @@ const PORT = process.env.PORT || 3000;
 // by the global error handler instead of reaching the database first.
 // The 4mb limit lets the dashboard upload a product image from the device
 // while staying under Vercel's 4.5 MB serverless request limit (base64
-// inflates image data by about a third, so the client caps images at 3 MB).
+// inflates image data by about a third, so the client caps images at 2.8 MB).
 app.use(express.json({ limit: "4mb" }));
 let dbReady = null;
+let lastCheckoutRecovery = 0;
 app.use("/api", async (req, res, next) => {
   try {
     if (!dbReady) dbReady = connectDB();
     await dbReady;
+    // Opportunistic recovery sweep (throttled): serverless instances may
+    // never run main()'s interval, so live traffic also resumes any
+    // interrupted checkout journal. Fire-and-forget; claims + tokens
+    // make concurrent sweeps safe.
+    if (Date.now() - lastCheckoutRecovery > 60 * 1000) {
+      lastCheckoutRecovery = Date.now();
+      recoverCheckoutOrders().catch((err) =>
+        console.error("Checkout recovery failed", err.message));
+    }
     next();
   } catch (err) {
     dbReady = null;
@@ -393,6 +403,7 @@ const publicProduct = (product, admin) => {
   p.inStock = total > 0;
   p.lowStock = total > 0 && total <= 5;
   if (admin) p.stock = total; else delete p.stock;
+  delete p.appliedStockOps; // internal idempotency tokens, never exposed
   return p;
 };
 async function ensureProductSizes(productId) {
@@ -408,25 +419,47 @@ async function ensureProductSizes(productId) {
   return product;
 }
 // Atomic per-size deduction: succeeds only if that size has enough stock.
-async function deductSize(productId, size, quantity) {
+// With a journal token, the token is recorded on the product in the same
+// atomic update and the filter refuses a token that already landed, so
+// replaying the op after a crash cannot deduct twice.
+async function deductSize(productId, size, quantity, token) {
   await ensureProductSizes(productId);
-  return Product.findOneAndUpdate(
-    { _id: productId, sizes: { $elemMatch: { label: size, stock: { $gte: quantity } } } },
-    { $inc: { "sizes.$.stock": -quantity, stock: -quantity } },
-    { returnDocument: "after" },
-  );
+  const filter = { _id: productId, sizes: { $elemMatch: { label: size, stock: { $gte: quantity } } } };
+  const update = { $inc: { "sizes.$.stock": -quantity, stock: -quantity } };
+  if (token) {
+    filter.appliedStockOps = { $ne: token };
+    update.$addToSet = { appliedStockOps: token };
+  }
+  return Product.findOneAndUpdate(filter, update, { returnDocument: "after" });
 }
-async function restoreSize(productId, size, quantity) {
+async function stockOpAlreadyApplied(productId, token) {
+  if (!productId || !token) return false;
+  const product = await Product.findById(productId, "appliedStockOps").lean();
+  return !!product && (product.appliedStockOps || []).includes(token);
+}
+async function restoreSize(productId, size, quantity, token) {
   if (!productId || !quantity) return;
   const label = SIZE_LABELS.includes(String(size)) ? String(size) : "One size";
-  const r = await Product.updateOne(
-    { _id: productId, "sizes.label": label },
-    { $inc: { "sizes.$.stock": quantity, stock: quantity } },
-  );
-  if (!r.matchedCount) {
-    const pushed = await Product.updateOne({ _id: productId }, { $push: { sizes: { label, stock: quantity } }, $inc: { stock: quantity } });
-    if (!pushed.matchedCount) throw new Error("Product not found for stock restore");
+  const filter = { _id: productId, "sizes.label": label };
+  const update = { $inc: { "sizes.$.stock": quantity, stock: quantity } };
+  if (token) {
+    filter.appliedStockOps = { $ne: token };
+    update.$addToSet = { appliedStockOps: token };
   }
+  const r = await Product.updateOne(filter, update);
+  if (r.matchedCount) return;
+  // No match: either this op already landed (crash replay) or the size
+  // row is missing and has to be created with the restored quantity.
+  if (await stockOpAlreadyApplied(productId, token)) return;
+  const pushFilter = { _id: productId, "sizes.label": { $ne: label } };
+  const pushUpdate = { $push: { sizes: { label, stock: quantity } }, $inc: { stock: quantity } };
+  if (token) {
+    pushFilter.appliedStockOps = { $ne: token };
+    pushUpdate.$addToSet = { appliedStockOps: token };
+  }
+  const pushed = await Product.updateOne(pushFilter, pushUpdate);
+  if (!pushed.matchedCount && !(await stockOpAlreadyApplied(productId, token)))
+    throw new Error("Product not found for stock restore");
 }
 const restoreItems = async (items) => {
   for (const i of items || []) await restoreSize(i.product, i.size, i.quantity);
@@ -434,23 +467,28 @@ const restoreItems = async (items) => {
 const PAYMENT_METHODS = ["Cash on delivery", "InstaPay", "Vodafone Cash"];
 
 // ---------- Stock journal: idempotent, retry-safe stock movements ----------
-// Order edit/cancel first persist the intended stock movements as ops on
-// the order document, then apply them one by one. Each op is claimed with
-// a conditional atomic update (pending -> applying) before stock moves and
-// marked done afterwards, so:
+// Checkout/edit/cancel first persist the intended stock movements as ops
+// on the order document, then apply them one by one. Each op is claimed
+// with a conditional atomic update (pending -> applying) before stock
+// moves and marked done afterwards. The movement itself is idempotent:
+// the op's unique token is written to the product's appliedStockOps in
+// the same atomic update as the stock $inc, and that update refuses a
+// token that already landed. So:
 //  - a failure mid-way leaves pending ops that a retry resumes,
 //  - two concurrent retries cannot apply the same op twice,
+//  - a crash after stock moved but before markDone replays as a no-op
+//    (token already on the product), never as a second movement,
 //  - the order document itself is only finalised after its ops are done,
-//    and finalising is conditional on the edit/cancel claim, so a save
-//    failure after stock moved is retried, not compensated blindly.
+//    and finalising is conditional on the checkout/edit/cancel claim.
 // An op stuck in "applying" (worker died after claiming) becomes
-// reclaimable after STOCK_OP_STALE_MS.
+// reclaimable after STOCK_OP_STALE_MS; the token makes that safe.
 const STOCK_OP_STALE_MS = 60 * 1000;
 const stockOpKey = (kind, product, size, quantity, index) =>
   [kind, String(product), size, quantity, index].join("|");
 const makeStockOps = (kind, lines) =>
   lines.filter((l) => l.quantity > 0).map((l, i) => ({
     key: stockOpKey(kind, l.product, l.size || "One size", l.quantity, i),
+    opId: crypto.randomUUID(),
     kind,
     product: l.product,
     size: l.size || "One size",
@@ -458,10 +496,25 @@ const makeStockOps = (kind, lines) =>
     state: "pending",
     claimedAt: null,
   }));
+// Token recorded on the product when an op lands. Ops journalled before
+// opId existed fall back to order+key, which still identifies that one
+// in-flight journal uniquely.
+const stockOpToken = (orderId, op) => op.opId || String(orderId) + "|legacy|" + op.key;
 const insufficientStock = () => {
   const err = new Error("Not enough stock for a product");
   err.code = "INSUFFICIENT_STOCK";
   return err;
+};
+const stockOpsIncomplete = () => {
+  const err = new Error("Stock update still in progress; retry");
+  err.code = "STOCK_OPS_INCOMPLETE";
+  return err;
+};
+// No checkout/edit/cancel claim may start while another is in flight on
+// the same order; every claim filter carries this condition atomically.
+const noStockClaimInFlight = {
+  editState: { $in: ["", null] },
+  checkoutState: { $in: ["", null] },
 };
 // Generic runner; persistence is injected so tests can drive it with an
 // in-memory store and failure injection. Adapter contract:
@@ -482,65 +535,160 @@ async function runStockOps(ops, adapter) {
   }
   const current = await adapter.readOps();
   const unfinished = current.filter((o) => o.state === "pending" || o.state === "applying");
-  if (unfinished.length) {
-    const err = new Error("Stock update still in progress; retry");
-    err.code = "STOCK_OPS_INCOMPLETE";
-    throw err;
-  }
+  if (unfinished.length) throw stockOpsIncomplete();
   return current;
 }
-// Mongo adapter bound to one order document.
-const mongoStockAdapter = (orderId) => ({
-  async claim(op) {
-    const staleBefore = new Date(Date.now() - STOCK_OP_STALE_MS);
-    const claimed = await Order.findOneAndUpdate(
-      { _id: orderId, stockOps: { $elemMatch: { key: op.key, $or: [
-        { state: "pending" },
-        { state: "applying", claimedAt: { $lt: staleBefore } },
-      ] } } },
-      { $set: { "stockOps.$.state": "applying", "stockOps.$.claimedAt": new Date() } },
-      { returnDocument: "after" },
-    );
-    return !!claimed;
-  },
-  async markDone(op) {
-    await Order.updateOne(
-      { _id: orderId, stockOps: { $elemMatch: { key: op.key, state: "applying" } } },
-      { $set: { "stockOps.$.state": "done", "stockOps.$.claimedAt": null } },
-    );
-  },
-  async markPending(op) {
-    await Order.updateOne(
-      { _id: orderId, stockOps: { $elemMatch: { key: op.key, state: "applying" } } },
-      { $set: { "stockOps.$.state": "pending", "stockOps.$.claimedAt": null } },
-    );
-  },
-  async readOps() {
-    const order = await Order.findById(orderId, "stockOps").lean();
-    return order ? order.stockOps || [] : [];
-  },
-  async applyOp(op) {
-    if (op.kind === "deduct") {
-      const product = await deductSize(op.product, op.size, op.quantity);
-      if (!product) throw insufficientStock();
-    } else {
-      await restoreSize(op.product, op.size, op.quantity);
-    }
-  },
-});
+// Mongo adapter bound to one order document. Claim ownership is the
+// claimedAt timestamp this caller wrote: markDone/markPending only
+// touch an op still carrying it, and applyOp re-checks it before moving
+// stock, so a worker whose claim was reclaimed (or whose journal was
+// sealed for compensation) cannot move stock afterwards.
+const mongoStockAdapter = (orderId) => {
+  const claims = new Map();
+  const ownClaim = (op) => {
+    const claimedAt = claims.get(op.key);
+    return claimedAt
+      ? { key: op.key, state: "applying", claimedAt }
+      : { key: op.key, state: "applying" };
+  };
+  return {
+    async claim(op) {
+      const staleBefore = new Date(Date.now() - STOCK_OP_STALE_MS);
+      const claimedAt = new Date();
+      const claimed = await Order.findOneAndUpdate(
+        { _id: orderId, stockOps: { $elemMatch: { key: op.key, $or: [
+          { state: "pending" },
+          { state: "applying", claimedAt: { $lt: staleBefore } },
+        ] } } },
+        { $set: { "stockOps.$.state": "applying", "stockOps.$.claimedAt": claimedAt } },
+        { returnDocument: "after" },
+      );
+      if (claimed) claims.set(op.key, claimedAt);
+      return !!claimed;
+    },
+    async markDone(op) {
+      await Order.updateOne(
+        { _id: orderId, stockOps: { $elemMatch: ownClaim(op) } },
+        { $set: { "stockOps.$.state": "done", "stockOps.$.claimedAt": null } },
+      );
+    },
+    async markPending(op) {
+      await Order.updateOne(
+        { _id: orderId, stockOps: { $elemMatch: ownClaim(op) } },
+        { $set: { "stockOps.$.state": "pending", "stockOps.$.claimedAt": null } },
+      );
+    },
+    async readOps() {
+      const order = await Order.findById(orderId, "stockOps").lean();
+      return order ? order.stockOps || [] : [];
+    },
+    async applyOp(op) {
+      const stillMine = await Order.findOne(
+        { _id: orderId, stockOps: { $elemMatch: ownClaim(op) } }, "_id",
+      ).lean();
+      if (!stillMine) throw stockOpsIncomplete();
+      const token = stockOpToken(orderId, op);
+      if (op.kind === "deduct") {
+        const product = await deductSize(op.product, op.size, op.quantity, token);
+        // No match + token already on the product = this op landed
+        // before a crash; that is success, not insufficient stock.
+        if (!product && !(await stockOpAlreadyApplied(op.product, token)))
+          throw insufficientStock();
+      } else {
+        await restoreSize(op.product, op.size, op.quantity, token);
+      }
+    },
+  };
+};
+// Build the compensation journal for a failed checkout/edit: reverse
+// every op that actually landed. "Landed" is proven by the product
+// token, not just the journal state, so an op that moved stock and
+// then crashed before markDone is still compensated. Refuses while
+// another worker holds a fresh claim, so compensation never races an
+// in-flight movement; the caller retries once claims settle.
+// Pure compensation planner: reverse each landed op once, tagging the
+// compensation with the source op token so a later sweep can tell which
+// landed ops are already compensated and append only the missing ones.
+function planCompensationOps(orderId, landed, existingOps) {
+  const done = new Set((existingOps || []).map((o) => o.compensates).filter(Boolean));
+  return landed
+    .filter((o) => !done.has(stockOpToken(orderId, o)))
+    .map((o, i) => ({
+      key: stockOpKey(o.kind === "deduct" ? "restore" : "deduct", o.product, o.size, o.quantity, "comp" + i + "-" + crypto.randomUUID().slice(0, 8)),
+      opId: crypto.randomUUID(),
+      compensates: stockOpToken(orderId, o),
+      kind: o.kind === "deduct" ? "restore" : "deduct",
+      product: o.product, size: o.size, quantity: o.quantity,
+      state: "pending", claimedAt: null,
+    }));
+}
+async function buildCompensationOps(order) {
+  const ops = order.stockOps || [];
+  const now = Date.now();
+  if (ops.some((o) => o.state === "applying" && o.claimedAt &&
+      now - new Date(o.claimedAt).getTime() < STOCK_OP_STALE_MS))
+    throw stockOpsIncomplete();
+  const landed = [];
+  for (const op of ops) {
+    if (op.state === "skipped") continue;
+    if (op.state === "done" ||
+        await stockOpAlreadyApplied(op.product, stockOpToken(order._id, op)))
+      landed.push(op);
+  }
+  const kept = ops.map((o) =>
+    o.state === "pending" || o.state === "applying"
+      ? { ...o, state: "skipped", claimedAt: null } : o);
+  return [...kept, ...planCompensationOps(order._id, landed, ops)];
+}
 const applyOrderStockOps = async (orderId) => {
   const order = await Order.findById(orderId, "stockOps").lean();
   if (!order) throw new Error("Order not found");
   return runStockOps(order.stockOps || [], mongoStockAdapter(orderId));
 };
+// Apply a compensating journal, then re-check the product tokens: an op
+// that landed after the compensation was built (stale-claim worker) gets
+// its missing compensation appended (conditionally, once per token) and
+// applied too, instead of being stranded by the seal.
+async function runCompensationJournal(orderId) {
+  for (let round = 0; round < 5; round++) {
+    await applyOrderStockOps(orderId);
+    const order = await Order.findById(orderId, "stockOps").lean();
+    if (!order) return;
+    const originals = (order.stockOps || []).filter((o) => !o.compensates);
+    const landed = [];
+    for (const op of originals) {
+      if (op.state === "done" ||
+          await stockOpAlreadyApplied(op.product, stockOpToken(orderId, op)))
+        landed.push(op);
+    }
+    const missing = planCompensationOps(orderId, landed, order.stockOps || []);
+    if (!missing.length) return;
+    for (const op of missing) {
+      await Order.updateOne(
+        { _id: orderId, "stockOps.compensates": { $ne: op.compensates } },
+        { $push: { stockOps: op } },
+      );
+    }
+  }
+  throw stockOpsIncomplete();
+}
 // Cancel claim + journalled restore. Safe to call again after a failure:
 // an already-cancelled order with stockRestorePending resumes its ops.
 async function cancelOrderWithStock(order, fromStatuses, extraSet = {}) {
   if (order.status === "cancelled" && order.stockRestored) return order;
   let claimed = null;
   if (order.status !== "cancelled") {
+    // The claim itself refuses an order with an edit/checkout journal in
+    // flight, atomically: cancel can never replace an edit's stockOps,
+    // and an edit claim (status must stay "pending") can never start
+    // once cancel has won.
     claimed = await Order.findOneAndUpdate(
-      { _id: order._id, status: { $in: fromStatuses } },
+      // updatedAt pins the items this restore journal was built from: if
+      // an edit finalised after the caller read the order, the claim
+      // fails instead of restoring the old quantities.
+      { _id: order._id, status: { $in: fromStatuses },
+        ...(order.updatedAt ? { updatedAt: order.updatedAt } : {}),
+        ...noStockClaimInFlight },
       { $set: { status: "cancelled", stockRestorePending: true, stockRestored: false,
         stockOps: makeStockOps("restore", order.items), ...extraSet } },
       { returnDocument: "after" },
@@ -548,17 +696,21 @@ async function cancelOrderWithStock(order, fromStatuses, extraSet = {}) {
     if (!claimed) {
       // Lost the race: re-read and fall through to resume whoever claimed.
       claimed = await Order.findById(order._id);
-      if (!claimed || claimed.status !== "cancelled") return null;
+      if (!claimed || claimed.status !== "cancelled" ||
+          claimed.editState || claimed.checkoutState) return null;
     }
   } else {
     claimed = order;
+    if (claimed.editState || claimed.checkoutState) return null;
     if (!claimed.stockRestorePending && !claimed.stockRestored) {
       // Legacy cancelled order with no journal: start one now.
       claimed = await Order.findOneAndUpdate(
-        { _id: order._id, status: "cancelled", stockRestored: { $ne: true }, stockRestorePending: { $ne: true } },
+        { _id: order._id, status: "cancelled", stockRestored: { $ne: true },
+          stockRestorePending: { $ne: true }, ...noStockClaimInFlight },
         { $set: { stockRestorePending: true, stockOps: makeStockOps("restore", order.items) } },
         { returnDocument: "after" },
       ) || await Order.findById(order._id);
+      if (!claimed || claimed.editState || claimed.checkoutState) return null;
     }
   }
   await applyOrderStockOps(claimed._id);
@@ -568,6 +720,69 @@ async function cancelOrderWithStock(order, fromStatuses, extraSet = {}) {
     { returnDocument: "after" },
   );
   return done || Order.findById(claimed._id);
+}
+// Finish a journalled checkout: apply deduct ops, then clear the claim.
+// Returns the finalised order. Throws INSUFFICIENT_STOCK (caller then
+// compensates) or STOCK_OPS_INCOMPLETE (retry/recovery resumes).
+async function finaliseCheckoutOrder(orderId) {
+  await applyOrderStockOps(orderId);
+  const done = await Order.findOneAndUpdate(
+    { _id: orderId, checkoutState: "applying" },
+    { $set: { checkoutState: "", stockOps: [] } },
+    { returnDocument: "after" },
+  );
+  if (done) return done;
+  const current = await Order.findById(orderId);
+  if (current && !current.checkoutState) return current;
+  throw stockOpsIncomplete();
+}
+// Durable checkout rollback: seal the journal into "compensating" with
+// restore ops for everything that landed, apply them, then remove the
+// order. Every step is resumable, so a failed restore is retried by
+// the recovery sweep instead of only being logged.
+async function compensateCheckoutOrder(orderId) {
+  let current = await Order.findById(orderId).lean();
+  if (!current) return true;
+  if (current.checkoutState === "applying") {
+    const stockOps = await buildCompensationOps(current);
+    current = await Order.findOneAndUpdate(
+      { _id: orderId, checkoutState: "applying" },
+      { $set: { checkoutState: "compensating", stockOps } },
+      { returnDocument: "after" },
+    ).lean() || await Order.findById(orderId).lean();
+  }
+  if (!current) return true;
+  if (current.checkoutState !== "compensating") return false;
+  await runCompensationJournal(orderId);
+  await Order.deleteOne({ _id: orderId, checkoutState: "compensating" });
+  return true;
+}
+// Resume checkouts interrupted by a crash/restart: finish applying, or
+// compensate when stock ran out. Runs at startup and on an interval;
+// claim + token idempotency make it safe beside live requests.
+async function recoverCheckoutOrders() {
+  const stuck = await Order.find(
+    { checkoutState: { $in: ["applying", "compensating"] },
+      updatedAt: { $lt: new Date(Date.now() - STOCK_OP_STALE_MS) } },
+    "_id checkoutState",
+  ).lean();
+  for (const order of stuck) {
+    try {
+      if (order.checkoutState === "compensating") {
+        await compensateCheckoutOrder(order._id);
+      } else {
+        try {
+          await finaliseCheckoutOrder(order._id);
+        } catch (err) {
+          if (err.code !== "INSUFFICIENT_STOCK") throw err;
+          await compensateCheckoutOrder(order._id);
+        }
+      }
+    } catch (err) {
+      console.error("Checkout recovery pending", String(order._id), err.message);
+    }
+  }
+  return stuck.length;
 }
 
 // ---------- Pure helpers (unit-tested) ----------
@@ -778,7 +993,8 @@ app.get("/api/admin/me", (req, res) => {
 
 app.get("/api/stats", requireAdmin, async (req, res) => {
   const products = await Product.find();
-  const orders = await Order.find();
+  // In-flight checkouts are not orders yet; recovery resolves them.
+  const orders = await Order.find({ checkoutState: { $in: ["", null] } });
   const byCategory = {};
   products.forEach((p) => {
     byCategory[p.category] = (byCategory[p.category] || 0) + p.price * totalStock(p);
@@ -819,8 +1035,33 @@ app.post("/api/orders", async (req, res) => {
   } catch (err) {
     return res.status(400).json({ error: err.message });
   }
-  const taken = [];
+  // Client idempotency key: a retried checkout resumes the same
+  // journalled order instead of deducting and ordering twice.
+  const rawKey = String(req.body.checkoutKey || "");
+  const clientCheckoutKey = /^[A-Za-z0-9-]{8,80}$/.test(rawKey) ? rawKey : "";
+  const resumeExisting = async () => {
+    if (!clientCheckoutKey) return null;
+    const existing = await Order.findOne({ clientCheckoutKey }).lean();
+    if (!existing) return null;
+    if (existing.user && user && String(existing.user) !== String(user._id))
+      throw new Error("This checkout was already used");
+    if (!existing.checkoutState) return existing;
+    if (existing.checkoutState === "compensating") {
+      await compensateCheckoutOrder(existing._id);
+      return null; // rolled back and removed; place a fresh order below
+    }
+    try {
+      return await finaliseCheckoutOrder(existing._id);
+    } catch (err) {
+      if (err.code === "INSUFFICIENT_STOCK")
+        await compensateCheckoutOrder(existing._id);
+      throw err;
+    }
+  };
+  let order = null;
   try {
+    const resumed = await resumeExisting();
+    if (resumed) return res.status(201).json(resumed);
     let total = 0;
     const orderItems = [];
     for (const { productId, size, quantity } of wanted) {
@@ -829,37 +1070,59 @@ app.post("/api/orders", async (req, res) => {
       if (!existing) throw new Error("Product not found");
       if (!suggestedSizeLabels(existing.category, existing.name).includes(size))
         throw new Error("That size is not available for this product");
-      // Atomic per-size deduction (no overselling, no default size)
-      const product = await deductSize(productId, size, quantity);
-      if (!product) throw new Error("Not enough stock for a product");
-      taken.push({ productId, size, quantity });
-      total += product.price * quantity;
+      total += existing.price * quantity;
       orderItems.push({
-        product: product._id,
-        name: product.name,
-        image: product.image,
-        price: product.price,
+        product: existing._id,
+        name: existing.name,
+        image: existing.image,
+        price: existing.price,
         quantity,
         size,
       });
     }
     const fee = shippingFee(customer.city, total);
-    const order = await Order.create({
-      user: user ? user._id : undefined,
-      paymentMethod,
-      customer,
-      items: orderItems,
-      subtotal: total,
-      shippingFee: fee,
-      total: total + fee,
-    });
-    res.status(201).json(order);
+    // Persist the order WITH its deduct journal before any stock moves:
+    // from here every failure is resumable, never a stranded deduction.
+    try {
+      order = await Order.create({
+        user: user ? user._id : undefined,
+        paymentMethod,
+        customer,
+        items: orderItems,
+        subtotal: total,
+        shippingFee: fee,
+        total: total + fee,
+        checkoutState: "applying",
+        clientCheckoutKey,
+        stockOps: makeStockOps("deduct", orderItems),
+      });
+    } catch (err) {
+      // Same checkout key raced us: resume the winner's order.
+      if (err.code === 11000 && clientCheckoutKey) {
+        const winner = await resumeExisting();
+        if (winner) return res.status(201).json(winner);
+      }
+      throw err;
+    }
+    res.status(201).json(await finaliseCheckoutOrder(order._id));
   } catch (err) {
-    // Roll back any stock already taken; a failed rollback is logged
-    // loudly instead of being swallowed.
-    for (const t of taken)
-      await restoreSize(t.productId, t.size, t.quantity)
-        .catch((e) => console.error("Checkout stock rollback failed", t, e.message));
+    if (err.code === "INSUFFICIENT_STOCK" && order) {
+      // Durable rollback through the journal; if returning stock fails,
+      // the order stays "compensating" for the recovery sweep.
+      try {
+        await compensateCheckoutOrder(order._id);
+      } catch (rollbackErr) {
+        console.error("Checkout compensation pending", String(order._id), rollbackErr.message);
+        return res.status(503).json({ error: "Not enough stock for a product; stock restore is pending and will be retried" });
+      }
+      return res.status(400).json({ error: "Not enough stock for a product" });
+    }
+    if (err.code === "STOCK_OPS_INCOMPLETE" || (order && err.code !== "INSUFFICIENT_STOCK")) {
+      // Journal is persisted; recovery (or a retry with the same
+      // checkout key) finishes or compensates it. Never guess here.
+      console.error("Checkout journal pending", order ? String(order._id) : "-", err.message);
+      return res.status(503).json({ error: "Your order is still being placed; please retry checkout" });
+    }
     res.status(400).json({ error: err.message || "Invalid request" });
   }
 });
@@ -868,7 +1131,8 @@ app.get("/api/my-orders", async (req, res) => {
   const userId = currentUserId(req);
   if (!userId) return res.status(401).json({ error: "Not logged in" });
   res.json(
-    await Order.find({ user: userId }).sort({ createdAt: -1 }).limit(20),
+    await Order.find({ user: userId, checkoutState: { $in: ["", null] } })
+      .sort({ createdAt: -1 }).limit(20),
   );
 });
 
@@ -887,14 +1151,14 @@ app.post("/api/my-orders/:id/cancel", async (req, res) => {
       return res.status(400).json({ error: "This order can no longer be cancelled online. Please contact support." });
     if (Date.now() - new Date(order.createdAt).getTime() > 2 * 60 * 60 * 1000)
       return res.status(400).json({ error: "Cancellation window (2 hours) has passed. Please contact support." });
-    if (order.editState)
+    if (order.editState || order.checkoutState)
       return res.status(409).json({ error: "An edit is still being applied; retry the edit first" });
   }
   try {
     const done = await cancelOrderWithStock(order, ["pending"],
       { cancelReason: cleanText(req.body.reason, 300) });
     if (!done)
-      return res.status(400).json({ error: "This order can no longer be cancelled online. Please contact support." });
+      return res.status(409).json({ error: "Order changed; refresh and try again" });
     res.json(done);
   } catch (err) {
     console.error("Cancel stock restore pending", String(order._id), err.message);
@@ -935,8 +1199,11 @@ app.post("/api/my-orders/:id/edit", async (req, res) => {
     const fee = shippingFee(order.customer.city, subtotal);
     const editKey = crypto.randomUUID();
     order = await Order.findOneAndUpdate(
+      // updatedAt pins the items the edit plan was computed from, and
+      // noStockClaimInFlight makes edit-vs-cancel/checkout atomic.
       { _id: order._id, user: userId, status: "pending",
-        $or: [{ editState: "" }, { editState: { $exists: false } }, { editState: null }] },
+        ...(order.updatedAt ? { updatedAt: order.updatedAt } : {}),
+        ...noStockClaimInFlight },
       { $set: { editState: "applying", editKey, pendingItems: plan.newItems,
         pendingTotals: { subtotal, shippingFee: fee, total: subtotal + fee },
         stockOps: [...makeStockOps("deduct", plan.deducts), ...makeStockOps("restore", plan.restores)] } },
@@ -956,35 +1223,28 @@ app.post("/api/my-orders/:id/edit", async (req, res) => {
         await applyOrderStockOps(order._id);
       } catch (err) {
         if (err.code !== "INSUFFICIENT_STOCK") throw err;
-        // Compensate: skip unapplied ops, reverse the applied ones
+        // Compensate: skip unapplied ops, reverse every op that landed
+        // (proven by product token, incl. crash-before-markDone ones)
         // through the journal, then clear the edit claim.
         const current = await Order.findById(order._id).lean();
-        const done = (current.stockOps || []).filter((o) => o.state === "done");
-        const compensation = done.map((o, i) => ({
-          key: stockOpKey(o.kind === "deduct" ? "restore" : "deduct", o.product, o.size, o.quantity, "comp" + i),
-          kind: o.kind === "deduct" ? "restore" : "deduct",
-          product: o.product, size: o.size, quantity: o.quantity,
-          state: "pending", claimedAt: null,
-        }));
-        const kept = (current.stockOps || []).map((o) =>
-          o.state === "pending" || o.state === "applying" ? { ...o, state: "skipped", claimedAt: null } : o);
+        const stockOps = await buildCompensationOps(current);
         order = await Order.findOneAndUpdate(
-          { _id: order._id, editKey: order.editKey, editState: "applying" },
-          { $set: { editState: "compensating", stockOps: [...kept, ...compensation] } },
+          { _id: order._id, editKey: order.editKey, editState: "applying", status: "pending" },
+          { $set: { editState: "compensating", stockOps } },
           { returnDocument: "after" },
         ) || await Order.findById(order._id);
       }
     }
     if (order.editState === "compensating") {
-      await applyOrderStockOps(order._id);
+      await runCompensationJournal(order._id);
       await Order.findOneAndUpdate(
-        { _id: order._id, editKey: order.editKey, editState: "compensating" },
+        { _id: order._id, editKey: order.editKey, editState: "compensating", status: "pending" },
         { $set: { editState: "", editKey: "", pendingItems: [], stockOps: [] } },
       );
       return res.status(400).json({ error: "Not enough stock for a product" });
     }
     const finalised = await Order.findOneAndUpdate(
-      { _id: order._id, editKey: order.editKey, editState: "applying" },
+      { _id: order._id, editKey: order.editKey, editState: "applying", status: "pending" },
       { $set: { items: order.pendingItems,
         subtotal: order.pendingTotals.subtotal,
         shippingFee: order.pendingTotals.shippingFee,
@@ -1027,6 +1287,8 @@ app.get("/api/site-rating", async (req, res) => {
 app.delete("/api/orders/:id", requireAdmin, async (req, res) => {
   const order = await Order.findById(req.params.id);
   if (!order) return res.status(404).json({ error: "Order not found" });
+  if (order.editState || order.checkoutState)
+    return res.status(409).json({ error: "A stock update is still being applied; retry shortly" });
   try {
     if (["pending", "preparing", "shipped"].includes(order.status) ||
         (order.status === "cancelled" && order.stockRestorePending)) {
@@ -1044,7 +1306,8 @@ app.delete("/api/orders/:id", requireAdmin, async (req, res) => {
 const orderFilter = (query) => {
   const status = typeof query.status === "string" ? query.status : "";
   const search = typeof query.search === "string" ? query.search.trim().slice(0, 80) : "";
-  const filter = {};
+  // In-flight checkouts are not orders yet; recovery resolves them.
+  const filter = { checkoutState: { $in: ["", null] } };
   if (["pending", "preparing", "shipped", "delivered", "cancelled"].includes(status)) filter.status = status;
   if (search) {
     const safe = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -1071,7 +1334,10 @@ app.get("/api/orders", requireAdmin, async (req, res) => {
   const [total, orders, statusCounts] = await Promise.all([
     Order.countDocuments(filter),
     Order.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
-    Order.aggregate([{ $group: { _id: "$status", count: { $sum: 1 } } }]),
+    Order.aggregate([
+      { $match: { checkoutState: { $in: ["", null] } } },
+      { $group: { _id: "$status", count: { $sum: 1 } } },
+    ]),
   ]);
   const ids = orders.flatMap((o) => o.items.map((i) => i.product)).filter(Boolean);
   const products = await Product.find({ _id: { $in: ids } }, "image").lean();
@@ -1116,7 +1382,8 @@ app.patch("/api/orders/:id/status", requireAdmin, async (req, res) => {
     }
   }
   const updated = await Order.findOneAndUpdate(
-    { _id: existing._id, status: existing.status },
+    // No status move while an edit/checkout journal is in flight.
+    { _id: existing._id, status: existing.status, ...noStockClaimInFlight },
     { $set: { status: next } },
     { returnDocument: "after" },
   );
@@ -1172,7 +1439,7 @@ app.use((req, res) => {
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
   if (err.type === "entity.too.large" || err.status === 413)
-    return res.status(413).json({ error: "Image is too large. Please choose an image under 3 MB." });
+    return res.status(413).json({ error: "Image is too large. Please choose an image under 2.8 MB." });
   console.error(err);
   res.status(err.status || 500).json({ error: "Something went wrong" });
 });
@@ -1180,6 +1447,14 @@ app.use((err, req, res, next) => {
 async function main() {
   try {
     await connectDB();
+    // Resume any checkout journal interrupted by a crash/restart, then
+    // keep sweeping; claims + tokens make this safe beside live traffic.
+    recoverCheckoutOrders().catch((err) =>
+      console.error("Checkout recovery failed", err.message));
+    setInterval(() => {
+      recoverCheckoutOrders().catch((err) =>
+        console.error("Checkout recovery failed", err.message));
+    }, 60 * 1000).unref();
     app.listen(PORT, () =>
       console.log("Server running on http://localhost:" + PORT),
     );
@@ -1191,4 +1466,4 @@ async function main() {
 
 if (require.main === module) main();
 module.exports = app;
-module.exports.helpers = { SIZE_LABELS, PAYMENT_METHODS, ORDER_TRANSITIONS, suggestedSizeLabels, distributeStock, normalizeSizes, totalStock, publicProduct, productFields, buildNewProduct, cleanText, parsePagination, csvCell, buildOrdersCsv, validatePaymentMethod, parseCheckoutItems, planOrderEdit, makeStockOps, runStockOps, insufficientStock };
+module.exports.helpers = { SIZE_LABELS, PAYMENT_METHODS, ORDER_TRANSITIONS, suggestedSizeLabels, distributeStock, normalizeSizes, totalStock, publicProduct, productFields, buildNewProduct, cleanText, parsePagination, csvCell, buildOrdersCsv, validatePaymentMethod, parseCheckoutItems, planOrderEdit, makeStockOps, runStockOps, insufficientStock, stockOpToken, noStockClaimInFlight, planCompensationOps, recoverCheckoutOrders };

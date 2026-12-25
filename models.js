@@ -15,6 +15,14 @@ const productSchema = new mongoose.Schema(
       },
     ],
     stock: { type: Number, default: 0, min: 0 },
+    // Idempotency markers for journalled stock movements: an op's token
+    // is added in the SAME atomic update that moves stock, so replaying
+    // an op after a crash (stock moved, journal not yet marked done)
+    // is a no-op instead of a second movement.
+    // Growth note: one short token per stock movement, kept (not pruned)
+    // because pruning could let a still-journalled op replay; revisit
+    // with timestamped tokens + a retention window if volume grows.
+    appliedStockOps: { type: [String], default: [] },
     description: { type: String, default: "" },
     image: { type: String, default: "" },
     // Rating comes from customers' reviews, not from the dashboard
@@ -62,12 +70,17 @@ const orderItemSchema = new mongoose.Schema(
 const stockOpSchema = new mongoose.Schema(
   {
     key: { type: String, required: true },
+    // Unique per journal instance; recorded on the product when the
+    // movement lands (see appliedStockOps) so replays never double-move.
+    opId: { type: String, default: "" },
     kind: { type: String, enum: ["deduct", "restore"], required: true },
     product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
     size: { type: String, default: "One size" },
     quantity: { type: Number, required: true, min: 1 },
     state: { type: String, enum: ["pending", "applying", "done", "skipped"], default: "pending" },
     claimedAt: { type: Date, default: null },
+    // For compensation ops: token of the landed op this one reverses.
+    compensates: { type: String, default: "" },
   },
   { _id: false },
 );
@@ -94,6 +107,14 @@ const orderSchema = new mongoose.Schema(
     stockRestorePending: { type: Boolean, default: false },
     editState: { type: String, enum: ["", "applying", "compensating"], default: "" },
     editKey: { type: String, default: "" },
+    // Checkout journal: the order is persisted BEFORE stock is deducted.
+    // "applying" = deduct ops in flight, "compensating" = returning
+    // stock after a failed checkout. Either state is resumable by the
+    // recovery sweep, so a crash never strands deducted stock.
+    checkoutState: { type: String, enum: ["", "applying", "compensating"], default: "" },
+    // Client-generated idempotency key: retrying checkout with the same
+    // key resumes/returns the same order instead of ordering twice.
+    clientCheckoutKey: { type: String, default: "" },
     pendingItems: [orderItemSchema],
     pendingTotals: {
       subtotal: { type: Number, default: 0 },
@@ -110,6 +131,11 @@ const orderSchema = new mongoose.Schema(
     },
   },
   { timestamps: true },
+);
+// One order per client checkout key (orders without a key are exempt).
+orderSchema.index(
+  { clientCheckoutKey: 1 },
+  { unique: true, partialFilterExpression: { clientCheckoutKey: { $gt: "" } } },
 );
 
 // Written by customers on the shop site, shown in the dashboard later
