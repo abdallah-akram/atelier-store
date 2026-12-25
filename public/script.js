@@ -641,7 +641,7 @@ function openCart(open) {
   $("cartDrawer").classList.toggle("open", open);
   $("drawerOverlay").classList.toggle("open", open);
 }
-if($("cartBtn"))$("cartBtn").onclick = () => openCart(true);
+if($("cartBtn")){document.body.appendChild($("cartBtn"));$("cartBtn").onclick = () => openCart(true);}
 if($("closeCart"))$("closeCart").onclick = () => openCart(false);
 if($("drawerOverlay"))$("drawerOverlay").onclick = () => openCart(false);
 
