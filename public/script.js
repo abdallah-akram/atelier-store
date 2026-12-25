@@ -667,12 +667,15 @@ if($("checkoutBtn"))$("checkoutBtn").onclick = async () => {
       return toast("Please fill in all required delivery details");
     }
   }
+  const paymentSelect = document.getElementById("paymentMethod");
+  if (!paymentSelect || !["Cash on delivery", "InstaPay", "Vodafone Cash"].includes(paymentSelect.value))
+    return toast("Choose a payment method");
   const res = await fetch("/api/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       items: cart.map((i) => ({ productId: i._id, quantity: i.quantity, size: i.size || "" })),
-      paymentMethod: (document.getElementById("paymentMethod")||{}).value || "Cash on delivery",
+      paymentMethod: paymentSelect.value,
       delivery,
     }),
   });
@@ -720,11 +723,27 @@ if($("checkoutBtn"))$("checkoutBtn").onclick = async () => {
       <input id="deliveryAddress" placeholder="Address (street, building, apartment) *" autocomplete="street-address" required />
       <select id="deliveryCity" required><option>Cairo</option><option>Giza</option><option>Qalyubia</option><option>Alexandria</option><option>Beheira</option><option>Dakahlia</option><option>Damietta</option><option>Gharbia</option><option>Kafr El Sheikh</option><option>Monufia</option><option>Sharqia</option><option>Ismailia</option><option>Port Said</option><option>Suez</option><option>Faiyum</option><option>Beni Suef</option><option>Minya</option><option>Asyut</option><option>Sohag</option><option>Qena</option><option>Luxor</option><option>Aswan</option><option>Red Sea</option><option>North Sinai</option><option>South Sinai</option><option>Matrouh</option><option>New Valley</option></select>
       <input id="deliveryNotes" placeholder="Notes (optional)" />
+      <label style="display:block;font-weight:700;color:#b4552d;margin:10px 0">Payment method
+        <select id="paymentMethod" style="width:100%;padding:11px;border:1px solid #e4d8c4;border-radius:10px;margin-top:6px">
+          <option value="Cash on delivery">Cash on delivery</option>
+          <option value="InstaPay">InstaPay</option>
+          <option value="Vodafone Cash">Vodafone Cash</option>
+        </select>
+        <span id="paymentHint" style="display:block;font-weight:400;color:#6f6152;margin-top:8px"></span>
+      </label>
       <div class="cart-line"><span>Subtotal</span><strong id="cartSubtotal">0 EGP</strong></div>
       <div class="cart-line"><span>Shipping</span><strong id="cartShipping">0 EGP</strong></div>
       <p class="muted ship-note">Free shipping on orders over 5,000 EGP.</p>`;
     const total = drawer.querySelector(".cart-total");
     drawer.insertBefore(form, total);
+    const paySelect = $("paymentMethod"), payHint = $("paymentHint");
+    const updatePayHint = () => {
+      payHint.textContent = paySelect.value === "Cash on delivery"
+        ? "Pay in cash when your order arrives. Delivery 2-5 days across Egypt."
+        : "Send the total to " + paySelect.value + " 01024890864 after placing the order, then send the receipt on WhatsApp. Your payment choice is saved with the order.";
+    };
+    paySelect.addEventListener("change", updatePayHint);
+    updatePayHint();
     $("deliveryCity").addEventListener("change", renderCart);
     try { localStorage.removeItem("atelier-delivery"); } catch {}
     // Keep delivery details across refresh and drawer close/open
@@ -1075,11 +1094,13 @@ document.querySelectorAll("footer *").forEach((el) => {
   if (el.children.length === 0 && el.textContent.includes("daysReturns")) el.textContent = el.textContent.replace("daysReturns", "days · Returns");
 });
 const drawer = document.querySelector(".cart-drawer, #cartDrawer");
-if (drawer && !document.getElementById("codNote")) {
+if (drawer && !document.getElementById("paymentMethod")) {
   const cod = document.createElement("p"); cod.id = "codNote";
-  cod.innerHTML = 'Payment method <select id="paymentMethod" style="width:100%;padding:11px;border:1px solid #e4d8c4;border-radius:10px;margin-top:6px"><option>Cash on delivery</option><option>InstaPay</option><option>Vodafone Cash</option></select><span id="paymentHint" style="display:block;font-weight:400;color:#6f6152;margin-top:8px">Pay in cash when your order arrives. Shipping fee is shown above by governorate before you pay. Free over 5,000 EGP.</span>';
+  cod.innerHTML = 'Payment method <select id="paymentMethod" style="width:100%;padding:11px;border:1px solid #e4d8c4;border-radius:10px;margin-top:6px"><option value="Cash on delivery">Cash on delivery</option><option value="InstaPay">InstaPay</option><option value="Vodafone Cash">Vodafone Cash</option></select><span id="paymentHint" style="display:block;font-weight:400;color:#6f6152;margin-top:8px">Pay in cash when your order arrives. Delivery 2-5 days across Egypt.</span>';
   cod.style.cssText = "font-weight:700;color:#b4552d;margin:10px 0";
-  drawer.appendChild(cod);
+  const placeOrderBtn = document.getElementById("checkoutBtn");
+  if (placeOrderBtn) drawer.insertBefore(cod, placeOrderBtn);
+  else drawer.appendChild(cod);
   const paymentSelect = document.getElementById("paymentMethod");
   const paymentHint = document.getElementById("paymentHint");
   const updatePaymentHint = () => {
