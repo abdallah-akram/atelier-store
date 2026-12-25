@@ -19,8 +19,10 @@ app.use((req, res, next) => {
 const PORT = process.env.PORT || 3000;
 // Parse JSON before the /api database gate so malformed JSON is rejected
 // by the global error handler instead of reaching the database first.
-// The 5mb limit lets the dashboard upload a product image from the device
-app.use(express.json({ limit: "5mb" }));
+// The 4mb limit lets the dashboard upload a product image from the device
+// while staying under Vercel's 4.5 MB serverless request limit (base64
+// inflates image data by about a third, so the client caps images at 3 MB).
+app.use(express.json({ limit: "4mb" }));
 let dbReady = null;
 app.use("/api", async (req, res, next) => {
   try {
@@ -1169,6 +1171,8 @@ app.use((req, res) => {
 });
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
+  if (err.type === "entity.too.large" || err.status === 413)
+    return res.status(413).json({ error: "Image is too large. Please choose an image under 3 MB." });
   console.error(err);
   res.status(err.status || 500).json({ error: "Something went wrong" });
 });

@@ -14,5 +14,8 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "mongoose": "^9.13.6"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
