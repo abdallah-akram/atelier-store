@@ -1910,3 +1910,59 @@ table.size td{padding:13px 14px;border-top:1px solid #e4d8c4}
 .confirm-btn-outline:hover{border-color:var(--ink)}
 @media(max-width:560px){.confirm-wrap{padding:34px 14px 56px}.confirm-card{padding:34px 22px 30px;border-radius:20px}.confirm-title{font-size:32px}.confirm-actions{flex-direction:column}.confirm-btn{width:100%}.confirm-row{gap:16px}}
 .confirm-page .back-arrow{display:none!important}
+
+/* Header login pill + level row, order-confirmed soul (Abdallah 2026-12-25) */
+.nav-inner{gap:8px 14px}
+.nav-search{height:44px;display:flex;align-items:center}
+.nav-search input{height:44px;box-sizing:border-box;border:1.5px solid #ddd2c2}
+.nav-search input:focus{border-color:var(--terra);outline:none;box-shadow:0 0 0 3px rgba(180,85,45,.14)}
+.nav-actions{height:44px;gap:12px}
+.nav-actions .account-link{display:inline-flex;align-items:center;gap:8px;height:44px;box-sizing:border-box;padding:0 18px;border:1.5px solid #c9b99f;border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
+.nav-actions #accountLink::before{content:"";width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center/contain no-repeat}
+.nav-actions .account-link:hover{border-color:var(--terra);color:var(--terra);background:#fdf1e7;text-decoration:none}
+.cart-btn{min-height:44px}
+@media(max-width:520px){.nav-actions .account-link{height:40px;padding:0 12px;font-size:12px;gap:6px}.nav-actions #accountLink::before{width:15px;height:15px}.nav-search{height:40px}.nav-search input{height:40px}}
+
+/* Order confirmed: warm plaster, charcoal band, thimble watermark */
+.confirm-page{background:radial-gradient(900px 480px at 85% -80px,rgba(180,85,45,.20),transparent 60%),radial-gradient(700px 420px at -120px 30%,rgba(201,185,159,.45),transparent 60%),linear-gradient(180deg,#f7efe3 0%,#fbf8f2 46%,#f3e9da 100%)}
+.confirm-page .site-header{background:transparent;border-bottom:0}
+.confirm-wrap{position:relative}
+.confirm-wrap::before{content:"";position:absolute;inset:18px 0 auto;height:340px;background-image:radial-gradient(rgba(180,85,45,.20) 1.4px,transparent 1.5px);background-size:22px 22px;opacity:.55;pointer-events:none}
+.confirm-card{position:relative;overflow:hidden;background:linear-gradient(180deg,#fffdf9,#fbf6ee);border:1px solid #e3d3ba;box-shadow:0 30px 70px rgba(74,56,42,.16)}
+.confirm-card::after{content:"";position:absolute;right:-46px;bottom:-58px;width:230px;height:208px;background:url("thimble-icon.png") center/contain no-repeat;opacity:.055;pointer-events:none}
+.confirm-card>*{position:relative;z-index:1}
+.confirm-band{margin:-44px -44px 34px;padding:20px 30px;background:linear-gradient(100deg,#211d18,#38302a 62%,#4a3423);color:#fbf8f2;display:flex;align-items:center;justify-content:center;gap:12px;border-bottom:3px solid var(--terra)}
+.confirm-band img{height:34px;width:auto;display:block}
+.confirm-band span{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.08em}
+.confirm-band em{font-style:normal;color:#e08a5c}
+.confirm-band small{font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#c9b99f;border-left:1px solid rgba(251,248,242,.28);padding-left:12px}
+.confirm-check{background:radial-gradient(circle at 32% 28%,#d06a38,var(--terra) 58%,var(--terra-dark));box-shadow:0 0 0 8px rgba(180,85,45,.13),0 0 0 16px rgba(180,85,45,.06),0 14px 30px rgba(180,85,45,.34)}
+.confirm-order strong{display:inline-block;margin-left:6px;padding:5px 14px;border-radius:999px;background:#fbe9dc;border:1px solid #efc3a6;color:var(--terra-dark);font-size:17px}
+.confirm-rows{border-top:0}
+.confirm-row{padding:15px 14px;border-bottom:1px solid #eadfcd;border-radius:12px}
+.confirm-row:first-child{background:linear-gradient(90deg,#fbe9dc,#fdf4ea);border:1px solid #efc3a6;margin-bottom:6px}
+.confirm-row:first-child dd{font-size:21px;color:var(--terra-dark)}
+.confirm-note{background:linear-gradient(180deg,#f7efe1,#f4ead9);border-color:#e0cdb0}
+.confirm-btn-solid{background:linear-gradient(180deg,#332c25,var(--ink));box-shadow:0 10px 24px rgba(38,34,29,.22)}
+.confirm-btn-solid:hover{background:var(--terra)}
+@media(max-width:560px){.confirm-band{margin:-34px -22px 28px;padding:16px 14px;gap:9px}.confirm-band img{height:28px}.confirm-band span{font-size:17px}.confirm-band small{display:none}.confirm-card::after{width:170px;height:154px;right:-40px;bottom:-44px}}
+
+/* Track orders: same soul as order confirmed */
+.auth-hero{background:radial-gradient(900px 480px at 88% -60px,rgba(180,85,45,.28),transparent 60%),linear-gradient(160deg,#2b211a,#4a3423 55%,#26221d)}
+.auth-hero::before{background-image:radial-gradient(rgba(251,248,242,.14) 1.4px,transparent 1.5px);background-size:22px 22px}
+.auth-shell{background:linear-gradient(180deg,#fffdf9,#fbf6ee);border:1px solid #e3d3ba}
+.track-band{margin:0 0 22px;padding:16px 22px;border-radius:16px;background:linear-gradient(100deg,#211d18,#38302a 62%,#4a3423);color:#fbf8f2;display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--terra)}
+.track-band img{height:30px;width:auto;display:block}
+.track-band span{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.08em}
+.track-band em{font-style:normal;color:#e08a5c}
+.track-band small{font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#c9b99f;border-left:1px solid rgba(251,248,242,.28);padding-left:12px}
+.track-title{font-family:var(--serif);font-size:30px;margin:0 0 6px;color:var(--ink)}
+.track-section{font-family:var(--serif);margin:26px 0 12px;color:var(--ink);display:flex;align-items:center;gap:10px}
+.track-section span{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#fbe9dc;border:1px solid #efc3a6;color:var(--terra-dark);font-family:var(--sans);font-size:13px;font-weight:700}
+.track-card{position:relative;overflow:hidden;border:1px solid #e3d3ba;border-radius:18px;padding:20px;margin-bottom:14px;background:linear-gradient(180deg,#fffdf9,#fbf6ee);box-shadow:0 14px 34px rgba(74,56,42,.10)}
+.track-card::after{content:"";position:absolute;right:-34px;bottom:-44px;width:150px;height:136px;background:url("thimble-icon.png") center/contain no-repeat;opacity:.05;pointer-events:none}
+.track-card>*{position:relative;z-index:1}
+.track-order-chip{display:inline-block;padding:5px 13px;border-radius:999px;background:#fbe9dc;border:1px solid #efc3a6;color:var(--terra-dark);letter-spacing:.03em;margin-bottom:8px}
+.track-total{font-size:19px;color:var(--terra-dark);white-space:nowrap}
+@media(max-width:560px){.track-band small{display:none}.track-band{padding:14px 16px}.track-title{font-size:25px}}
+.cart-btn{display:inline-flex!important;visibility:visible!important;opacity:1!important}

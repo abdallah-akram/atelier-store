@@ -89,7 +89,7 @@
       <input id="profileNewPassword" type="password" placeholder="New password (leave empty to keep current)" />
       <button class="btn btn-solid" style="padding:12px;border-radius:9px">Save profile</button>
     </form>
-    <div id="ordersBlock"><h2 style="font-family:Fraunces,Georgia,serif">My orders & transactions</h2>
+    <div id="ordersBlock"><div class="track-band" aria-hidden="true"><img src="thimble-icon-cream.png" alt=""><span>ELLIOT <em>STORE</em></span><small>Track your order</small></div><h2 class="track-title">My orders &amp; transactions</h2>
     <div id="myOrders"><p class="muted">No orders yet.</p></div></div>
   </div>
 </div>
@@ -184,15 +184,15 @@ async function showAccount() {
         ? `<div style="color:#b4552d;font-weight:600;margin-top:8px">Cancelled</div>`
         : `<div style="display:flex;gap:6px;margin-top:10px">${steps.map((s,i)=>`
             <div style="flex:1;text-align:center">
-              <div style="height:6px;border-radius:99px;background:${i<=idx?"#b4552d":"#e4d8c4"}"></div>
+              <div style="height:6px;border-radius:99px;background:${i<=idx?"linear-gradient(90deg,#94431f,#d06a38)":"#e4d8c4"}"></div>
               <small style="color:${i<=idx?"#2b211a":"#8a7a68"};font-weight:${i===idx?"700":"400"}">${labels[s]}</small>
             </div>`).join("")}</div>`;
-      return `<div style="border:1px solid #e4d8c4;border-radius:14px;padding:16px;margin-bottom:12px;background:#fff">
+      return `<div class="track-card">
         <div style="display:flex;justify-content:space-between;gap:12px">
-          <span><strong>Order #${String(o._id).slice(-6).toUpperCase()}</strong><br>
+          <span><strong class="track-order-chip">Order #${String(o._id).slice(-6).toUpperCase()}</strong><br>
           <small>${new Date(o.createdAt).toLocaleDateString()} · ${o.items.map(i=>i.quantity+" × "+escA(i.name)+" ("+escA(i.size||"One size")+")").join(", ")}</small><br>
           <small>${escA(o.customer.address)}, ${escA(o.customer.city)} · shipping ${escA(o.shippingFee)} EGP · ${escA(o.paymentMethod||"Cash on delivery")}</small></span>
-          <strong>${o.total.toLocaleString()} EGP</strong>
+          <strong class="track-total">${o.total.toLocaleString()} EGP</strong>
         </div>${track}
         ${o.status==="pending" && Date.now()-new Date(o.createdAt).getTime() < 2*60*60*1000
           ? `<button class="btn" style="margin-top:12px;border:1px solid #b4552d;color:#b4552d;background:#fff;padding:10px 16px;border-radius:9px;cursor:pointer" onclick="cancelOrder('${o._id}')">Cancel order</button>
@@ -211,7 +211,7 @@ async function showAccount() {
         </div>`;
   };
   const section = (title, list) =>
-    `<h3 style="font-family:Fraunces,Georgia,serif;margin:26px 0 4px">${title} (${list.length})</h3>` +
+    `<h3 class="track-section">${title} <span>${list.length}</span></h3>` +
     (list.length ? list.map(orderCard).join("") : '<p class="muted">Nothing here yet.</p>');
   $id("myOrders").innerHTML =
     section("Current orders — on the way", orders.filter((o) => ["pending", "preparing", "shipped"].includes(o.status))) +
