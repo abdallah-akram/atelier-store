@@ -1990,6 +1990,11 @@ html:not(.auth-ready) .nav-actions #accountLink::before{opacity:0}
 html:not(.auth-ready) #logoutLink{visibility:hidden}
 @media(max-width:900px){.nav-actions{min-width:118px}}
 
+/* Mute add-to-cart until size chosen (preserve b001451) */
+.pbtn.add:disabled{background:#e9dfd0;color:#8a7a68;border-color:#d8cbb8;opacity:1;cursor:not-allowed}
+.pbtn.add:disabled:hover{background:#e9dfd0;border-color:#d8cbb8}
+#addCurrent{background:#b4552d;color:#fff;cursor:pointer}
+#addCurrent:disabled{background:#e9dfd0;color:#8a7a68;cursor:not-allowed}
 /* Account group alignment fix */
 .nav-actions{align-items:center!important}
 #avatarCircle{transform:none!important;align-self:center}
@@ -2131,3 +2136,12 @@ body .auth-hero{padding-left:2vw!important;padding-right:2vw!important}
   }
   body .nav-inner{padding-left:14px!important;padding-right:14px!important}
 }
+/* Receipt upload pretty file picker */
+input[type=file]{font-family:var(--sans);font-size:14px;color:#6f6152;background:#fff;border:1.5px dashed #c9b99f;border-radius:14px;padding:16px;width:100%;box-sizing:border-box;cursor:pointer}
+input[type=file]:hover{border-color:var(--terra);background:#fdf1e7}
+input[type=file]::file-selector-button{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.04em;background:#26221d;color:#fff;border:0;border-radius:999px;padding:10px 20px;margin-right:14px;cursor:pointer}
+input[type=file]::file-selector-button:hover{background:var(--terra)}
+/* No horizontal scroll in cart drawer */
+.cart-drawer,.cart-panel,.drawer,.cart-sidebar{overflow-x:hidden!important;max-width:100vw;box-sizing:border-box}
+.cart-drawer *, .cart-panel *{max-width:100%;box-sizing:border-box}
+html,body{overflow-x:hidden!important}
