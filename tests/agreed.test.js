@@ -224,3 +224,33 @@ test("order edit plan: deltas, preserved size, compensation shape", async () => 
     (err) => err.code === "INSUFFICIENT_STOCK");
   assert.deepEqual(store.ops.map((o) => o.state), ["pending", "pending"]);
 });
+
+// --- Remaining review fixes (2026-12-25) ---
+const fs = require("node:fs");
+const path = require("node:path");
+const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+
+test("product add/edit checks res.ok and keeps the form on failure", () => {
+  const src = read("public/script.js");
+  assert.match(src, /if \(!res\.ok\) return toast\(result\.error/);
+  assert.match(src, /Could not save the product\. Check your connection/);
+  assert.doesNotMatch(src, /await fetch\("\/api\/products", \{\s+method: "POST"/);
+});
+
+test("rating card shows on payment page after redirect, not before it", () => {
+  const src = read("public/script.js");
+  assert.match(src, /sessionStorage\.setItem\("pendingRating", "1"\)/);
+  assert.match(src, /endsWith\("\/payment\.html"\) && sessionStorage\.getItem\("pendingRating"\)/);
+  assert.match(read("public/payment.html"), /script\.js/);
+});
+
+test("upload limit stays under Vercel 4.5 MB with friendly 413", () => {
+  const src = read("backend.js");
+  assert.match(src, /express\.json\(\{ limit: "4mb" \}\)/);
+  assert.match(src, /entity\.too\.large/);
+  assert.match(read("public/script.js"), /f\.size > 3 \* 1024 \* 1024/);
+});
+
+test("package.json pins Node 22.x LTS", () => {
+  assert.equal(JSON.parse(read("package.json")).engines.node, "22.x");
+});
