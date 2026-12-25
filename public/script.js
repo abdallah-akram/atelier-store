@@ -1059,8 +1059,8 @@ async function loadSiteRating() {
     if (!badge) {
       badge = document.createElement("span");
       badge.id = "siteRatingBadge";
-      badge.style.cssText = "font-size:13px;font-weight:600;color:#b4552d;white-space:nowrap";
-      (document.querySelector(".nav-actions") || document.querySelector(".brand"))?.prepend(badge);
+      badge.style.cssText = "font-size:13px;font-weight:600;color:#b4552d;white-space:nowrap;margin-left:18px;align-self:center;order:1";
+      document.querySelector(".brand")?.after(badge);
     }
     badge.textContent = "★ " + r.average + " (" + r.count + ")";
   } catch {}
