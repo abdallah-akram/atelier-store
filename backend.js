@@ -52,8 +52,10 @@ app.use("/api", async (req, res, next) => {
     res.status(500).json({ error: "Database connection failed" });
   }
 });
-// Public static files are mounted after the /admin guard below, so the
-// copy of the orders page under public/admin/ can never bypass admin login.
+// Public static files are mounted after the /admin guard below. There is
+// deliberately no public/admin/ copy: on Vercel a static file there would
+// be served ahead of Express and bypass the guard, so admin/orders.html
+// is only reachable through the guarded /admin static mount.
 
 // ===== Admin security: password + signed session cookie =====
 const crypto = require("crypto");
