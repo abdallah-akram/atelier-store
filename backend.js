@@ -27,7 +27,14 @@ let dbReady = null;
 let lastCheckoutRecovery = 0;
 app.use("/api", async (req, res, next) => {
   try {
-    if (!dbReady) dbReady = connectDB();
+    if (!dbReady)
+      dbReady = connectDB().then(() =>
+        // Wait for indexes (incl. the unique clientCheckoutKey index)
+        // before serving traffic: on a fresh database, concurrent
+        // checkouts with the same key could otherwise both insert
+        // before the unique index exists.
+        Promise.all([User.init(), Product.init(), Order.init(), SiteRating.init()]),
+      );
     await dbReady;
     // Opportunistic recovery sweep (throttled): serverless instances may
     // never run main()'s interval, so live traffic also resumes any
@@ -1041,22 +1048,33 @@ app.post("/api/orders", async (req, res) => {
   const clientCheckoutKey = /^[A-Za-z0-9-]{8,80}$/.test(rawKey) ? rawKey : "";
   const resumeExisting = async () => {
     if (!clientCheckoutKey) return null;
-    const existing = await Order.findOne({ clientCheckoutKey }).lean();
-    if (!existing) return null;
-    if (existing.user && user && String(existing.user) !== String(user._id))
-      throw new Error("This checkout was already used");
-    if (!existing.checkoutState) return existing;
-    if (existing.checkoutState === "compensating") {
-      await compensateCheckoutOrder(existing._id);
-      return null; // rolled back and removed; place a fresh order below
-    }
-    try {
-      return await finaliseCheckoutOrder(existing._id);
-    } catch (err) {
-      if (err.code === "INSUFFICIENT_STOCK")
+    // Concurrent retries with the same key: the winner may still be
+    // applying its journal, so wait briefly and re-read instead of
+    // failing the duplicates with 503 — they must return the same order.
+    for (let attempt = 0; attempt < 40; attempt++) {
+      const existing = await Order.findOne({ clientCheckoutKey }).lean();
+      if (!existing) return null;
+      if (existing.user && user && String(existing.user) !== String(user._id))
+        throw new Error("This checkout was already used");
+      if (!existing.checkoutState) return existing;
+      if (existing.checkoutState === "compensating") {
         await compensateCheckoutOrder(existing._id);
-      throw err;
+        return null; // rolled back and removed; place a fresh order below
+      }
+      try {
+        return await finaliseCheckoutOrder(existing._id);
+      } catch (err) {
+        if (err.code === "INSUFFICIENT_STOCK") {
+          await compensateCheckoutOrder(existing._id);
+          throw err;
+        }
+        if (err.code !== "STOCK_OPS_INCOMPLETE") throw err;
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
     }
+    const settled = await Order.findOne({ clientCheckoutKey }).lean();
+    if (settled && !settled.checkoutState) return settled;
+    throw stockOpsIncomplete();
   };
   let order = null;
   try {
