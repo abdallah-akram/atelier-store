@@ -783,6 +783,7 @@ if($("checkoutBtn"))$("checkoutBtn").onclick = async () => {
           const brand = document.querySelector(".brand");
           const nameLink = document.createElement("a");
           nameLink.href = "/account.html";
+          nameLink.className = "account-name";
           nameLink.textContent = user.name.split(" ")[0];
           nameLink.style.cssText = "margin-right:-10px;font-weight:700;color:inherit;text-decoration:none;white-space:nowrap";
           const menu = document.querySelector(".page-menu");
