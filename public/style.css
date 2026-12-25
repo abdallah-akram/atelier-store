@@ -1990,6 +1990,11 @@ html:not(.auth-ready) .nav-actions #accountLink::before{opacity:0}
 html:not(.auth-ready) #logoutLink{visibility:hidden}
 @media(max-width:900px){.nav-actions{min-width:118px}}
 
+/* Mute add-to-cart until size chosen (preserve b001451) */
+.pbtn.add:disabled{background:#e9dfd0;color:#8a7a68;border-color:#d8cbb8;opacity:1;cursor:not-allowed}
+.pbtn.add:disabled:hover{background:#e9dfd0;border-color:#d8cbb8}
+#addCurrent{background:#b4552d;color:#fff;cursor:pointer}
+#addCurrent:disabled{background:#e9dfd0;color:#8a7a68;cursor:not-allowed}
 /* Account group alignment fix */
 .nav-actions{align-items:center!important}
 #avatarCircle{transform:none!important;align-self:center}
@@ -2072,3 +2077,34 @@ html:not(.auth-ready) #logoutLink{visibility:hidden}
 @media(max-width:560px){.profile-head{padding:14px}#profileAvatar{width:64px;height:64px;font-size:26px}.profile-head-text strong{font-size:19px}}
 #accountPanel .profile-meta p{margin:0!important;line-height:1.9}
 .profile-field input,.profile-field select{font-weight:400!important;font-size:15px}
+/* Payment receipt upload + status */
+.proof-form{display:grid;gap:12px;margin:14px 0;max-width:520px}
+.proof-file{display:flex;align-items:center;gap:10px;padding:14px 16px;border:1.5px dashed #c9b99f;border-radius:12px;background:#fffdf9;cursor:pointer;font-weight:600;color:var(--ink)}
+.proof-file:hover{border-color:var(--terra)}
+.proof-file input{font:inherit;max-width:100%}
+.proof-preview{max-width:min(360px,100%);border-radius:12px;border:1px solid #e4d8c4}
+.proof-reference{padding:13px 15px;border:1px solid #d8cbb8;border-radius:12px;background:#fffdf9;font:inherit;color:var(--ink)}
+.proof-reference:focus{outline:2px solid rgba(180,85,45,.22);border-color:var(--terra)}
+.proof-submit{padding:14px;border:0;border-radius:999px;background:#b4552d;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.proof-submit:hover{background:#9c4825}
+.proof-submit:disabled{opacity:.65;cursor:default}
+.proof-status{margin:0;color:#6f6152;line-height:1.6}
+.proof-or{color:#8a7a68;font-weight:600;margin-right:10px}
+.pay-status{margin-top:10px;padding:10px 14px;border-radius:10px;font-weight:600;font-size:14px}
+.pay-status-unpaid{background:#fbe9e0;color:#94431f}
+.pay-status-receipt_uploaded{background:#fdf3d7;color:#8a6d00}
+.pay-status-verified{background:#e2f2e4;color:#2e7d32}
+.pay-status-rejected{background:#fde3e3;color:#b3261e}
+.pay-status a{color:inherit;font-weight:700}
+
+/* Live-defect fixes 2026-12-25b: specificity-proof header/payment/watermark */
+body .nav-actions #logoutLink,body .page-menu #logoutLink,body #logoutLink.account-link{font-family:var(--sans)!important;display:inline-flex!important;align-items:center!important;justify-content:center;height:40px!important;box-sizing:border-box;padding:0 16px!important;border:1.5px solid #c9b99f!important;border-radius:999px!important;background:#fff!important;color:var(--ink)!important;font-size:12px!important;font-weight:700!important;letter-spacing:.06em!important;text-transform:uppercase!important;text-decoration:none!important;white-space:nowrap;align-self:center;transform:none!important}
+body .nav-actions #logoutLink:hover,body .page-menu #logoutLink:hover{border-color:var(--terra)!important;color:var(--terra)!important;background:#fdf1e7!important}
+body .nav-actions .account-name{font-family:var(--sans)!important;font-weight:700;white-space:nowrap}
+body .back-arrow,body .back-btn,body #backBtn,body .floating-back{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body.confirm-page .confirm-wrap{width:min(1400px,96vw)!important;max-width:min(1400px,96vw)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+body.confirm-page .confirm-card{width:100%!important;max-width:none!important;box-sizing:border-box;position:relative;overflow:hidden}
+body.confirm-page .confirm-card::after{width:180px!important;height:163px!important;max-width:180px;right:-30px!important;bottom:-40px!important;opacity:.06!important;z-index:0!important;pointer-events:none!important}
+body.confirm-page .confirm-card>*{position:relative;z-index:1}
+body .track-card::after{width:140px!important;height:127px!important;max-width:140px;opacity:.05!important;z-index:0!important;pointer-events:none!important}
+body .track-card>*{position:relative;z-index:1}
